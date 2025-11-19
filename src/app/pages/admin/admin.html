@@ -1,0 +1,239 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-12">
+      <div class="container mx-auto px-4">
+        @if (!isAdmin()) {
+          <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-12 text-center">
+            <svg class="w-16 h-16 mx-auto text-red-600 dark:text-red-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4v2m0 4v2M6.343 3.665c.886-.887 2.318-.887 3.203 0l9.759 9.759c.887.886.887 2.318 0 3.203l-9.759 9.759c-.886.887-2.317.887-3.203 0L3.14 16.168c-.887-.886-.887-2.317 0-3.203L6.343 3.665z"/>
+            </svg>
+            <h1 class="text-3xl font-bold text-red-600 dark:text-red-400 mb-4">Acceso Denegado</h1>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Solo los administradores pueden acceder a esta página</p>
+            <a routerLink="/" class="inline-block bg-primary-600 hover:bg-primary-700 text-white px-8 py-3 rounded-lg font-medium transition-colors">
+              Volver al Inicio
+            </a>
+          </div>
+        } @else {
+          <div class="mb-8 flex justify-between items-center">
+            <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
+              Panel de Administración
+            </h1>
+            <button
+              (click)="logout()"
+              class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+              Cerrar Sesión
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+              <div class="text-center">
+                <div class="text-4xl font-bold text-primary-600 dark:text-primary-400">{{ totalProducts() }}</div>
+                <p class="text-gray-600 dark:text-gray-400 mt-2">Productos</p>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+              <div class="text-center">
+                <div class="text-4xl font-bold text-green-600 dark:text-green-400">{{ totalOrders() }}</div>
+                <p class="text-gray-600 dark:text-gray-400 mt-2">Pedidos</p>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+              <div class="text-center">
+                <div class="text-4xl font-bold text-blue-600 dark:text-blue-400">
+                  ${{ totalSales().toLocaleString('es-CO') }}
+                </div>
+                <p class="text-gray-600 dark:text-gray-400 mt-2">Ventas Totales</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+              <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                  Gestión de Productos
+                </h2>
+
+                @if (editingProduct()) {
+                  <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-6">
+                    <p class="text-blue-600 dark:text-blue-400">Editando: {{ editingProduct()?.name }}</p>
+                  </div>
+                }
+
+                <form (ngSubmit)="saveProduct()" class="space-y-4 mb-8">
+                  <div class="grid grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nombre</label>
+                      <input
+                        type="text"
+                        [(ngModel)]="formData.name"
+                        name="name"
+                        required
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Precio</label>
+                      <input
+                        type="number"
+                        [(ngModel)]="formData.price"
+                        name="price"
+                        required
+                        step="0.01"
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Descripción</label>
+                    <textarea
+                      [(ngModel)]="formData.description"
+                      name="description"
+                      required
+                      rows="2"
+                      class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                    ></textarea>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Categoría</label>
+                      <select
+                        [(ngModel)]="formData.category"
+                        name="category"
+                        required
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none">
+                        <option value="helmets">Cascos</option>
+                        <option value="gloves">Guantes</option>
+                        <option value="boots">Botas</option>
+                        <option value="vests">Chalecos</option>
+                        <option value="glasses">Gafas</option>
+                        <option value="masks">Mascarillas</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Stock</label>
+                      <input
+                        type="number"
+                        [(ngModel)]="formData.stock"
+                        name="stock"
+                        required
+                        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">URL de Imagen</label>
+                    <input
+                      type="url"
+                      [(ngModel)]="formData.image_url"
+                      name="image_url"
+                      required
+                      class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+                    />
+                  </div>
+
+                  <div class="flex gap-2">
+                    <button
+                      type="submit"
+                      [disabled]="savingProduct()"
+                      class="flex-1 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 text-white font-bold py-2 rounded-lg transition-colors">
+                      {{ editingProduct() ? 'Actualizar' : 'Agregar' }}
+                    </button>
+                    @if (editingProduct()) {
+                      <button
+                        type="button"
+                        (click)="cancelEdit()"
+                        class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 rounded-lg transition-colors">
+                        Cancelar
+                      </button>
+                    }
+                  </div>
+                </form>
+
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Productos Disponibles</h3>
+
+                @if (loadingProducts()) {
+                  <div class="text-center py-8">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-primary-600 border-t-transparent"></div>
+                  </div>
+                } @else if (products().length === 0) {
+                  <p class="text-gray-600 dark:text-gray-400">No hay productos</p>
+                } @else {
+                  <div class="overflow-x-auto">
+                    <table class="w-full">
+                      <thead>
+                        <tr class="border-b border-gray-200 dark:border-gray-700">
+                          <th class="text-left py-2 px-2 text-gray-700 dark:text-gray-300 font-bold">Nombre</th>
+                          <th class="text-left py-2 px-2 text-gray-700 dark:text-gray-300 font-bold">Precio</th>
+                          <th class="text-left py-2 px-2 text-gray-700 dark:text-gray-300 font-bold">Stock</th>
+                          <th class="text-left py-2 px-2 text-gray-700 dark:text-gray-300 font-bold">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (product of products(); track product.id) {
+                          <tr class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
+                            <td class="py-3 px-2 text-gray-900 dark:text-white">{{ product.name }}</td>
+                            <td class="py-3 px-2 text-gray-900 dark:text-white">${{ product.price }}</td>
+                            <td class="py-3 px-2">
+                              <span [class]="product.stock > 10 ? 'text-green-600' : 'text-red-600'">
+                                {{ product.stock }}
+                              </span>
+                            </td>
+                            <td class="py-3 px-2 space-x-2">
+                              <button
+                                (click)="editProduct(product)"
+                                class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                                Editar
+                              </button>
+                              <button
+                                (click)="deleteProduct(product.id)"
+                                class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                                Eliminar
+                              </button>
+                            </td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="lg:col-span-1">
+              <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">
+                  Últimos Pedidos
+                </h3>
+
+                @if (loadingOrders()) {
+                  <div class="text-center py-8">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-primary-600 border-t-transparent"></div>
+                  </div>
+                } @else if (orders().length === 0) {
+                  <p class="text-gray-600 dark:text-gray-400">No hay pedidos</p>
+                } @else {
+                  <div class="space-y-4">
+                    @for (order of orders().slice(0, 5); track order.id) {
+                      <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-3">
+                        <p class="text-sm font-bold text-gray-900 dark:text-white">
+                          {{ order.customer_name }}
+                        </p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">
+                          ${{ order.total_amount.toLocaleString('es-CO') }}
+                        </p>
+                        <span [class]="getStatusClass(order.status)" class="text-xs px-2 py-1 rounded inline-block mt-2">
+                          {{ getStatusText(order.status) }}
+                        </span>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>

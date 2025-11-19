@@ -1,0 +1,126 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-12">
+      <div class="container mx-auto px-4">
+        @if (!currentUser()) {
+          <div class="text-center py-20">
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Debes iniciar sesión para ver tu perfil</p>
+            <div class="flex gap-4 justify-center">
+              <a routerLink="/login" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                Iniciar Sesión
+              </a>
+              <a routerLink="/registro" class="bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                Registrarse
+              </a>
+            </div>
+          </div>
+        } @else {
+          <div class="mb-8 flex justify-between items-center">
+            <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
+              Mi Perfil
+            </h1>
+            <button
+              (click)="logout()"
+              class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+              Cerrar Sesión
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1">
+              <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <div class="text-center">
+                  <div class="w-24 h-24 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white font-bold text-4xl">
+                      {{ (currentUser()?.email || '')[0]?.toUpperCase() }}
+                    </span>
+                  </div>
+                  <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                    {{ userProfile()?.name }}
+                  </h2>
+                  <p class="text-gray-600 dark:text-gray-400 mb-6">
+                    {{ currentUser()?.email }}
+                  </p>
+                  <div class="bg-gray-100 dark:bg-gray-700 rounded-lg p-4">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Miembro desde</p>
+                    <p class="text-lg font-bold text-gray-900 dark:text-white">
+                      {{ (userProfile()?.created_at | date: 'MMM yyyy') }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2">
+              <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                  Mis Compras
+                </h3>
+
+                @if (loading()) {
+                  <div class="text-center py-12">
+                    <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-primary-600 border-t-transparent"></div>
+                    <p class="mt-4 text-gray-600 dark:text-gray-400">Cargando compras...</p>
+                  </div>
+                } @else if (orders().length === 0) {
+                  <div class="text-center py-12">
+                    <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Aún no has realizado compras</p>
+                    <a routerLink="/productos" class="inline-block bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                      Ver Productos
+                    </a>
+                  </div>
+                } @else {
+                  <div class="space-y-4">
+                    @for (order of orders(); track order.id) {
+                      <div class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:shadow-lg transition-shadow">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                          <div>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Pedido</p>
+                            <p class="font-bold text-gray-900 dark:text-white">{{ order.id.slice(0, 8) }}...</p>
+                          </div>
+                          <div>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Fecha</p>
+                            <p class="font-bold text-gray-900 dark:text-white">
+                              {{ (order.created_at | date: 'short') }}
+                            </p>
+                          </div>
+                          <div>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Total</p>
+                            <p class="font-bold text-primary-600 dark:text-primary-400">
+                              ${{ order.total_amount.toLocaleString('es-CO') }}
+                            </p>
+                          </div>
+                          <div>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Estado</p>
+                            <span [class]="getStatusClass(order.status)" class="px-3 py-1 rounded-full text-xs font-bold">
+                              {{ getStatusText(order.status) }}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+                          <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Productos:</p>
+                          <div class="space-y-2">
+                            @for (item of order.order_items; track item.id) {
+                              <div class="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                                <span>
+                                  {{ item.products?.name }} x{{ item.quantity }}
+                                </span>
+                                <span>
+                                  ${{ (item.unit_price * item.quantity).toLocaleString('es-CO') }}
+                                </span>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>

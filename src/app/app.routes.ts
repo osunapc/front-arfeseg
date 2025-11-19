@@ -1,0 +1,25 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home';
+import { CartComponent } from './pages/cart/cart';
+import { CheckoutComponent } from './pages/checkout/checkout';
+import { AboutComponent } from './pages/about/about';
+import { ContactComponent } from './pages/contact/contact';
+import { AdminComponent } from './pages/admin/admin';
+import { ProductsComponent } from './pages/products/products';
+import { LoginComponent } from './pages/login/login';
+import { RegisterComponent } from './pages/register/register';
+import { ProfileComponent } from './pages/profile/profile';
+
+export const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'productos', component: ProductsComponent },
+  { path: 'carrito', component: CartComponent },
+  { path: 'checkout', component: CheckoutComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'contacto', component: ContactComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'registro', component: RegisterComponent },
+  { path: 'perfil', component: ProfileComponent },
+  { path: 'admin', component: AdminComponent },
+  { path: '**', redirectTo: '' }
+];

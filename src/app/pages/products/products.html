@@ -1,0 +1,116 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-12">
+      <div class="container mx-auto px-4">
+        <div class="mb-12">
+          <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            Nuestros Productos
+          </h1>
+          <p class="text-gray-600 dark:text-gray-400 text-lg">
+            Equipos de protección personal certificados para tu seguridad
+          </p>
+        </div>
+
+        <div class="mb-8 flex flex-wrap gap-3">
+          <button
+            (click)="filterByCategory(null)"
+            [class.bg-primary-600]="selectedCategory() === null"
+            [class.text-white]="selectedCategory() === null"
+            [class.bg-white]="selectedCategory() !== null"
+            [class.text-gray-700]="selectedCategory() !== null"
+            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
+            Todos
+          </button>
+          <button
+            (click)="filterByCategory('helmets')"
+            [class.bg-primary-600]="selectedCategory() === 'helmets'"
+            [class.text-white]="selectedCategory() === 'helmets'"
+            [class.bg-white]="selectedCategory() !== 'helmets'"
+            [class.text-gray-700]="selectedCategory() !== 'helmets'"
+            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
+            Cascos
+          </button>
+          <button
+            (click)="filterByCategory('gloves')"
+            [class.bg-primary-600]="selectedCategory() === 'gloves'"
+            [class.text-white]="selectedCategory() === 'gloves'"
+            [class.bg-white]="selectedCategory() !== 'gloves'"
+            [class.text-gray-700]="selectedCategory() !== 'gloves'"
+            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
+            Guantes
+          </button>
+          <button
+            (click)="filterByCategory('boots')"
+            [class.bg-primary-600]="selectedCategory() === 'boots'"
+            [class.text-white]="selectedCategory() === 'boots'"
+            [class.bg-white]="selectedCategory() !== 'boots'"
+            [class.text-gray-700]="selectedCategory() !== 'boots'"
+            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
+            Botas
+          </button>
+          <button
+            (click)="filterByCategory('vests')"
+            [class.bg-primary-600]="selectedCategory() === 'vests'"
+            [class.text-white]="selectedCategory() === 'vests'"
+            [class.bg-white]="selectedCategory() !== 'vests'"
+            [class.text-gray-700]="selectedCategory() !== 'vests'"
+            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
+            Chalecos
+          </button>
+        </div>
+
+        @if (loading()) {
+          <div class="text-center py-20">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-primary-600 border-t-transparent"></div>
+            <p class="mt-4 text-gray-600 dark:text-gray-400">Cargando productos...</p>
+          </div>
+        } @else if (products().length === 0) {
+          <div class="text-center py-20">
+            <p class="text-gray-600 dark:text-gray-400 text-lg">No se encontraron productos</p>
+          </div>
+        } @else {
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            @for (product of products(); track product.id) {
+              <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all transform hover:scale-105">
+                <div class="relative h-64 bg-gray-200 dark:bg-gray-700">
+                  <img
+                    [src]="product.image_url"
+                    [alt]="product.name"
+                    class="w-full h-full object-cover"
+                  />
+                  @if (product.stock < 10) {
+                    <span class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                      ¡Últimas unidades!
+                    </span>
+                  }
+                </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                    {{ product.name }}
+                  </h3>
+                  <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
+                    {{ product.description }}
+                  </p>
+                  <div class="flex items-center justify-between">
+                    <span class="text-3xl font-bold text-primary-600 dark:text-primary-400">
+                      ${{ product.price.toLocaleString('es-CO') }}
+                    </span>
+                    <button
+                      (click)="addToCart(product)"
+                      [disabled]="product.stock === 0"
+                      class="bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                      @if (product.stock === 0) {
+                        Agotado
+                      } @else {
+                        Agregar
+                      }
+                    </button>
+                  </div>
+                  @if (product.stock > 0 && product.stock < 10) {
+                    <p class="text-red-500 text-xs mt-2">Solo {{ product.stock }} disponibles</p>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
