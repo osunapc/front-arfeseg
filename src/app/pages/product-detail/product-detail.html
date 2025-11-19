@@ -1,0 +1,145 @@
+<div
+	class="min-h-screen bg-gray-50 dark:bg-gray-900 py-12 transition-colors duration-300"
+>
+	<div class="container mx-auto px-4">
+		<!-- Breadcrumb -->
+		<nav class="flex mb-8 text-gray-500 dark:text-gray-400 text-sm">
+			<a
+				routerLink="/"
+				class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+				>Inicio</a
+			>
+			<span class="mx-2">/</span>
+			<a
+				routerLink="/productos"
+				class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+				>Productos</a
+			>
+			<span class="mx-2">/</span>
+			<span class="text-gray-900 dark:text-white font-medium truncate"
+				>{{ product()?.name || 'Cargando...' }}</span
+			>
+		</nav>
+
+		@if (loading()) {
+		<div
+			class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-8 animate-pulse"
+		>
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+				<div class="h-96 bg-gray-200 dark:bg-gray-700 rounded-2xl"></div>
+				<div class="space-y-6">
+					<div class="h-10 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
+					<div class="h-6 bg-gray-200 dark:bg-gray-700 rounded w-1/4"></div>
+					<div class="h-32 bg-gray-200 dark:bg-gray-700 rounded"></div>
+					<div class="h-12 bg-gray-200 dark:bg-gray-700 rounded w-1/3"></div>
+				</div>
+			</div>
+		</div>
+		} @else if (product()) {
+		<div
+			class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-700 animate-fade-in-up"
+		>
+			<div class="grid grid-cols-1 lg:grid-cols-2">
+				<!-- Product Image -->
+				<div
+					class="relative h-96 lg:h-auto bg-gray-100 dark:bg-gray-700 overflow-hidden group"
+				>
+					<img
+						[src]="product()?.image_url"
+						[alt]="product()?.name"
+						class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+					/>
+					<div
+						class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+					></div>
+				</div>
+
+				<!-- Product Info -->
+				<div class="p-8 lg:p-12 flex flex-col justify-center">
+					<div class="mb-6">
+						<span
+							class="inline-block px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-bold uppercase tracking-wider mb-4"
+						>
+							{{ product()?.category || 'Equipo de Protección' }}
+						</span>
+						<h1
+							class="text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 leading-tight"
+						>
+							{{ product()?.name }}
+						</h1>
+						<div class="flex items-center gap-4 mb-6">
+							<span class="text-3xl font-bold text-gray-900 dark:text-white">
+								${{ product()?.price?.toLocaleString('es-CO') }}
+							</span>
+							@if (product()?.stock > 0) {
+							<span
+								class="flex items-center gap-1 text-green-600 dark:text-green-400 text-sm font-medium bg-green-50 dark:bg-green-900/20 px-3 py-1 rounded-full"
+							>
+								<span class="w-2 h-2 rounded-full bg-green-500"></span>
+								Disponible ({{ product()?.stock }})
+							</span>
+							} @else {
+							<span
+								class="flex items-center gap-1 text-red-600 dark:text-red-400 text-sm font-medium bg-red-50 dark:bg-red-900/20 px-3 py-1 rounded-full"
+							>
+								<span class="w-2 h-2 rounded-full bg-red-500"></span>
+								Agotado
+							</span>
+							}
+						</div>
+					</div>
+
+					<p
+						class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-8"
+					>
+						{{ product()?.description }}
+					</p>
+
+					<div
+						class="mt-auto pt-8 border-t border-gray-100 dark:border-gray-700"
+					>
+						<div class="flex flex-col sm:flex-row gap-4">
+							<button
+								(click)="addToCart()"
+								[disabled]="product()?.stock === 0"
+								class="flex-1 bg-primary-600 hover:bg-primary-700 disabled:bg-gray-300 disabled:dark:bg-gray-700 disabled:cursor-not-allowed text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-primary-600/30 hover:shadow-primary-600/50 transition-all transform active:scale-95 flex items-center justify-center gap-2"
+							>
+								<svg
+									class="w-6 h-6"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+									/>
+								</svg>
+								{{ product()?.stock === 0 ? 'Agotado' : 'Agregar al Carrito' }}
+							</button>
+
+							<button
+								routerLink="/productos"
+								class="px-8 py-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+							>
+								Seguir Comprando
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		} @else {
+		<div class="text-center py-20">
+			<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+				Producto no encontrado
+			</h2>
+			<a routerLink="/productos" class="text-primary-600 hover:underline"
+				>Volver al catálogo</a
+			>
+		</div>
+		}
+	</div>
+</div>

@@ -1,75 +1,202 @@
-<div class="min-h-screen bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8 max-w-md w-full">
-        <div class="text-center mb-8">
-          <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-lg flex items-center justify-center mx-auto mb-4">
-            <span class="text-white font-bold text-3xl">A</span>
-          </div>
-          <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Inicia Sesión</h1>
-          <p class="text-gray-600 dark:text-gray-400 mt-2">En Arfeseg</p>
-        </div>
+<div
+	class="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4 transition-colors duration-300 relative overflow-hidden"
+>
+	<!-- Background Elements -->
+	<div
+		class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none"
+	>
+		<div
+			class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-500/20 rounded-full blur-[100px] animate-pulse"
+		></div>
+		<div
+			class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/20 rounded-full blur-[100px] animate-pulse"
+			style="animation-delay: 2s"
+		></div>
+	</div>
 
-        @if (error()) {
-          <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 mb-6">
-            <p class="text-red-600 dark:text-red-400 text-sm">{{ error() }}</p>
-          </div>
-        }
+	<div
+		class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 dark:border-gray-700 p-8 md:p-12 max-w-md w-full relative z-10 animate-fade-in-up"
+	>
+		<div class="text-center mb-10">
+			<div
+				class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-primary-500/30 transform rotate-3 hover:rotate-0 transition-transform duration-300"
+			>
+				<span class="text-white font-bold text-4xl">Arfeseg</span>
+			</div>
+			<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+				Bienvenido
+			</h1>
+			<p class="text-gray-600 dark:text-gray-400">
+				Ingresa a tu cuenta para continuar
+			</p>
+		</div>
 
-        <form (ngSubmit)="login()" class="space-y-4">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Email
-            </label>
-            <input
-              type="email"
-              [(ngModel)]="email"
-              name="email"
-              required
-              class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all"
-              placeholder="correo@ejemplo.com"
-            />
-          </div>
+		@if (error()) {
+		<div
+			class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-8 flex items-start gap-3 animate-fade-in-down"
+		>
+			<svg
+				class="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+				/>
+			</svg>
+			<p class="text-red-600 dark:text-red-400 text-sm font-medium">
+				{{ error() }}
+			</p>
+		</div>
+		}
 
-          <div>
-            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Contraseña
-            </label>
-            <input
-              type="password"
-              [(ngModel)]="password"
-              name="password"
-              required
-              class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition-all"
-              placeholder="••••••••"
-            />
-          </div>
+		<form (ngSubmit)="login()" class="space-y-6">
+			<div class="space-y-2">
+				<label
+					class="block text-sm font-bold text-gray-700 dark:text-gray-300 ml-1"
+				>
+					Correo Electrónico
+				</label>
+				<div class="relative">
+					<div
+						class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"
+					>
+						<svg
+							class="h-5 w-5 text-gray-400"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
+							/>
+						</svg>
+					</div>
+					<input
+						type="email"
+						[(ngModel)]="email"
+						name="email"
+						required
+						class="w-full pl-11 pr-4 p-10 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-300"
+						placeholder="nombre@ejemplo.com"
+					/>
+				</div>
+			</div>
 
-          <button
-            type="submit"
-            [disabled]="loading()"
-            class="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold py-3 rounded-lg transition-colors">
-            @if (loading()) {
-              <span class="flex items-center justify-center">
-                <svg class="animate-spin -ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Iniciando...
-              </span>
-            } @else {
-              Iniciar Sesión
-            }
-          </button>
-        </form>
+			<div class="space-y-2">
+				<div class="flex justify-between items-center ml-1">
+					<label
+						class="block text-sm font-bold text-gray-700 dark:text-gray-300"
+					>
+						Contraseña
+					</label>
+					<a
+						href="#"
+						class="text-xs font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors"
+					>
+						¿Olvidaste tu contraseña?
+					</a>
+				</div>
+				<div class="relative">
+					<div
+						class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"
+					>
+						<svg
+							class="h-5 w-5 text-gray-400"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+							/>
+						</svg>
+					</div>
+					<input
+						type="password"
+						[(ngModel)]="password"
+						name="password"
+						required
+						class="w-full pl-11 pr-4 py-4 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-300"
+						placeholder="••••••••"
+					/>
+				</div>
+			</div>
 
-        <p class="text-center text-gray-600 dark:text-gray-400 mt-6">
-          ¿No tienes cuenta?
-          <a routerLink="/registro" class="text-primary-600 dark:text-primary-400 hover:underline font-medium">
-            Regístrate aquí
-          </a>
-        </p>
+			<button
+				type="submit"
+				[disabled]="loading()"
+				class="w-full bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transform hover:-translate-y-0.5 transition-all duration-300 active:scale-95"
+			>
+				@if (loading()) {
+				<span class="flex items-center justify-center gap-2">
+					<svg
+						class="animate-spin h-5 w-5 text-white"
+						fill="none"
+						viewBox="0 0 24 24"
+					>
+						<circle
+							class="opacity-25"
+							cx="12"
+							cy="12"
+							r="10"
+							stroke="currentColor"
+							stroke-width="4"
+						></circle>
+						<path
+							class="opacity-75"
+							fill="currentColor"
+							d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+						></path>
+					</svg>
+					Iniciando Sesión...
+				</span>
+				} @else { Iniciar Sesión }
+			</button>
+		</form>
 
-        <a routerLink="/" class="block text-center text-sm text-gray-600 dark:text-gray-400 hover:underline mt-4">
-          Volver al inicio
-        </a>
-      </div>
-    </div>
+		<div
+			class="mt-8 pt-6 border-t border-gray-100 dark:border-gray-700 text-center"
+		>
+			<p class="text-gray-600 dark:text-gray-400">
+				¿Aún no tienes cuenta?
+				<a
+					routerLink="/registro"
+					class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-bold hover:underline transition-colors ml-1"
+				>
+					Regístrate gratis
+				</a>
+			</p>
+
+			<a
+				routerLink="/"
+				class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 mt-6 transition-colors group"
+			>
+				<svg
+					class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
+					fill="none"
+					stroke="currentColor"
+					viewBox="0 0 24 24"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M10 19l-7-7m0 0l7-7m-7 7h18"
+					/>
+				</svg>
+				Volver al inicio
+			</a>
+		</div>
+	</div>
+</div>

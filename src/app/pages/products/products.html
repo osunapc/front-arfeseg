@@ -1,116 +1,319 @@
-<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-12">
-      <div class="container mx-auto px-4">
-        <div class="mb-12">
-          <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Nuestros Productos
-          </h1>
-          <p class="text-gray-600 dark:text-gray-400 text-lg">
-            Equipos de protección personal certificados para tu seguridad
-          </p>
-        </div>
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-20 transition-colors duration-300">
+	<!-- Mobile Filter Toggle -->
+	<div class="lg:hidden container mx-auto px-4 mb-6">
+		<button
+			(click)="toggleFilters()"
+			class="w-full flex items-center justify-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 rounded-xl shadow-sm text-gray-700 dark:text-gray-200 font-bold"
+		>
+			<svg
+				class="w-5 h-5"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+				/>
+			</svg>
+			Filtrar Productos
+		</button>
+	</div>
 
-        <div class="mb-8 flex flex-wrap gap-3">
-          <button
-            (click)="filterByCategory(null)"
-            [class.bg-primary-600]="selectedCategory() === null"
-            [class.text-white]="selectedCategory() === null"
-            [class.bg-white]="selectedCategory() !== null"
-            [class.text-gray-700]="selectedCategory() !== null"
-            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
-            Todos
-          </button>
-          <button
-            (click)="filterByCategory('helmets')"
-            [class.bg-primary-600]="selectedCategory() === 'helmets'"
-            [class.text-white]="selectedCategory() === 'helmets'"
-            [class.bg-white]="selectedCategory() !== 'helmets'"
-            [class.text-gray-700]="selectedCategory() !== 'helmets'"
-            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
-            Cascos
-          </button>
-          <button
-            (click)="filterByCategory('gloves')"
-            [class.bg-primary-600]="selectedCategory() === 'gloves'"
-            [class.text-white]="selectedCategory() === 'gloves'"
-            [class.bg-white]="selectedCategory() !== 'gloves'"
-            [class.text-gray-700]="selectedCategory() !== 'gloves'"
-            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
-            Guantes
-          </button>
-          <button
-            (click)="filterByCategory('boots')"
-            [class.bg-primary-600]="selectedCategory() === 'boots'"
-            [class.text-white]="selectedCategory() === 'boots'"
-            [class.bg-white]="selectedCategory() !== 'boots'"
-            [class.text-gray-700]="selectedCategory() !== 'boots'"
-            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
-            Botas
-          </button>
-          <button
-            (click)="filterByCategory('vests')"
-            [class.bg-primary-600]="selectedCategory() === 'vests'"
-            [class.text-white]="selectedCategory() === 'vests'"
-            [class.bg-white]="selectedCategory() !== 'vests'"
-            [class.text-gray-700]="selectedCategory() !== 'vests'"
-            class="dark:bg-gray-800 dark:text-gray-300 px-6 py-2 rounded-lg font-medium transition-all hover:shadow-md">
-            Chalecos
-          </button>
-        </div>
+	<div class="container mx-auto px-4 flex flex-col lg:flex-row gap-8">
+		<!-- Sidebar Filters (Desktop) -->
+		<aside class="hidden lg:block w-64 flex-shrink-0">
+			<div class="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
+				<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+					<svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+					</svg>
+					Filtros
+				</h3>
+				
+				<div class="space-y-3">
+					<button
+						(click)="filterByCategory(null)"
+						[class.bg-primary-50]="selectedCategory() === null"
+						[class.text-primary-700]="selectedCategory() === null"
+						[class.dark:bg-primary-900/20]="selectedCategory() === null"
+						[class.dark:text-primary-400]="selectedCategory() === null"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Todos
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === null"></span>
+					</button>
 
-        @if (loading()) {
-          <div class="text-center py-20">
-            <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-primary-600 border-t-transparent"></div>
-            <p class="mt-4 text-gray-600 dark:text-gray-400">Cargando productos...</p>
-          </div>
-        } @else if (products().length === 0) {
-          <div class="text-center py-20">
-            <p class="text-gray-600 dark:text-gray-400 text-lg">No se encontraron productos</p>
-          </div>
-        } @else {
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            @for (product of products(); track product.id) {
-              <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all transform hover:scale-105">
-                <div class="relative h-64 bg-gray-200 dark:bg-gray-700">
-                  <img
-                    [src]="product.image_url"
-                    [alt]="product.name"
-                    class="w-full h-full object-cover"
-                  />
-                  @if (product.stock < 10) {
-                    <span class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-                      ¡Últimas unidades!
-                    </span>
-                  }
-                </div>
-                <div class="p-6">
-                  <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                    {{ product.name }}
-                  </h3>
-                  <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
-                    {{ product.description }}
-                  </p>
-                  <div class="flex items-center justify-between">
-                    <span class="text-3xl font-bold text-primary-600 dark:text-primary-400">
-                      ${{ product.price.toLocaleString('es-CO') }}
-                    </span>
-                    <button
-                      (click)="addToCart(product)"
-                      [disabled]="product.stock === 0"
-                      class="bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white px-6 py-2 rounded-lg font-medium transition-colors">
-                      @if (product.stock === 0) {
-                        Agotado
-                      } @else {
-                        Agregar
-                      }
-                    </button>
-                  </div>
-                  @if (product.stock > 0 && product.stock < 10) {
-                    <p class="text-red-500 text-xs mt-2">Solo {{ product.stock }} disponibles</p>
-                  }
-                </div>
-              </div>
-            }
-          </div>
-        }
-      </div>
-    </div>
+					<button
+						(click)="filterByCategory('helmets')"
+						[class.bg-primary-50]="selectedCategory() === 'helmets'"
+						[class.text-primary-700]="selectedCategory() === 'helmets'"
+						[class.dark:bg-primary-900/20]="selectedCategory() === 'helmets'"
+						[class.dark:text-primary-400]="selectedCategory() === 'helmets'"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Cascos
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'helmets'"></span>
+					</button>
+
+					<button
+						(click)="filterByCategory('gloves')"
+						[class.bg-primary-50]="selectedCategory() === 'gloves'"
+						[class.text-primary-700]="selectedCategory() === 'gloves'"
+						[class.dark:bg-primary-900/20]="selectedCategory() === 'gloves'"
+						[class.dark:text-primary-400]="selectedCategory() === 'gloves'"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Guantes
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'gloves'"></span>
+					</button>
+
+					<button
+						(click)="filterByCategory('boots')"
+						[class.bg-primary-50]="selectedCategory() === 'boots'"
+						[class.text-primary-700]="selectedCategory() === 'boots'"
+						[class.dark:bg-primary-900/20]="selectedCategory() === 'boots'"
+						[class.dark:text-primary-400]="selectedCategory() === 'boots'"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Botas
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'boots'"></span>
+					</button>
+
+					<button
+						(click)="filterByCategory('vests')"
+						[class.bg-primary-50]="selectedCategory() === 'vests'"
+						[class.text-primary-700]="selectedCategory() === 'vests'"
+						[class.dark:bg-primary-900/20]="selectedCategory() === 'vests'"
+						[class.dark:text-primary-400]="selectedCategory() === 'vests'"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Chalecos
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'vests'"></span>
+					</button>
+				</div>
+			</div>
+		</aside>
+
+		<!-- Main Content -->
+		<main class="flex-1">
+			<div class="mb-8">
+				<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+					Catálogo Profesional
+				</h1>
+				<p class="text-gray-600 dark:text-gray-400 text-lg">
+					Encuentra el equipo de protección certificado ideal para tu industria.
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-20 transition-colors duration-300">
+	<!-- Mobile Filter Toggle -->
+	<div class="lg:hidden container mx-auto px-4 mb-6">
+		<button
+			(click)="toggleFilters()"
+			class="w-full flex items-center justify-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 rounded-xl shadow-sm text-gray-700 dark:text-gray-200 font-bold"
+		>
+			<svg
+				class="w-5 h-5"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+				/>
+			</svg>
+			Filtrar Productos
+		</button>
+	</div>
+
+	<div class="container mx-auto px-4 flex flex-col lg:flex-row gap-8">
+		<!-- Sidebar Filters (Desktop) -->
+		<aside class="hidden lg:block w-64 flex-shrink-0">
+			<div class="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
+				<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+					<svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+					</svg>
+					Filtros
+				</h3>
+				
+				<div class="space-y-3">
+					<button
+						(click)="filterByCategory(null)"
+						[class.bg-primary-50]="selectedCategory() === null"
+						[class.text-primary-700]="selectedCategory() === null"
+						[class.dark:bg-primary-900/20]="selectedCategory() === null"
+						[class.dark:text-primary-400]="selectedCategory() === null"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Todos
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === null"></span>
+					</button>
+
+					<button
+						(click)="filterByCategory('helmets')"
+						[class.bg-primary-50]="selectedCategory() === 'helmets'"
+						[class.text-primary-700]="selectedCategory() === 'helmets'"
+						[class.dark:bg-primary-900/20]="selectedCategory() === 'helmets'"
+						[class.dark:text-primary-400]="selectedCategory() === 'helmets'"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Cascos
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'helmets'"></span>
+					</button>
+
+					<button
+						(click)="filterByCategory('gloves')"
+						[class.bg-primary-50]="selectedCategory() === 'gloves'"
+						[class.text-primary-700]="selectedCategory() === 'gloves'"
+						[class.dark:bg-primary-900/20]="selectedCategory() === 'gloves'"
+						[class.dark:text-primary-400]="selectedCategory() === 'gloves'"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Guantes
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'gloves'"></span>
+					</button>
+
+					<button
+						(click)="filterByCategory('boots')"
+						[class.bg-primary-50]="selectedCategory() === 'boots'"
+						[class.text-primary-700]="selectedCategory() === 'boots'"
+						[class.dark:bg-primary-900/20]="selectedCategory() === 'boots'"
+						[class.dark:text-primary-400]="selectedCategory() === 'boots'"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Botas
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'boots'"></span>
+					</button>
+
+					<button
+						(click)="filterByCategory('vests')"
+						[class.bg-primary-50]="selectedCategory() === 'vests'"
+						[class.text-primary-700]="selectedCategory() === 'vests'"
+						[class.dark:bg-primary-900/20]="selectedCategory() === 'vests'"
+						[class.dark:text-primary-400]="selectedCategory() === 'vests'"
+						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+					>
+						Chalecos
+						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'vests'"></span>
+					</button>
+				</div>
+			</div>
+		</aside>
+
+		<!-- Main Content -->
+		<main class="flex-1">
+			<div class="mb-8">
+				<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+					Catálogo Profesional
+				</h1>
+				<p class="text-gray-600 dark:text-gray-400 text-lg">
+					Encuentra el equipo de protección certificado ideal para tu industria.
+				</p>
+			</div>
+
+			@if (loading()) {
+				<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+					@for (item of [1,2,3,4,5,6]; track item) {
+						<div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm animate-pulse">
+							<div class="h-64 bg-gray-200 dark:bg-gray-700 rounded-xl mb-4"></div>
+							<div class="h-6 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2"></div>
+							<div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4"></div>
+							<div class="flex justify-between items-center">
+								<div class="h-8 w-24 bg-gray-200 dark:bg-gray-700 rounded"></div>
+								<div class="h-10 w-10 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+							</div>
+						</div>
+					}
+				</div>
+			} @else {
+				<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+					@for (product of products(); track product.id) {
+						<div class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+							<!-- Image -->
+							<a [routerLink]="['/productos', product.id]" class="relative h-72 overflow-hidden bg-gray-100 dark:bg-gray-700 block cursor-pointer">
+								<img
+									[src]="product.image_url"
+									[alt]="product.name"
+									class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+								/>
+								<div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+								
+								@if (product.stock < 10 && product.stock > 0) {
+									<span class="absolute top-4 right-4 bg-orange-500/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+										¡Últimas unidades!
+									</span>
+								} @else if (product.stock === 0) {
+									<span class="absolute top-4 right-4 bg-gray-800/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+										Agotado
+									</span>
+								}
+							</a>
+
+							<!-- Content -->
+							<div class="p-6 flex-1 flex flex-col">
+								<a [routerLink]="['/productos', product.id]" class="block group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+									<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+										{{ product.name }}
+									</h3>
+								</a>
+								<p class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-2 flex-1">
+									{{ product.description }}
+								</p>
+
+								<div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-700">
+									<div class="flex flex-col">
+										<span class="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider">Precio</span>
+										<span class="text-2xl font-bold text-gray-900 dark:text-white">
+											${{ product.price.toLocaleString('es-CO') }}
+										</span>
+									</div>
+									
+									<button
+										(click)="addToCart(product)"
+										[disabled]="product.stock === 0"
+										class="relative overflow-hidden bg-primary-600 hover:bg-primary-700 disabled:bg-gray-300 disabled:dark:bg-gray-700 disabled:cursor-not-allowed text-white p-3 rounded-xl transition-all shadow-lg shadow-primary-600/30 hover:shadow-primary-600/50 active:scale-95 group/btn"
+										aria-label="Agregar al carrito"
+									>
+										<svg class="w-6 h-6 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+										</svg>
+									</button>
+								</div>
+							</div>
+						</div>
+					}
+				</div>
+			}
+		</main>
+	</div>
+
+	<!-- Mobile Filter Overlay (Optional implementation for full mobile support) -->
+	@if (showMobileFilters()) {
+		<div class="fixed inset-0 z-50 lg:hidden">
+			<div class="absolute inset-0 bg-black/50 backdrop-blur-sm" (click)="toggleFilters()"></div>
+			<div class="absolute inset-y-0 left-0 w-3/4 max-w-xs bg-white dark:bg-gray-900 shadow-2xl p-6 animate-fade-in-right">
+				<div class="flex justify-between items-center mb-8">
+					<h3 class="text-2xl font-bold text-gray-900 dark:text-white">Filtros</h3>
+					<button (click)="toggleFilters()" class="p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+						</svg>
+					</button>
+				</div>
+				
+				<div class="space-y-2">
+					<!-- Mobile Filter Buttons (Same logic as desktop) -->
+					<button (click)="filterByCategory(null); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Todos</button>
+					<button (click)="filterByCategory('helmets'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Cascos</button>
+					<button (click)="filterByCategory('gloves'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Guantes</button>
+					<button (click)="filterByCategory('boots'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Botas</button>
+					<button (click)="filterByCategory('vests'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Chalecos</button>
+				</div>
+			</div>
+		</div>
+	}
+</div>

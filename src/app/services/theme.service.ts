@@ -1,31 +1,46 @@
-import { Injectable, signal, effect } from '@angular/core';
+import { Injectable, signal } from "@angular/core";
 
 @Injectable({
-  providedIn: 'root'
+	providedIn: "root",
 })
 export class ThemeService {
-  isDarkMode = signal<boolean>(false);
+	isDarkMode = signal<boolean>(false);
 
-  constructor() {
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+	constructor() {
+		this.initializeTheme();
+	}
 
-    const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-    this.isDarkMode.set(isDark);
+	private initializeTheme() {
+		// 1. Check localStorage
+		const savedTheme = localStorage.getItem("theme");
 
-    effect(() => {
-      const darkMode = this.isDarkMode();
-      if (darkMode) {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-      }
-    });
-  }
+		// 2. Check System Preference
+		const systemDark = window.matchMedia(
+			"(prefers-color-scheme: dark)"
+		).matches;
 
-  toggleTheme() {
-    this.isDarkMode.update(current => !current);
-  }
+		// 3. Determine initial state
+		// If saved is 'dark', or no saved and system is dark -> Dark Mode
+		const isDark = savedTheme === "dark" || (!savedTheme && systemDark);
+
+		// 4. Set State
+		this.isDarkMode.set(isDark);
+		this.applyTheme(isDark);
+	}
+
+	toggleTheme() {
+		const newMode = !this.isDarkMode();
+		this.isDarkMode.set(newMode);
+		this.applyTheme(newMode);
+	}
+
+	private applyTheme(isDark: boolean) {
+		if (isDark) {
+			document.documentElement.classList.add("dark");
+			localStorage.setItem("theme", "dark");
+		} else {
+			document.documentElement.classList.remove("dark");
+			localStorage.setItem("theme", "light");
+		}
+	}
 }
