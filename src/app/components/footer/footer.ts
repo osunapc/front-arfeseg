@@ -1,12 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
-  selector: 'app-footer',
-  standalone: true,
-  imports: [RouterLink],
-  templateUrl: './footer.html',
+	selector: "app-footer",
+	standalone: true,
+	imports: [RouterLink],
+	templateUrl: "./footer.html",
 })
 export class FooterComponent {
-  currentYear = new Date().getFullYear();
+	themeService = inject(ThemeService);
+
+	currentYear = new Date().getFullYear();
 }

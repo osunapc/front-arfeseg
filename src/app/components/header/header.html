@@ -1,7 +1,7 @@
 <header
-	class="sticky top-0 z-50 w-full transition-all duration-300 bg-gray-100/80 backdrop-blur-xl shadow-sm dark:bg-linear-to-r from-gray-900/85 to-gray-950/90 dark:backdrop-blur-xl  border-b border-red-500/30"
+	class="sticky top-0 z-50 w-full transition-all duration-300 bg-gray-100/80 backdrop-blur-xl shadow-sm dark:bg-linear-to-r from-gray-900/85 to-gray-950/90 dark:backdrop-blur-xl border-b border-red-500/30"
 >
-	<nav class="h-20 flex items-center justify-around ">
+	<nav class="h-20 flex items-center justify-around">
 		<!-- Logo -->
 		<a routerLink="/" class="flex items-center space-x-3 group relative z-50">
 			@if (themeService.isDarkMode()) {
@@ -100,7 +100,7 @@
 				class="relative p-2.5 rounded-full text-gray-400 hover:bg-dark-light hover:text-orange-500 transition-all group active:scale-95"
 			>
 				<svg
-					class="w-6 h-6"
+					class="w-6 h-6 relative z-10"
 					fill="none"
 					stroke="currentColor"
 					viewBox="0 0 24 24"
@@ -109,12 +109,12 @@
 						stroke-linecap="round"
 						stroke-linejoin="round"
 						stroke-width="2"
-						d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+						d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
 					/>
 				</svg>
 				@if (cartService.totalItems() > 0) {
 				<span
-					class="absolute top-0 right-0 bg-brand text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-md animate-bounce-short"
+					class="absolute top-0 right-0 bg-brand bg-orange-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-md animate-bounce-short"
 				>
 					{{ cartService.totalItems() }}
 				</span>
@@ -296,7 +296,7 @@
 				<a
 					routerLink="/login"
 					(click)="closeMenu()"
-					class="block w-full  text-gray-500 text-center py-3 rounded-xl font-medium shadow-lg shadow-brand/30 active:scale-95 transition-transform"
+					class="block w-full text-gray-500 text-center py-3 rounded-xl font-medium shadow-lg shadow-brand/30 active:scale-95 transition-transform"
 				>
 					Ingresar
 				</a>

@@ -1,15 +1,18 @@
-<div class="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-20 transition-colors duration-300">
+<!-- Products Page -->
+<article class="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-20 transition-colors duration-300">
 	<!-- Mobile Filter Toggle -->
 	<div class="lg:hidden container mx-auto px-4 mb-6">
 		<button
 			(click)="toggleFilters()"
 			class="w-full flex items-center justify-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 rounded-xl shadow-sm text-gray-700 dark:text-gray-200 font-bold"
+			aria-label="Abrir filtros de productos"
 		>
 			<svg
 				class="w-5 h-5"
 				fill="none"
 				stroke="currentColor"
 				viewBox="0 0 24 24"
+				aria-hidden="true"
 			>
 				<path
 					stroke-linecap="round"
@@ -24,199 +27,107 @@
 
 	<div class="container mx-auto px-4 flex flex-col lg:flex-row gap-8">
 		<!-- Sidebar Filters (Desktop) -->
-		<aside class="hidden lg:block w-64 flex-shrink-0">
+		<nav class="hidden lg:block w-64 flex-shrink-0" aria-label="Filtros de categorías">
 			<div class="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
-				<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-					<svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+				<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+					<svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
 					</svg>
 					Filtros
-				</h3>
+				</h2>
 				
-				<div class="space-y-3">
-					<button
-						(click)="filterByCategory(null)"
-						[class.bg-primary-50]="selectedCategory() === null"
-						[class.text-primary-700]="selectedCategory() === null"
-						[class.dark:bg-primary-900/20]="selectedCategory() === null"
-						[class.dark:text-primary-400]="selectedCategory() === null"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Todos
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === null"></span>
-					</button>
+				<ul class="space-y-3" role="list">
+					<li>
+						<button
+							(click)="filterByCategory(null)"
+							[class.bg-orange-50]="selectedCategory() === null"
+							[class.text-orange-700]="selectedCategory() === null"
+							[class.dark:bg-orange-900/20]="selectedCategory() === null"
+							[class.dark:text-orange-400]="selectedCategory() === null"
+							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+							aria-label="Mostrar todos los productos"
+						>
+							Todos
+							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === null" aria-hidden="true"></span>
+						</button>
+					</li>
 
-					<button
-						(click)="filterByCategory('helmets')"
-						[class.bg-primary-50]="selectedCategory() === 'helmets'"
-						[class.text-primary-700]="selectedCategory() === 'helmets'"
-						[class.dark:bg-primary-900/20]="selectedCategory() === 'helmets'"
-						[class.dark:text-primary-400]="selectedCategory() === 'helmets'"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Cascos
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'helmets'"></span>
-					</button>
+					<li>
+						<button
+							(click)="filterByCategory('helmets')"
+							[class.bg-orange-50]="selectedCategory() === 'helmets'"
+							[class.text-orange-700]="selectedCategory() === 'helmets'"
+							[class.dark:bg-orange-900/20]="selectedCategory() === 'helmets'"
+							[class.dark:text-orange-400]="selectedCategory() === 'helmets'"
+							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+							aria-label="Filtrar por cascos"
+						>
+							Cascos
+							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === 'helmets'" aria-hidden="true"></span>
+						</button>
+					</li>
 
-					<button
-						(click)="filterByCategory('gloves')"
-						[class.bg-primary-50]="selectedCategory() === 'gloves'"
-						[class.text-primary-700]="selectedCategory() === 'gloves'"
-						[class.dark:bg-primary-900/20]="selectedCategory() === 'gloves'"
-						[class.dark:text-primary-400]="selectedCategory() === 'gloves'"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Guantes
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'gloves'"></span>
-					</button>
+					<li>
+						<button
+							(click)="filterByCategory('gloves')"
+							[class.bg-orange-50]="selectedCategory() === 'gloves'"
+							[class.text-orange-700]="selectedCategory() === 'gloves'"
+							[class.dark:bg-orange-900]="selectedCategory() === 'gloves'"
+							[class.dark:text-orange-400]="selectedCategory() === 'gloves'"
+							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+							aria-label="Filtrar por guantes"
+						>
+							Guantes
+							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === 'gloves'" aria-hidden="true"></span>
+						</button>
+					</li>
 
-					<button
-						(click)="filterByCategory('boots')"
-						[class.bg-primary-50]="selectedCategory() === 'boots'"
-						[class.text-primary-700]="selectedCategory() === 'boots'"
-						[class.dark:bg-primary-900/20]="selectedCategory() === 'boots'"
-						[class.dark:text-primary-400]="selectedCategory() === 'boots'"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Botas
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'boots'"></span>
-					</button>
+					<li>
+						<button
+							(click)="filterByCategory('boots')"
+							[class.bg-orange-50]="selectedCategory() === 'boots'"
+							[class.text-orange-700]="selectedCategory() === 'boots'"
+							[class.dark:bg-orange-900]="selectedCategory() === 'boots'"
+							[class.dark:text-orange-400]="selectedCategory() === 'boots'"
+							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+							aria-label="Filtrar por botas"
+						>
+							Botas
+							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === 'boots'" aria-hidden="true"></span>
+						</button>
+					</li>
 
-					<button
-						(click)="filterByCategory('vests')"
-						[class.bg-primary-50]="selectedCategory() === 'vests'"
-						[class.text-primary-700]="selectedCategory() === 'vests'"
-						[class.dark:bg-primary-900/20]="selectedCategory() === 'vests'"
-						[class.dark:text-primary-400]="selectedCategory() === 'vests'"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Chalecos
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'vests'"></span>
-					</button>
-				</div>
+					<li>
+						<button
+							(click)="filterByCategory('vests')"
+							[class.bg-orange-50]="selectedCategory() === 'vests'"
+							[class.text-orange-700]="selectedCategory() === 'vests'"
+							[class.dark:bg-orange-900]="selectedCategory() === 'vests'"
+							[class.dark:text-orange-400]="selectedCategory() === 'vests'"
+							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+							aria-label="Filtrar por chalecos"
+						>
+							Chalecos
+							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === 'vests'" aria-hidden="true"></span>
+						</button>
+					</li>
+				</ul>
 			</div>
-		</aside>
+		</nav>
 
 		<!-- Main Content -->
 		<main class="flex-1">
-			<div class="mb-8">
-				<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-					Catálogo Profesional
-				</h1>
-				<p class="text-gray-600 dark:text-gray-400 text-lg">
-					Encuentra el equipo de protección certificado ideal para tu industria.
-<div class="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-20 transition-colors duration-300">
-	<!-- Mobile Filter Toggle -->
-	<div class="lg:hidden container mx-auto px-4 mb-6">
-		<button
-			(click)="toggleFilters()"
-			class="w-full flex items-center justify-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 rounded-xl shadow-sm text-gray-700 dark:text-gray-200 font-bold"
-		>
-			<svg
-				class="w-5 h-5"
-				fill="none"
-				stroke="currentColor"
-				viewBox="0 0 24 24"
-			>
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					stroke-width="2"
-					d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
-				/>
-			</svg>
-			Filtrar Productos
-		</button>
-	</div>
-
-	<div class="container mx-auto px-4 flex flex-col lg:flex-row gap-8">
-		<!-- Sidebar Filters (Desktop) -->
-		<aside class="hidden lg:block w-64 flex-shrink-0">
-			<div class="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
-				<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-					<svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-					</svg>
-					Filtros
-				</h3>
-				
-				<div class="space-y-3">
-					<button
-						(click)="filterByCategory(null)"
-						[class.bg-primary-50]="selectedCategory() === null"
-						[class.text-primary-700]="selectedCategory() === null"
-						[class.dark:bg-primary-900/20]="selectedCategory() === null"
-						[class.dark:text-primary-400]="selectedCategory() === null"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Todos
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === null"></span>
-					</button>
-
-					<button
-						(click)="filterByCategory('helmets')"
-						[class.bg-primary-50]="selectedCategory() === 'helmets'"
-						[class.text-primary-700]="selectedCategory() === 'helmets'"
-						[class.dark:bg-primary-900/20]="selectedCategory() === 'helmets'"
-						[class.dark:text-primary-400]="selectedCategory() === 'helmets'"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Cascos
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'helmets'"></span>
-					</button>
-
-					<button
-						(click)="filterByCategory('gloves')"
-						[class.bg-primary-50]="selectedCategory() === 'gloves'"
-						[class.text-primary-700]="selectedCategory() === 'gloves'"
-						[class.dark:bg-primary-900/20]="selectedCategory() === 'gloves'"
-						[class.dark:text-primary-400]="selectedCategory() === 'gloves'"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Guantes
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'gloves'"></span>
-					</button>
-
-					<button
-						(click)="filterByCategory('boots')"
-						[class.bg-primary-50]="selectedCategory() === 'boots'"
-						[class.text-primary-700]="selectedCategory() === 'boots'"
-						[class.dark:bg-primary-900/20]="selectedCategory() === 'boots'"
-						[class.dark:text-primary-400]="selectedCategory() === 'boots'"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Botas
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'boots'"></span>
-					</button>
-
-					<button
-						(click)="filterByCategory('vests')"
-						[class.bg-primary-50]="selectedCategory() === 'vests'"
-						[class.text-primary-700]="selectedCategory() === 'vests'"
-						[class.dark:bg-primary-900/20]="selectedCategory() === 'vests'"
-						[class.dark:text-primary-400]="selectedCategory() === 'vests'"
-						class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-					>
-						Chalecos
-						<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary-400 transition-colors" [class.bg-primary-500]="selectedCategory() === 'vests'"></span>
-					</button>
-				</div>
-			</div>
-		</aside>
-
-		<!-- Main Content -->
-		<main class="flex-1">
-			<div class="mb-8">
-				<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+			<header class="mb-8">
+				<h1 class="text-4xl font-bold text-orange-500 dark:text-orange-600 mb-4">
 					Catálogo Profesional
 				</h1>
 				<p class="text-gray-600 dark:text-gray-400 text-lg">
 					Encuentra el equipo de protección certificado ideal para tu industria.
 				</p>
-			</div>
+			</header>
 
 			@if (loading()) {
-				<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+				<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" role="status" aria-label="Cargando productos">
 					@for (item of [1,2,3,4,5,6]; track item) {
 						<div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm animate-pulse">
 							<div class="h-64 bg-gray-200 dark:bg-gray-700 rounded-xl mb-4"></div>
@@ -230,9 +141,9 @@
 					}
 				</div>
 			} @else {
-				<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+				<ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" role="list">
 					@for (product of products(); track product.id) {
-						<div class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
+						<li class="group bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col">
 							<!-- Image -->
 							<a [routerLink]="['/productos', product.id]" class="relative h-72 overflow-hidden bg-gray-100 dark:bg-gray-700 block cursor-pointer">
 								<img
@@ -255,7 +166,7 @@
 
 							<!-- Content -->
 							<div class="p-6 flex-1 flex flex-col">
-								<a [routerLink]="['/productos', product.id]" class="block group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+								<a [routerLink]="['/productos', product.id]" class="block group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
 									<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
 										{{ product.name }}
 									</h3>
@@ -275,7 +186,7 @@
 									<button
 										(click)="addToCart(product)"
 										[disabled]="product.stock === 0"
-										class="relative overflow-hidden bg-primary-600 hover:bg-primary-700 disabled:bg-gray-300 disabled:dark:bg-gray-700 disabled:cursor-not-allowed text-white p-3 rounded-xl transition-all shadow-lg shadow-primary-600/30 hover:shadow-primary-600/50 active:scale-95 group/btn"
+										class="relative overflow-hidden bg-orange-600 hover:bg-orange-700 disabled:bg-gray-300 disabled:dark:bg-gray-700 disabled:cursor-not-allowed text-white p-3 rounded-xl transition-all shadow-lg shadow-orange-600/30 hover:shadow-orange-600/50 active:scale-95 group/btn"
 										aria-label="Agregar al carrito"
 									>
 										<svg class="w-6 h-6 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -284,36 +195,35 @@
 									</button>
 								</div>
 							</div>
-						</div>
+						</li>
 					}
-				</div>
+				</ul>
 			}
 		</main>
 	</div>
 
-	<!-- Mobile Filter Overlay (Optional implementation for full mobile support) -->
+	<!-- Mobile Filter Overlay -->
 	@if (showMobileFilters()) {
-		<div class="fixed inset-0 z-50 lg:hidden">
+		<aside class="fixed inset-0 z-50 lg:hidden" aria-label="Filtros móviles">
 			<div class="absolute inset-0 bg-black/50 backdrop-blur-sm" (click)="toggleFilters()"></div>
-			<div class="absolute inset-y-0 left-0 w-3/4 max-w-xs bg-white dark:bg-gray-900 shadow-2xl p-6 animate-fade-in-right">
+			<nav class="absolute inset-y-0 left-0 w-3/4 max-w-xs bg-white dark:bg-gray-900 shadow-2xl p-6 animate-fade-in-right">
 				<div class="flex justify-between items-center mb-8">
 					<h3 class="text-2xl font-bold text-gray-900 dark:text-white">Filtros</h3>
-					<button (click)="toggleFilters()" class="p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+					<button (click)="toggleFilters()" class="p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" aria-label="Cerrar filtros">
 						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
 						</svg>
 					</button>
 				</div>
 				
-				<div class="space-y-2">
-					<!-- Mobile Filter Buttons (Same logic as desktop) -->
-					<button (click)="filterByCategory(null); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Todos</button>
-					<button (click)="filterByCategory('helmets'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Cascos</button>
-					<button (click)="filterByCategory('gloves'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Guantes</button>
-					<button (click)="filterByCategory('boots'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Botas</button>
-					<button (click)="filterByCategory('vests'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Chalecos</button>
-				</div>
-			</div>
-		</div>
+				<ul class="space-y-2" role="list">
+					<li><button (click)="filterByCategory(null); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Todos</button></li>
+					<li><button (click)="filterByCategory('helmets'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Cascos</button></li>
+					<li><button (click)="filterByCategory('gloves'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Guantes</button></li>
+					<li><button (click)="filterByCategory('boots'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Botas</button></li>
+					<li><button (click)="filterByCategory('vests'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Chalecos</button></li>
+				</ul>
+			</nav>
+		</aside>
 	}
-</div>
+</article>
