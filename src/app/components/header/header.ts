@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from "@angular/core";
 import { RouterLink, RouterLinkActive } from "@angular/router";
-import { CommonModule } from "@angular/common";
+
 import { ThemeService } from "../../services/theme.service";
 import { CartService } from "../../services/cart.service";
 import { SupabaseService } from "../../services/supabase.service";
@@ -8,7 +8,7 @@ import { SupabaseService } from "../../services/supabase.service";
 @Component({
 	selector: "app-header",
 	standalone: true,
-	imports: [RouterLink, RouterLinkActive, CommonModule],
+	imports: [RouterLink, RouterLinkActive],
 	templateUrl: "./header.html",
 })
 export class HeaderComponent implements OnInit {

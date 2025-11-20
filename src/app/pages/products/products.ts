@@ -1,13 +1,13 @@
 import { Component, OnInit, inject, signal } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { CommonModule } from "@angular/common";
+
 import { SupabaseService } from "../../services/supabase.service";
 import { CartService } from "../../services/cart.service";
 
 @Component({
 	selector: "app-products",
 	standalone: true,
-	imports: [CommonModule, RouterLink],
+	imports: [RouterLink],
 	templateUrl: "./products.html",
 })
 export class ProductsComponent implements OnInit {

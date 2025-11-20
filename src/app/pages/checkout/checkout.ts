@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
 import { SupabaseService } from '../../services/supabase.service';
@@ -8,7 +8,7 @@ import { SupabaseService } from '../../services/supabase.service';
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink],
   templateUrl: './checkout.html',
 })
 export class CheckoutComponent {
