@@ -1,4 +1,4 @@
-import { Injectable, inject } from "@angular/core";
+import { Injectable, inject, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { tap } from "rxjs/operators";
@@ -12,8 +12,19 @@ interface LoginResponse {
 	providedIn: "root",
 })
 export class ApiService {
+	// Señal reactiva para el usuario actual
+	currentUser = signal<any>(null);
+
 	private http = inject(HttpClient);
 	private baseUrl = "http://localhost:3000/api/v1";
+
+	constructor() {
+		// Inicializar la señal con el usuario del localStorage si existe
+		const userStr = localStorage.getItem("user");
+		if (userStr) {
+			this.currentUser.set(JSON.parse(userStr));
+		}
+	}
 
 	// Auth
 	signIn(email: string, password: string): Observable<LoginResponse> {
@@ -24,6 +35,8 @@ export class ApiService {
 					if (response.access_token) {
 						localStorage.setItem("access_token", response.access_token);
 						localStorage.setItem("user", JSON.stringify(response.user));
+						// Actualizar la señal reactiva
+						this.currentUser.set(response.user);
 					}
 				})
 			);
@@ -48,16 +61,22 @@ export class ApiService {
 	signOut(): void {
 		localStorage.removeItem("access_token");
 		localStorage.removeItem("user");
+		// Limpiar la señal reactiva
+		this.currentUser.set(null);
 	}
 
 	getCurrentUser(): any {
-		const userStr = localStorage.getItem("user");
-		return userStr ? JSON.parse(userStr) : null;
+		// Simplemente retorna el valor actual del signal
+		return this.currentUser();
 	}
 
 	isAdmin(): boolean {
-		const user = this.getCurrentUser();
-		return user?.role === "admin" || user?.role === "superadmin";
+		// Verifica que el usuario esté logueado Y que tenga rol admin/superadmin
+		const user = this.currentUser();
+		if (!user) {
+			return false; // Usuario no logueado
+		}
+		return user.role === "admin" || user.role === "superadmin";
 	}
 
 	// Products

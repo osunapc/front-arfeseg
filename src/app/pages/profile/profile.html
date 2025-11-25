@@ -14,7 +14,7 @@
 	</div>
 
 	<div class="container mx-auto px-4 relative z-10">
-		@if (!currentUser()) {
+		@if (!api.currentUser()) {
 		<div
 			class="flex flex-col items-center justify-center min-h-[60vh] animate-fade-in-up"
 		>
@@ -108,7 +108,7 @@
 								class="w-32 h-32 bg-gradient-to-br from-primary-500 to-primary-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-primary-500/30 ring-4 ring-white dark:ring-gray-800"
 							>
 								<span class="text-white font-bold text-5xl">
-									{{ (currentUser()?.email || '')[0]?.toUpperCase() }}
+									{{ (api.currentUser()?.email || '')[0]?.toUpperCase() }}
 								</span>
 							</div>
 							<div
@@ -120,7 +120,7 @@
 							{{ userProfile()?.data.name || 'Usuario' }}
 						</h2>
 						<p class="text-gray-500 dark:text-gray-400 mb-8 font-medium">
-							{{ currentUser()?.email }}
+							{{ api.currentUser()?.email }}
 						</p>
 
 						<div

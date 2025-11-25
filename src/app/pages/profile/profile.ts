@@ -10,23 +10,20 @@ import { ApiService } from "../../services/api.service";
 	templateUrl: "./profile.html",
 })
 export class ProfileComponent implements OnInit {
-	private api = inject(ApiService);
+	api = inject(ApiService);
 	private router = inject(Router);
 
-	currentUser = signal<any>(null);
 	userProfile = signal<any>(null);
 	orders = signal<any[]>([]);
 	loading = signal(true);
 
 	ngOnInit() {
-		const user = this.api.getCurrentUser();
+		const user = this.api.currentUser();
 
 		if (!user) {
 			this.router.navigate(["/login"]);
 			return;
 		}
-
-		this.currentUser.set(user);
 
 		// Cargar perfil y órdenes
 		this.api.getUserProfile(user.id).subscribe({

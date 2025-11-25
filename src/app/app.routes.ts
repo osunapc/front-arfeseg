@@ -1,4 +1,6 @@
 import { Routes } from "@angular/router";
+import { inject } from "@angular/core";
+import { Router } from "@angular/router";
 import { HomeComponent } from "./pages/home/home";
 import { CartComponent } from "./pages/cart/cart";
 import { CheckoutComponent } from "./pages/checkout/checkout";
@@ -9,6 +11,7 @@ import { ProductsComponent } from "./pages/products/products";
 import { LoginComponent } from "./pages/login/login";
 import { RegisterComponent } from "./pages/register/register";
 import { ProfileComponent } from "./pages/profile/profile";
+import { ApiService } from "./services/api.service";
 
 export const routes: Routes = [
 	{ path: "", component: HomeComponent },
@@ -27,6 +30,20 @@ export const routes: Routes = [
 	{ path: "login", component: LoginComponent },
 	{ path: "registro", component: RegisterComponent },
 	{ path: "perfil", component: ProfileComponent },
-	{ path: "admin", component: AdminComponent },
+	{
+		path: "admin",
+		component: AdminComponent,
+		canActivate: [
+			() => {
+				const api = inject(ApiService);
+				const router = inject(Router);
+				if (!api.isAdmin()) {
+					router.navigate(["/"]);
+					return false;
+				}
+				return true;
+			},
+		],
+	},
 	{ path: "**", redirectTo: "" },
 ];

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from "@angular/core";
+import { Component, inject, signal } from "@angular/core";
 import { RouterLink, RouterLinkActive, Router } from "@angular/router";
 
 import { ThemeService } from "../../services/theme.service";
@@ -11,20 +11,13 @@ import { ApiService } from "../../services/api.service";
 	imports: [RouterLink, RouterLinkActive],
 	templateUrl: "./header.html",
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent {
 	themeService = inject(ThemeService);
 	cartService = inject(CartService);
 	api = inject(ApiService);
 	router = inject(Router);
 
-	currentUser = signal<any>(null);
 	isMenuOpen = signal(false);
-
-	ngOnInit() {
-		// Obtener usuario actual de localStorage
-		const user = this.api.getCurrentUser();
-		this.currentUser.set(user);
-	}
 
 	toggleMenu() {
 		this.isMenuOpen.update((val) => !val);
@@ -41,11 +34,11 @@ export class HeaderComponent implements OnInit {
 
 	logout() {
 		this.api.signOut();
-		this.currentUser.set(null);
 		this.router.navigate(["/"]);
 	}
 
 	isAdmin(): boolean {
+		console.log(this.api.currentUser());
 		return this.api.isAdmin();
 	}
 }
