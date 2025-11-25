@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 
-import { SupabaseService } from "../../services/supabase.service";
+import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 
 @Component({
@@ -11,7 +11,7 @@ import { CartService } from "../../services/cart.service";
 	templateUrl: "./products.html",
 })
 export class ProductsComponent implements OnInit {
-	private supabase = inject(SupabaseService);
+	private api = inject(ApiService);
 	private cartService = inject(CartService);
 	private route = inject(ActivatedRoute);
 
@@ -24,7 +24,7 @@ export class ProductsComponent implements OnInit {
 		this.showMobileFilters.update((v) => !v);
 	}
 
-	async ngOnInit() {
+	ngOnInit() {
 		this.route.queryParams.subscribe((params) => {
 			const category = params["category"];
 			if (category) {
@@ -35,32 +35,37 @@ export class ProductsComponent implements OnInit {
 		});
 	}
 
-	async loadProducts() {
+	loadProducts() {
 		this.loading.set(true);
-		try {
-			const data = await this.supabase.getProducts();
-			this.products.set(data || []);
-		} catch (error) {
-			console.error("Error loading products:", error);
-		} finally {
-			this.loading.set(false);
-		}
+		this.api.getProducts().subscribe({
+			next: (data) => {
+				this.products.set(data || []);
+				this.loading.set(false);
+			},
+			error: (error) => {
+				console.error("Error loading products:", error);
+				this.loading.set(false);
+			},
+		});
 	}
 
-	async filterByCategory(category: string | null) {
+	filterByCategory(category: string | null) {
 		this.selectedCategory.set(category);
 		this.loading.set(true);
-		try {
-			if (category) {
-				const data = await this.supabase.getProductsByCategory(category);
-				this.products.set(data || []);
-			} else {
-				await this.loadProducts();
-			}
-		} catch (error) {
-			console.error("Error filtering products:", error);
-		} finally {
-			this.loading.set(false);
+
+		if (category) {
+			this.api.getProductsByCategory(category).subscribe({
+				next: (data) => {
+					this.products.set(data || []);
+					this.loading.set(false);
+				},
+				error: (error) => {
+					console.error("Error filtering products:", error);
+					this.loading.set(false);
+				},
+			});
+		} else {
+			this.loadProducts();
 		}
 	}
 

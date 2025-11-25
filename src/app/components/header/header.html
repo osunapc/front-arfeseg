@@ -35,27 +35,6 @@
 			>
 				Nosotros
 			</a>
-			<a
-				routerLink="/contacto"
-				routerLinkActive="text-orange-500 bg-brand/10"
-				class="px-4 py-2 rounded-lg text-orange-700 hover:text-orange-500 hover:bg-dark-light transition-all font-medium"
-			>
-				Contacto
-			</a>
-			@if (supabase.isAdmin()) {
-			<a
-				routerLink="/admin"
-				routerLinkActive="text-orange-400"
-				class="ml-2 px-4 py-2 rounded-full text-sm font-bold bg-linear-to-r from-yellow-400/20 to-orange-400/20 text-orange-400 border border-orange-800 hover:shadow-md transition-all"
-			>
-				Admin Panel
-			</a>
-			}
-		</div>
-
-		<!-- Right Actions -->
-		<div class="flex gap-3 items-center space-x-3 md:space-x-4">
-			<!--boton tema  -->
 			<button
 				(click)="handleThemeToggle()"
 				class="p-2.5 rounded-full text-gray-400 hover:bg-dark-light hover:text-orange-500 transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 active:scale-95"

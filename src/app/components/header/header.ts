@@ -1,9 +1,9 @@
 import { Component, inject, OnInit, signal } from "@angular/core";
-import { RouterLink, RouterLinkActive } from "@angular/router";
+import { RouterLink, RouterLinkActive, Router } from "@angular/router";
 
 import { ThemeService } from "../../services/theme.service";
 import { CartService } from "../../services/cart.service";
-import { SupabaseService } from "../../services/supabase.service";
+import { ApiService } from "../../services/api.service";
 
 @Component({
 	selector: "app-header",
@@ -14,20 +14,16 @@ import { SupabaseService } from "../../services/supabase.service";
 export class HeaderComponent implements OnInit {
 	themeService = inject(ThemeService);
 	cartService = inject(CartService);
-	supabase = inject(SupabaseService);
+	api = inject(ApiService);
+	router = inject(Router);
 
 	currentUser = signal<any>(null);
 	isMenuOpen = signal(false);
 
-	async ngOnInit() {
-		try {
-			const session = await this.supabase.getSession();
-			this.currentUser.set(session?.user || null);
-
-			// Listen for auth changes if needed, but for now just initial load
-		} catch (error) {
-			console.error("Error loading user session:", error);
-		}
+	ngOnInit() {
+		// Obtener usuario actual de localStorage
+		const user = this.api.getCurrentUser();
+		this.currentUser.set(user);
 	}
 
 	toggleMenu() {
@@ -41,5 +37,15 @@ export class HeaderComponent implements OnInit {
 	handleThemeToggle() {
 		console.log("Theme toggle button clicked");
 		this.themeService.toggleTheme();
+	}
+
+	logout() {
+		this.api.signOut();
+		this.currentUser.set(null);
+		this.router.navigate(["/"]);
+	}
+
+	isAdmin(): boolean {
+		return this.api.isAdmin();
 	}
 }

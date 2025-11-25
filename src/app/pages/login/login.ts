@@ -1,40 +1,44 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, inject, signal } from "@angular/core";
+import { Router, RouterLink } from "@angular/router";
 
-import { FormsModule } from '@angular/forms';
-import { SupabaseService } from '../../services/supabase.service';
+import { FormsModule } from "@angular/forms";
+import { ApiService } from "../../services/api.service";
 
 @Component({
-  selector: 'app-login',
-  standalone: true,
-  imports: [FormsModule, RouterLink],
-  templateUrl: './login.html',
+	selector: "app-login",
+	standalone: true,
+	imports: [FormsModule, RouterLink],
+	templateUrl: "./login.html",
 })
 export class LoginComponent {
-  private supabase = inject(SupabaseService);
-  private router = inject(Router);
+	private api = inject(ApiService);
+	private router = inject(Router);
 
-  email = '';
-  password = '';
-  loading = signal(false);
-  error = signal('');
+	email = "";
+	password = "";
+	loading = signal(false);
+	error = signal("");
 
-  async login() {
-    if (!this.email || !this.password) {
-      this.error.set('Por favor completa todos los campos');
-      return;
-    }
+	login() {
+		if (!this.email || !this.password) {
+			this.error.set("Por favor completa todos los campos");
+			return;
+		}
 
-    this.loading.set(true);
-    this.error.set('');
+		this.loading.set(true);
+		this.error.set("");
 
-    try {
-      await this.supabase.signIn(this.email, this.password);
-      this.router.navigate(['/perfil']);
-    } catch (err: any) {
-      this.error.set(err.message || 'Error al iniciar sesión');
-    } finally {
-      this.loading.set(false);
-    }
-  }
+		this.api.signIn(this.email, this.password).subscribe({
+			next: (response) => {
+				this.router.navigate(["/perfil"]);
+			},
+			error: (err) => {
+				this.error.set(err.error?.message || "Error al iniciar sesión");
+				this.loading.set(false);
+			},
+			complete: () => {
+				this.loading.set(false);
+			},
+		});
+	}
 }

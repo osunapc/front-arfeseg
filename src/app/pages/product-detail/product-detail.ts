@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from "@angular/core";
 
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { SupabaseService } from "../../services/supabase.service";
+import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 
 @Component({
@@ -12,31 +12,33 @@ import { CartService } from "../../services/cart.service";
 })
 export class ProductDetailComponent implements OnInit {
 	private route = inject(ActivatedRoute);
-	private supabase = inject(SupabaseService);
+	private api = inject(ApiService);
 	private cartService = inject(CartService);
 
 	product = signal<any>(null);
 	loading = signal(true);
 
-	async ngOnInit() {
-		this.route.params.subscribe(async (params) => {
+	ngOnInit() {
+		this.route.params.subscribe((params) => {
 			const id = params["id"];
 			if (id) {
-				await this.loadProduct(id);
+				this.loadProduct(+id);
 			}
 		});
 	}
 
-	async loadProduct(id: string) {
+	loadProduct(id: number) {
 		this.loading.set(true);
-		try {
-			const data = await this.supabase.getProduct(id);
-			this.product.set(data);
-		} catch (error) {
-			console.error("Error loading product:", error);
-		} finally {
-			this.loading.set(false);
-		}
+		this.api.getProduct(id).subscribe({
+			next: (data) => {
+				this.product.set(data);
+				this.loading.set(false);
+			},
+			error: (error) => {
+				console.error("Error loading product:", error);
+				this.loading.set(false);
+			},
+		});
 	}
 
 	addToCart() {
