@@ -127,4 +127,22 @@ export class ApiService {
 	updateUserProfile(userId: number, profile: any): Observable<any> {
 		return this.http.patch<any>(`${this.baseUrl}/users/${userId}`, profile);
 	}
+
+	// Payments
+	getPaymentSignature(
+		reference: string,
+		amountInCents: number,
+		currency: string
+	): Observable<{ signature: string }> {
+		return this.http.get<{ signature: string }>(
+			`${this.baseUrl}/payments/signature`,
+			{
+				params: {
+					reference,
+					amountInCents: amountInCents.toString(),
+					currency,
+				},
+			}
+		);
+	}
 }
