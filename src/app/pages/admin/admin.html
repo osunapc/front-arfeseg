@@ -342,15 +342,95 @@
 				<div>
 					<label
 						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-						>URL de Imagen</label
+						>Imagen del Producto</label
 					>
-					<input
-						type="url"
-						[(ngModel)]="formData.image_url"
-						name="image_url"
-						required
-						class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
-					/>
+					<div
+						class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg hover:border-primary-500 dark:hover:border-primary-400 transition-colors cursor-pointer"
+						(click)="fileInput.click()"
+					>
+						<div class="space-y-1 text-center">
+							<svg
+								class="mx-auto h-12 w-12 text-gray-400"
+								stroke="currentColor"
+								fill="none"
+								viewBox="0 0 48 48"
+								aria-hidden="true"
+							>
+								<path
+									d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+							<div
+								class="flex text-sm text-gray-600 dark:text-gray-400 justify-center"
+							>
+								<label
+									for="file-upload"
+									class="relative cursor-pointer bg-white dark:bg-gray-800 rounded-md font-medium text-primary-600 dark:text-primary-400 hover:text-primary-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary-500"
+								>
+									<span>Sube un archivo</span>
+									<input
+										id="file-upload"
+										#fileInput
+										name="file-upload"
+										type="file"
+										class="sr-only"
+										(change)="onFileSelected($event)"
+										accept="image/*"
+									/>
+								</label>
+								<p class="pl-1">o arrastra y suelta</p>
+							</div>
+							<p class="text-xs text-gray-500 dark:text-gray-400">
+								PNG, JPG, GIF hasta 10MB
+							</p>
+						</div>
+					</div>
+					@if (selectedFile()) {
+					<div
+						class="mt-2 flex items-center gap-2 text-sm text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 p-2 rounded-lg"
+					>
+						<svg
+							class="w-5 h-5"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M5 13l4 4L19 7"
+							></path>
+						</svg>
+						<span class="font-medium truncate">{{ selectedFile()!.name }}</span>
+						<span class="text-xs text-gray-500 dark:text-gray-400"
+							>({{ (selectedFile()!.size / 1024 / 1024).toFixed(2) }} MB)</span
+						>
+					</div>
+					} @else if (editingProduct() && formData.image_url) {
+					<div
+						class="mt-2 flex items-center gap-4 p-2 border border-gray-200 dark:border-gray-700 rounded-lg"
+					>
+						<img
+							[src]="formData.image_url"
+							alt="Current product image"
+							class="w-12 h-12 object-cover rounded-lg"
+						/>
+						<div class="flex-1 min-w-0">
+							<p
+								class="text-sm font-medium text-gray-900 dark:text-white truncate"
+							>
+								Imagen actual
+							</p>
+							<p class="text-xs text-gray-500 dark:text-gray-400 truncate">
+								{{ formData.image_url.split('/').pop() }}
+							</p>
+						</div>
+					</div>
+					}
 				</div>
 
 				<div class="flex gap-2">

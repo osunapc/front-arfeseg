@@ -95,12 +95,12 @@ export class ApiService {
 		return this.http.get<any>(`${this.baseUrl}/products/${id}`);
 	}
 
-	createProduct(product: any): Observable<any> {
-		return this.http.post<any>(`${this.baseUrl}/products`, product);
+	createProduct(productData: FormData): Observable<any> {
+		return this.http.post<any>(`${this.baseUrl}/products`, productData);
 	}
 
-	updateProduct(id: number, product: any): Observable<any> {
-		return this.http.patch<any>(`${this.baseUrl}/products/${id}`, product);
+	updateProduct(id: number, productData: FormData): Observable<any> {
+		return this.http.patch<any>(`${this.baseUrl}/products/${id}`, productData);
 	}
 
 	deleteProduct(id: number): Observable<void> {

@@ -68,6 +68,15 @@ export class AdminComponent implements OnInit {
 		stock: 0,
 	};
 
+	selectedFile = signal<File | null>(null);
+
+	onFileSelected(event: any) {
+		const file = event.target.files[0];
+		if (file) {
+			this.selectedFile.set(file);
+		}
+	}
+
 	ngOnInit() {
 		const user = this.api.getCurrentUser();
 
@@ -167,23 +176,36 @@ export class AdminComponent implements OnInit {
 	saveProduct() {
 		this.savingProduct.set(true);
 
+		const data = new FormData();
+		data.append("name", this.formData.name);
+		data.append("description", this.formData.description);
+		data.append("price", this.formData.price.toString());
+		data.append("category", this.formData.category);
+		data.append("stock", this.formData.stock.toString());
+
+		// Si hay archivo seleccionado, lo agregamos
+		if (this.selectedFile()) {
+			data.append("image", this.selectedFile()!);
+		} else if (this.formData.image_url) {
+			// Si no hay archivo pero hay URL (edición sin cambiar imagen), la enviamos
+			data.append("image_url", this.formData.image_url);
+		}
+
 		if (this.editingProduct()) {
-			this.api
-				.updateProduct(this.editingProduct().id, this.formData)
-				.subscribe({
-					next: () => {
-						this.resetForm();
-						this.editingProduct.set(null);
-						this.loadProducts();
-						this.savingProduct.set(false);
-					},
-					error: (error) => {
-						console.error("Error updating product:", error);
-						this.savingProduct.set(false);
-					},
-				});
+			this.api.updateProduct(this.editingProduct().id, data).subscribe({
+				next: () => {
+					this.resetForm();
+					this.editingProduct.set(null);
+					this.loadProducts();
+					this.savingProduct.set(false);
+				},
+				error: (error) => {
+					console.error("Error updating product:", error);
+					this.savingProduct.set(false);
+				},
+			});
 		} else {
-			this.api.createProduct(this.formData).subscribe({
+			this.api.createProduct(data).subscribe({
 				next: () => {
 					this.resetForm();
 					this.editingProduct.set(null);
@@ -220,6 +242,7 @@ export class AdminComponent implements OnInit {
 			category: "helmets",
 			stock: 0,
 		};
+		this.selectedFile.set(null);
 	}
 
 	logout() {
