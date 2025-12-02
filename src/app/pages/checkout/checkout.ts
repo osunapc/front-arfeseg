@@ -34,12 +34,15 @@ export class CheckoutComponent {
 		this.processing.set(true);
 		this.error.set("");
 
+		const user = this.api.getCurrentUser();
+
 		const orderData = {
 			customer_name: this.customerData.name,
 			customer_email: this.customerData.email,
 			customer_phone: this.customerData.phone,
 			customer_address: this.customerData.address,
 			total_amount: this.cartService.totalPrice(),
+			user_id: user ? user.id : null,
 			items: this.cartService.items().map((item) => ({
 				product_id: item.id,
 				quantity: item.quantity,
@@ -50,24 +53,14 @@ export class CheckoutComponent {
 		// 1. Crear orden
 		this.api.createOrder(orderData).subscribe({
 			next: (order) => {
-				console.log("✅ Orden creada:", order);
-
 				// 2. Obtener firma
 				const amountInCents = Math.round(order.total_amount * 100);
-				console.log("💰 Solicitando firma para:", {
-					orderId: order.id,
-					amountInCents,
-					currency: "COP",
-				});
 
 				this.api
 					.getPaymentSignature(order.id.toString(), amountInCents, "COP")
 					.subscribe({
 						next: (signatureResponse) => {
-							console.log("🔐 Firma recibida:", signatureResponse);
-
 							// 3. Abrir Widget de Wompi
-							console.log("🚀 Abriendo Widget de Wompi...");
 							this.openWompiWidget(
 								order.id,
 								amountInCents,
@@ -75,14 +68,12 @@ export class CheckoutComponent {
 							);
 						},
 						error: (err) => {
-							console.error("❌ Error al obtener firma:", err);
 							this.error.set("Error al procesar el pago. Intenta nuevamente.");
 							this.processing.set(false);
 						},
 					});
 			},
 			error: (err) => {
-				console.error("❌ Error al crear orden:", err);
 				this.error.set("Ocurrió un error al procesar tu pedido.");
 				this.processing.set(false);
 			},
@@ -94,18 +85,8 @@ export class CheckoutComponent {
 		amountInCents: number,
 		integrity: string
 	) {
-		console.log("📦 Configurando Widget con:", {
-			orderId,
-			amountInCents,
-			integrity,
-			publicKey: environment.wompiPublicKey,
-		});
-
 		// Verificar que el script de Wompi esté cargado
 		if (!(window as any).WidgetCheckout) {
-			console.error(
-				"❌ WidgetCheckout no está disponible. Verifica que el script de Wompi esté cargado."
-			);
 			this.error.set("Error al cargar el sistema de pagos. Recarga la página.");
 			this.processing.set(false);
 			return;
@@ -121,10 +102,7 @@ export class CheckoutComponent {
 			},
 		});
 
-		console.log("✅ Widget creado, abriendo...");
 		checkout.open((result: any) => {
-			console.log("📊 Resultado del pago:", result);
-
 			if (result.transaction?.status === "APPROVED") {
 				this.orderSuccess.set(true);
 				this.cartService.clearCart();

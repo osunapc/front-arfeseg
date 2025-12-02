@@ -119,6 +119,14 @@ export class ApiService {
 		return this.http.get<any>(`${this.baseUrl}/orders/stats/all`);
 	}
 
+	getAllOrders(): Observable<any[]> {
+		return this.http.get<any[]>(`${this.baseUrl}/orders`);
+	}
+
+	deleteOrder(id: number): Observable<void> {
+		return this.http.delete<void>(`${this.baseUrl}/orders/${id}`);
+	}
+
 	// Users
 	getUserProfile(userId: number): Observable<any> {
 		return this.http.get<any>(`${this.baseUrl}/users/${userId}`);

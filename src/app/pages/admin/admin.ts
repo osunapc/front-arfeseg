@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from "@angular/core";
+import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 
 import { FormsModule } from "@angular/forms";
@@ -14,15 +14,50 @@ export class AdminComponent implements OnInit {
 	private api = inject(ApiService);
 	private router = inject(Router);
 
+	// Tabs
+	activeTab = signal<"orders" | "products">("orders");
+
+	// Data
 	products = signal<any[]>([]);
 	orders = signal<any[]>([]);
 	editingProduct = signal<any>(null);
+
+	// Loading states
 	loadingProducts = signal(false);
 	loadingOrders = signal(false);
 	savingProduct = signal(false);
+
+	// Stats
 	totalProducts = signal(0);
 	totalOrders = signal(0);
 	totalSales = signal(0);
+
+	// Pagination
+	productPage = signal(1);
+	orderPage = signal(1);
+	itemsPerPage = 10;
+
+	// Computed - Paginación de productos
+	totalProductPages = computed(() =>
+		Math.ceil(this.products().length / this.itemsPerPage)
+	);
+
+	paginatedProducts = computed(() => {
+		const start = (this.productPage() - 1) * this.itemsPerPage;
+		const end = start + this.itemsPerPage;
+		return this.products().slice(start, end);
+	});
+
+	// Computed - Paginación de órdenes
+	totalOrderPages = computed(() =>
+		Math.ceil(this.orders().length / this.itemsPerPage)
+	);
+
+	paginatedOrders = computed(() => {
+		const start = (this.orderPage() - 1) * this.itemsPerPage;
+		const end = start + this.itemsPerPage;
+		return this.orders().slice(start, end);
+	});
 
 	formData = {
 		name: "",
@@ -71,22 +106,43 @@ export class AdminComponent implements OnInit {
 
 	loadOrders() {
 		this.loadingOrders.set(true);
+
+		// Cargar estadísticas
 		this.api.getOrderStats().subscribe({
 			next: (stats) => {
-				const orders = stats || [];
-				this.orders.set(orders);
-				this.totalOrders.set(orders.length);
-				this.totalSales.set(
-					orders.reduce(
-						(sum: number, order: any) => sum + order.total_amount,
-						0
-					)
-				);
+				if (stats) {
+					this.totalOrders.set(stats.total || 0);
+					this.totalSales.set(stats.totalRevenue || 0);
+				}
+			},
+			error: (error) => {
+				console.error("Error loading stats:", error);
+			},
+		});
+
+		// Cargar lista de órdenes
+		this.api.getAllOrders().subscribe({
+			next: (orders) => {
+				this.orders.set(orders || []);
 				this.loadingOrders.set(false);
 			},
 			error: (error) => {
 				console.error("Error loading orders:", error);
 				this.loadingOrders.set(false);
+			},
+		});
+	}
+
+	deleteOrder(id: number) {
+		if (!confirm("¿Estás seguro de que deseas eliminar esta orden?")) return;
+
+		this.api.deleteOrder(id).subscribe({
+			next: () => {
+				this.loadOrders();
+			},
+			error: (error) => {
+				console.error("Error deleting order:", error);
+				alert("Error al eliminar la orden");
 			},
 		});
 	}
@@ -177,6 +233,7 @@ export class AdminComponent implements OnInit {
 			processing: "Procesando",
 			completed: "Completado",
 			cancelled: "Cancelado",
+			failed: "Fallido",
 		};
 		return statusMap[status] || status;
 	}
@@ -188,6 +245,7 @@ export class AdminComponent implements OnInit {
 			case "processing":
 				return "bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400";
 			case "cancelled":
+			case "failed":
 				return "bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400";
 			default:
 				return "bg-yellow-100 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400";
