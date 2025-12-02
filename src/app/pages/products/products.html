@@ -52,65 +52,22 @@
 						</button>
 					</li>
 
-					<li>
-						<button
-							(click)="filterByCategory('helmets')"
-							[class.bg-orange-50]="selectedCategory() === 'helmets'"
-							[class.text-orange-700]="selectedCategory() === 'helmets'"
-							[class.dark:bg-orange-900/20]="selectedCategory() === 'helmets'"
-							[class.dark:text-orange-400]="selectedCategory() === 'helmets'"
-							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-							aria-label="Filtrar por cascos"
-						>
-							Cascos
-							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === 'helmets'" aria-hidden="true"></span>
-						</button>
-					</li>
-
-					<li>
-						<button
-							(click)="filterByCategory('gloves')"
-							[class.bg-orange-50]="selectedCategory() === 'gloves'"
-							[class.text-orange-700]="selectedCategory() === 'gloves'"
-							[class.dark:bg-orange-900]="selectedCategory() === 'gloves'"
-							[class.dark:text-orange-400]="selectedCategory() === 'gloves'"
-							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-							aria-label="Filtrar por guantes"
-						>
-							Guantes
-							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === 'gloves'" aria-hidden="true"></span>
-						</button>
-					</li>
-
-					<li>
-						<button
-							(click)="filterByCategory('boots')"
-							[class.bg-orange-50]="selectedCategory() === 'boots'"
-							[class.text-orange-700]="selectedCategory() === 'boots'"
-							[class.dark:bg-orange-900]="selectedCategory() === 'boots'"
-							[class.dark:text-orange-400]="selectedCategory() === 'boots'"
-							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-							aria-label="Filtrar por botas"
-						>
-							Botas
-							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === 'boots'" aria-hidden="true"></span>
-						</button>
-					</li>
-
-					<li>
-						<button
-							(click)="filterByCategory('vests')"
-							[class.bg-orange-50]="selectedCategory() === 'vests'"
-							[class.text-orange-700]="selectedCategory() === 'vests'"
-							[class.dark:bg-orange-900]="selectedCategory() === 'vests'"
-							[class.dark:text-orange-400]="selectedCategory() === 'vests'"
-							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-							aria-label="Filtrar por chalecos"
-						>
-							Chalecos
-							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === 'vests'" aria-hidden="true"></span>
-						</button>
-					</li>
+					@for (category of categories; track category.id) {
+						<li>
+							<button
+								(click)="filterByCategory(category.id)"
+								[class.bg-orange-50]="selectedCategory() === category.id"
+								[class.text-orange-700]="selectedCategory() === category.id"
+								[class.dark:bg-orange-900/20]="selectedCategory() === category.id"
+								[class.dark:text-orange-400]="selectedCategory() === category.id"
+								class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+								[attr.aria-label]="'Filtrar por ' + category.name"
+							>
+								{{ category.name }}
+								<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === category.id" aria-hidden="true"></span>
+							</button>
+						</li>
+					}
 				</ul>
 			</div>
 		</nav>
@@ -218,10 +175,9 @@
 				
 				<ul class="space-y-2" role="list">
 					<li><button (click)="filterByCategory(null); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Todos</button></li>
-					<li><button (click)="filterByCategory('helmets'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Cascos</button></li>
-					<li><button (click)="filterByCategory('gloves'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Guantes</button></li>
-					<li><button (click)="filterByCategory('boots'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Botas</button></li>
-					<li><button (click)="filterByCategory('vests'); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Chalecos</button></li>
+					@for (category of categories; track category.id) {
+						<li><button (click)="filterByCategory(category.id); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">{{ category.name }}</button></li>
+					}
 				</ul>
 			</nav>
 		</aside>

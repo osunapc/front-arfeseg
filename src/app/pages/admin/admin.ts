@@ -4,6 +4,8 @@ import { Router, RouterLink } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { ApiService } from "../../services/api.service";
 
+import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
+
 @Component({
 	selector: "app-admin",
 	standalone: true,
@@ -11,6 +13,7 @@ import { ApiService } from "../../services/api.service";
 	templateUrl: "./admin.html",
 })
 export class AdminComponent implements OnInit {
+	categories = PRODUCT_CATEGORIES;
 	private api = inject(ApiService);
 	private router = inject(Router);
 

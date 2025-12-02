@@ -4,6 +4,8 @@ import { ActivatedRoute, RouterLink } from "@angular/router";
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 
+import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
+
 @Component({
 	selector: "app-products",
 	standalone: true,
@@ -11,6 +13,7 @@ import { CartService } from "../../services/cart.service";
 	templateUrl: "./products.html",
 })
 export class ProductsComponent implements OnInit {
+	categories = PRODUCT_CATEGORIES;
 	private api = inject(ApiService);
 	private cartService = inject(CartService);
 	private route = inject(ActivatedRoute);

@@ -33,18 +33,18 @@
 		</div>
 
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-			<!-- Category 1 -->
+			@for (category of categories; track category.id) {
 			<a
 				routerLink="/productos"
-				[queryParams]="{category: 'helmets'}"
+				[queryParams]="{category: category.id}"
 				class="group relative h-80 rounded-3xl overflow-hidden cursor-pointer"
 			>
 				<div
 					class="absolute inset-0 bg-linear-to-b from-transparent to-black/80 z-10"
 				></div>
 				<img
-					src="https://images.pexels.com/photos/2209529/pexels-photo-2209529.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-					alt="Cascos"
+					[src]="category.image"
+					[alt]="category.name"
 					class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
 				/>
 				<div class="absolute bottom-0 left-0 p-8 z-20 w-full">
@@ -61,141 +61,21 @@
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
-								d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+								[attr.d]="category.icon"
 							/>
 						</svg>
 					</div>
-					<h3 class="text-2xl font-bold text-white mb-2">Cascos</h3>
+					<h3 class="text-2xl font-bold text-white mb-2">
+						{{ category.name }}
+					</h3>
 					<p
 						class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0"
 					>
-						Protección craneal certificada
+						{{ category.description }}
 					</p>
 				</div>
 			</a>
-
-			<!-- Category 2 -->
-			<a
-				routerLink="/productos"
-				[queryParams]="{category: 'gloves'}"
-				class="group relative h-80 rounded-3xl overflow-hidden cursor-pointer"
-			>
-				<div
-					class="absolute inset-0 bg-linear-to-b from-transparent to-black/80 z-10"
-				></div>
-				<img
-					src="https://images.pexels.com/photos/3825527/pexels-photo-3825527.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-					alt="Guantes"
-					class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-				/>
-				<div class="absolute bottom-0 left-0 p-8 z-20 w-full">
-					<div
-						class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center mb-4 text-white"
-					>
-						<svg
-							class="w-6 h-6"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"
-							/>
-						</svg>
-					</div>
-					<h3 class="text-2xl font-bold text-white mb-2">Guantes</h3>
-					<p
-						class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0"
-					>
-						Seguridad manual avanzada
-					</p>
-				</div>
-			</a>
-
-			<!-- Category 3 -->
-			<a
-				routerLink="/productos"
-				[queryParams]="{category: 'boots'}"
-				class="group relative h-80 rounded-3xl overflow-hidden cursor-pointer"
-			>
-				<div
-					class="absolute inset-0 bg-linear-to-b from-transparent to-black/80 z-10"
-				></div>
-				<img
-					src="https://images.pexels.com/photos/163508/work-boots-safety-boots-safety-shoes-work-shoes-163508.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-					alt="Botas"
-					class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-				/>
-				<div class="absolute bottom-0 left-0 p-8 z-20 w-full">
-					<div
-						class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center mb-4 text-white"
-					>
-						<svg
-							class="w-6 h-6"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
-							/>
-						</svg>
-					</div>
-					<h3 class="text-2xl font-bold text-white mb-2">Calzado</h3>
-					<p
-						class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0"
-					>
-						Soporte y resistencia
-					</p>
-				</div>
-			</a>
-
-			<!-- Category 4 -->
-			<a
-				routerLink="/productos"
-				[queryParams]="{category: 'vests'}"
-				class="group relative h-80 rounded-3xl overflow-hidden cursor-pointer"
-			>
-				<div
-					class="absolute inset-0 bg-linear-to-b from-transparent to-black/80 z-10"
-				></div>
-				<img
-					src="https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-					alt="Chalecos"
-					class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-				/>
-				<div class="absolute bottom-0 left-0 p-8 z-20 w-full">
-					<div
-						class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center mb-4 text-white"
-					>
-						<svg
-							class="w-6 h-6"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-							/>
-						</svg>
-					</div>
-					<h3 class="text-2xl font-bold text-white mb-2">Ropa</h3>
-					<p
-						class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0"
-					>
-						Visibilidad y confort
-					</p>
-				</div>
-			</a>
+			}
 		</div>
 	</div>
 </section>
