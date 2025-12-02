@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { tap } from "rxjs/operators";
+import { environment } from "../../environments/environment";
 
 interface LoginResponse {
 	access_token: string;
@@ -16,7 +17,7 @@ export class ApiService {
 	currentUser = signal<any>(null);
 
 	private http = inject(HttpClient);
-	private baseUrl = "http://localhost:3000/api/v1";
+	private baseUrl = environment.apiUrl;
 
 	constructor() {
 		// Inicializar la señal con el usuario del localStorage si existe

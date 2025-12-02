@@ -25,11 +25,10 @@ export class ProfileComponent implements OnInit {
 			return;
 		}
 
-		// Cargar perfil y órdenes
+		// Cargar perfil y órdenes 
 		this.api.getUserProfile(user.id).subscribe({
 			next: (profile) => {
 				this.userProfile.set(profile);
-				console.log(this.userProfile());
 			},
 			error: (error) => {
 				console.error("Error loading profile:", error);

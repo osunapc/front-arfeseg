@@ -53,16 +53,16 @@ export class CheckoutComponent {
 		// 1. Crear orden
 		this.api.createOrder(orderData).subscribe({
 			next: (order) => {
-				// 2. Obtener firma
+				// 2. Obtener firma usando la referencia única
 				const amountInCents = Math.round(order.total_amount * 100);
 
 				this.api
-					.getPaymentSignature(order.id.toString(), amountInCents, "COP")
+					.getPaymentSignature(order.reference, amountInCents, "COP")
 					.subscribe({
 						next: (signatureResponse) => {
 							// 3. Abrir Widget de Wompi
 							this.openWompiWidget(
-								order.id,
+								order.reference,
 								amountInCents,
 								signatureResponse.signature
 							);
@@ -81,7 +81,7 @@ export class CheckoutComponent {
 	}
 
 	private openWompiWidget(
-		orderId: number,
+		reference: string,
 		amountInCents: number,
 		integrity: string
 	) {
@@ -95,7 +95,7 @@ export class CheckoutComponent {
 		const checkout = new (window as any).WidgetCheckout({
 			currency: "COP",
 			amountInCents: amountInCents,
-			reference: orderId.toString(),
+			reference: reference,
 			publicKey: environment.wompiPublicKey,
 			signature: {
 				integrity: integrity,
