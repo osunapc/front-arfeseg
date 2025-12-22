@@ -30,7 +30,7 @@ export class ApiService {
 	// Auth
 	signIn(email: string, password: string): Observable<LoginResponse> {
 		return this.http
-			.post<LoginResponse>(`${this.baseUrl}/login`, { email, password })
+			.post<LoginResponse>(`${this.baseUrl}/auth/login`, { email, password })
 			.pipe(
 				tap((response) => {
 					if (response.access_token) {
@@ -57,6 +57,35 @@ export class ApiService {
 			ciudad,
 			name,
 		});
+	}
+
+	forgotPassword(email: string): Observable<any> {
+		const url = `${this.baseUrl}/auth/forgot-password`;
+		console.log("🟡 [FRONTEND] ForgotPassword - URL completa:", url);
+		console.log("🟡 [FRONTEND] ForgotPassword - baseUrl:", this.baseUrl);
+		console.log("🟡 [FRONTEND] ForgotPassword - Email:", email);
+
+		return this.http.post(url, { email }).pipe(
+			tap({
+				next: (response) =>
+					console.log(
+						"✅ [FRONTEND] ForgotPassword - Respuesta exitosa:",
+						response
+					),
+				error: (error) => {
+					console.error("❌ [FRONTEND] ForgotPassword - Error:", error);
+					console.error(
+						"❌ [FRONTEND] ForgotPassword - Error status:",
+						error.status
+					);
+					console.error("❌ [FRONTEND] ForgotPassword - Error URL:", error.url);
+				},
+			})
+		);
+	}
+
+	resetPassword(data: any): Observable<any> {
+		return this.http.post(`${this.baseUrl}/auth/reset-password`, data);
 	}
 
 	signOut(): void {

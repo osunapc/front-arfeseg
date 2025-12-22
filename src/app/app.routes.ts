@@ -11,6 +11,8 @@ import { ProductsComponent } from "./pages/products/products";
 import { LoginComponent } from "./pages/login/login";
 import { RegisterComponent } from "./pages/register/register";
 import { ProfileComponent } from "./pages/profile/profile";
+import { ForgotPasswordComponent } from "./pages/forgot-password/forgot-password";
+import { ResetPasswordComponent } from "./pages/reset-password/reset-password";
 import { ApiService } from "./services/api.service";
 
 export const routes: Routes = [
@@ -29,6 +31,8 @@ export const routes: Routes = [
 	{ path: "contacto", component: ContactComponent },
 	{ path: "login", component: LoginComponent },
 	{ path: "registro", component: RegisterComponent },
+	{ path: "forgot-password", component: ForgotPasswordComponent },
+	{ path: "reset-password", component: ResetPasswordComponent },
 	{ path: "perfil", component: ProfileComponent },
 	{
 		path: "admin",
