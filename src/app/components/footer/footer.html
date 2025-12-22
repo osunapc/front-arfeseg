@@ -1,4 +1,24 @@
-<footer class="bg-dark-light text-white">
+<!-- Footer Móvil Compacto (tipo app) -->
+<footer class="md:hidden bg-gray-900 dark:bg-gray-950 text-white pb-20">
+	<div class="container mx-auto px-4 py-6">
+		<!-- Logo centrado -->
+		<div class="flex items-center justify-center mb-4">
+			@if (themeService.isDarkMode()) {
+			<img class="h-8" src="/logoB.webp" alt="Arfeseg" />
+			} @else {
+			<img class="h-8" src="/logoN.webp" alt="Arfeseg" />
+			}
+		</div>
+
+		<!-- Copyright compacto -->
+		<p class="text-center text-gray-500 text-xs">
+			© {{ currentYear }} Arfeseg. Todos los derechos reservados.
+		</p>
+	</div>
+</footer>
+
+<!-- Footer Desktop (completo) -->
+<footer class="hidden md:block bg-gray-900 dark:bg-gray-950 text-white">
 	<div class="container mx-auto px-4 py-12">
 		<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
 			<div>
@@ -19,28 +39,28 @@
 				<h3 class="text-orange-500 font-bold mb-4 text-lg">Navegación</h3>
 				<ul class="space-y-2 text-gray-400">
 					<li>
-						<a routerLink="/" class="hover:text-brand-light transition-colors"
+						<a routerLink="/" class="hover:text-orange-500 transition-colors"
 							>Inicio</a
 						>
 					</li>
 					<li>
 						<a
 							routerLink="/productos"
-							class="hover:text-brand-light transition-colors"
+							class="hover:text-orange-500 transition-colors"
 							>Productos</a
 						>
 					</li>
 					<li>
 						<a
 							routerLink="/about"
-							class="hover:text-brand-light transition-colors"
+							class="hover:text-orange-500 transition-colors"
 							>Nosotros</a
 						>
 					</li>
 					<li>
 						<a
 							routerLink="/contacto"
-							class="hover:text-brand-light transition-colors"
+							class="hover:text-orange-500 transition-colors"
 							>Contacto</a
 						>
 					</li>
@@ -54,7 +74,7 @@
 						<a
 							routerLink="/productos"
 							[queryParams]="{category: 'helmets'}"
-							class="hover:text-brand-light transition-colors"
+							class="hover:text-orange-500 transition-colors"
 							>Cascos</a
 						>
 					</li>
@@ -62,7 +82,7 @@
 						<a
 							routerLink="/productos"
 							[queryParams]="{category: 'gloves'}"
-							class="hover:text-brand-light transition-colors"
+							class="hover:text-orange-500 transition-colors"
 							>Guantes</a
 						>
 					</li>
@@ -70,7 +90,7 @@
 						<a
 							routerLink="/productos"
 							[queryParams]="{category: 'boots'}"
-							class="hover:text-brand-light transition-colors"
+							class="hover:text-orange-500 transition-colors"
 							>Botas</a
 						>
 					</li>
@@ -78,7 +98,7 @@
 						<a
 							routerLink="/productos"
 							[queryParams]="{category: 'vests'}"
-							class="hover:text-brand-light transition-colors"
+							class="hover:text-orange-500 transition-colors"
 							>Chalecos</a
 						>
 					</li>
@@ -90,7 +110,7 @@
 				<ul class="space-y-2 text-gray-400 text-sm">
 					<li class="flex items-center space-x-2">
 						<svg
-							class="w-5 h-5 text-brand"
+							class="w-5 h-5 text-orange-500"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -106,7 +126,7 @@
 					</li>
 					<li class="flex items-center space-x-2">
 						<svg
-							class="w-5 h-5 text-brand"
+							class="w-5 h-5 text-orange-500"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -122,7 +142,7 @@
 					</li>
 					<li class="flex items-start space-x-2">
 						<svg
-							class="w-5 h-5 text-brand mt-1"
+							class="w-5 h-5 text-orange-500 mt-1"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"

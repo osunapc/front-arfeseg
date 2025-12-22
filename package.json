@@ -1,5 +1,5 @@
 {
-  "name": "back_arfeseg",
+  "name": "front_arfeseg",
   "private": true,
   "scripts": {
     "start": "ng serve",

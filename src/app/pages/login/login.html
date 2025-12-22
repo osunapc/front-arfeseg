@@ -1,39 +1,61 @@
+<!-- Login Page - Mobile App Style -->
 <div
-	class="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4 transition-colors duration-300 relative overflow-hidden"
+	class="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center px-4 py-8 md:p-4 transition-colors duration-300 relative overflow-hidden"
 >
-	<!-- Background Elements -->
+	<!-- Background Elements (Orange Glow) -->
 	<div
 		class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none"
 	>
 		<div
-			class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-500/20 rounded-full blur-[100px] animate-pulse"
+			class="absolute top-[-20%] left-[-20%] w-[60%] h-[60%] bg-orange-500/20 rounded-full blur-[120px] animate-pulse"
 		></div>
 		<div
-			class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/20 rounded-full blur-[100px] animate-pulse"
+			class="absolute bottom-[-20%] right-[-20%] w-[60%] h-[60%] bg-orange-600/15 rounded-full blur-[120px] animate-pulse"
 			style="animation-delay: 2s"
+		></div>
+		<div
+			class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-orange-400/5 rounded-full blur-[150px]"
 		></div>
 	</div>
 
+	<!-- Form Container -->
 	<div
-		class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 dark:border-gray-700 p-8 md:p-12 max-w-md w-full relative z-10 animate-fade-in-up"
+		class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-2xl rounded-3xl shadow-2xl shadow-orange-500/10 border border-orange-100/50 dark:border-orange-900/30 p-6 sm:p-8 md:p-12 w-full max-w-md relative z-10 animate-fade-in-up"
 	>
-		<div class="text-center mb-10">
+		<!-- Header -->
+		<div class="text-center mb-8 md:mb-10">
+			<!-- Logo Icon -->
 			<div
-				class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-primary-500/30 transform rotate-3 hover:rotate-0 transition-transform duration-300"
+				class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-5 md:mb-6 shadow-xl shadow-orange-500/40 transform rotate-3 hover:rotate-0 transition-transform duration-300"
 			>
-				<span class="text-white font-bold text-4xl">Arfeseg</span>
+				<svg
+					class="w-8 h-8 md:w-10 md:h-10 text-white"
+					fill="none"
+					stroke="currentColor"
+					viewBox="0 0 24 24"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+					/>
+				</svg>
 			</div>
-			<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+			<h1
+				class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2"
+			>
 				Bienvenido
 			</h1>
-			<p class="text-gray-600 dark:text-gray-400">
+			<p class="text-gray-600 dark:text-gray-400 text-sm md:text-base">
 				Ingresa a tu cuenta para continuar
 			</p>
 		</div>
 
+		<!-- Error Message -->
 		@if (error()) {
 		<div
-			class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 mb-8 flex items-start gap-3 animate-fade-in-down"
+			class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl p-4 mb-6 flex items-start gap-3 animate-fade-in-down"
 		>
 			<svg
 				class="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0"
@@ -54,19 +76,21 @@
 		</div>
 		}
 
-		<form (ngSubmit)="login()" class="space-y-6">
+		<!-- Login Form -->
+		<form (ngSubmit)="login()" class="space-y-5">
+			<!-- Email Field -->
 			<div class="space-y-2">
 				<label
 					class="block text-sm font-bold text-gray-700 dark:text-gray-300 ml-1"
 				>
 					Correo Electrónico
 				</label>
-				<div class="relative">
+				<div class="relative group">
 					<div
 						class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"
 					>
 						<svg
-							class="h-5 w-5 text-gray-400"
+							class="h-5 w-5 text-gray-400 group-focus-within:text-orange-500 transition-colors"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -84,12 +108,13 @@
 						[(ngModel)]="email"
 						name="email"
 						required
-						class="w-full pl-11 pr-4 p-10 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-300"
+						class="w-full pl-11 pr-4 py-4 rounded-2xl border-2 border-gray-200 dark:border-gray-600 bg-gray-50/50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 outline-none transition-all duration-300 text-base"
 						placeholder="nombre@ejemplo.com"
 					/>
 				</div>
 			</div>
 
+			<!-- Password Field -->
 			<div class="space-y-2">
 				<div class="flex justify-between items-center ml-1">
 					<label
@@ -99,17 +124,17 @@
 					</label>
 					<a
 						href="#"
-						class="text-xs font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors"
+						class="text-xs font-medium text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 transition-colors"
 					>
 						¿Olvidaste tu contraseña?
 					</a>
 				</div>
-				<div class="relative">
+				<div class="relative group">
 					<div
 						class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"
 					>
 						<svg
-							class="h-5 w-5 text-gray-400"
+							class="h-5 w-5 text-gray-400 group-focus-within:text-orange-500 transition-colors"
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
@@ -127,16 +152,17 @@
 						[(ngModel)]="password"
 						name="password"
 						required
-						class="w-full pl-11 pr-4 py-4 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-300"
+						class="w-full pl-11 pr-4 py-4 rounded-2xl border-2 border-gray-200 dark:border-gray-600 bg-gray-50/50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 outline-none transition-all duration-300 text-base"
 						placeholder="••••••••"
 					/>
 				</div>
 			</div>
 
+			<!-- Submit Button -->
 			<button
 				type="submit"
 				[disabled]="loading()"
-				class="w-full bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transform hover:-translate-y-0.5 transition-all duration-300 active:scale-95"
+				class="w-full bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-400 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-bold py-4 rounded-2xl shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 transform hover:-translate-y-0.5 transition-all duration-300 active:scale-95 text-base md:text-lg"
 			>
 				@if (loading()) {
 				<span class="flex items-center justify-center gap-2">
@@ -165,14 +191,15 @@
 			</button>
 		</form>
 
+		<!-- Footer -->
 		<div
 			class="mt-8 pt-6 border-t border-gray-100 dark:border-gray-700 text-center"
 		>
-			<p class="text-gray-600 dark:text-gray-400">
+			<p class="text-gray-600 dark:text-gray-400 text-sm md:text-base">
 				¿Aún no tienes cuenta?
 				<a
 					routerLink="/registro"
-					class="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-bold hover:underline transition-colors ml-1"
+					class="text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 font-bold hover:underline transition-colors ml-1"
 				>
 					Regístrate gratis
 				</a>
@@ -180,7 +207,7 @@
 
 			<a
 				routerLink="/"
-				class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 mt-6 transition-colors group"
+				class="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 mt-6 transition-colors group"
 			>
 				<svg
 					class="w-4 h-4 group-hover:-translate-x-1 transition-transform"

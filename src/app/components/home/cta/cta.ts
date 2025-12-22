@@ -1,10 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
+import { RouterLink } from "@angular/router";
 
 @Component({
-  selector: 'app-cta',
-  imports: [],
-  templateUrl: './cta.html',
+	selector: "app-cta",
+	imports: [RouterLink],
+	templateUrl: "./cta.html",
 })
-export class Cta {
-
-}
+export class Cta {}

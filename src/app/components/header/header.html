@@ -1,58 +1,80 @@
 <header
-	class="sticky top-0 z-50 w-full transition-all duration-300 bg-gray-100/80 backdrop-blur-xl shadow-sm dark:bg-linear-to-r from-gray-900/85 to-gray-950/90 dark:backdrop-blur-xl border-b border-red-500/30"
+	class="sticky top-0 z-50 w-full transition-all duration-300 bg-white/90 dark:bg-gray-950/90 backdrop-blur-xl shadow-md border-b border-orange-500/20 dark:border-orange-500/30 overflow-hidden"
 >
-	<nav class="h-20 flex items-center justify-around">
+	<nav
+		class="h-20 flex items-center justify-between px-4 md:px-8 max-w-7xl mx-auto w-full"
+	>
 		<!-- Logo -->
 		<a routerLink="/" class="flex items-center space-x-3 group relative z-50">
 			@if (themeService.isDarkMode()) {
-			<img class="h-10" src="/logoB.webp" alt="logo arfeseg" />
+			<img
+				class="h-10 transition-transform group-hover:scale-105"
+				src="/logoB.webp"
+				alt="logo arfeseg"
+			/>
 			} @else {
-			<img class="h-10" src="/logoN.webp" alt="logo arfeseg" />
+			<img
+				class="h-10 transition-transform group-hover:scale-105"
+				src="/logoN.webp"
+				alt="logo arfeseg"
+			/>
 			}
 		</a>
 
 		<!-- Desktop Menu -->
-		<div class="hidden md:flex gap-5 items-center">
+		<div class="hidden md:flex gap-2 items-center">
 			<a
 				routerLink="/"
-				routerLinkActive="text-orange-500 bg-brand/10"
+				routerLinkActive="text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20"
 				[routerLinkActiveOptions]="{ exact: true }"
-				class="px-4 py-2 rounded-lg text-orange-700 hover:text-orange-500 hover:bg-dark-light transition-all font-medium"
+				class="px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-all font-medium"
 			>
 				Inicio
 			</a>
 			<a
 				routerLink="/productos"
-				routerLinkActive="text-orange-500 bg-brand/10"
-				class="px-4 py-2 rounded-lg text-orange-700 hover:text-orange-500 hover:bg-dark-light transition-all font-medium"
+				routerLinkActive="text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20"
+				class="px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-all font-medium"
 			>
 				Productos
 			</a>
 			<a
 				routerLink="/about"
-				routerLinkActive="text-orange-500 bg-brand/10"
-				class="px-4 py-2 rounded-lg text-orange-700 hover:text-orange-500 hover:bg-dark-light transition-all font-medium"
+				routerLinkActive="text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20"
+				class="px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-all font-medium"
 			>
 				Nosotros
+			</a>
+			<a
+				routerLink="/contacto"
+				routerLinkActive="text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20"
+				class="px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-all font-medium"
+			>
+				Contacto
 			</a>
 			@if (api.isAdmin()) {
 			<a
 				routerLink="/admin"
-				routerLinkActive="text-orange-500 bg-brand/10"
-				class="px-4 py-2 rounded-lg text-orange-700 hover:text-orange-500 hover:bg-dark-light transition-all font-medium"
+				routerLinkActive="text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20"
+				class="px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-all font-medium"
 			>
 				Admin
 			</a>
 			}
+		</div>
+
+		<!-- Desktop Actions -->
+		<div class="hidden md:flex gap-2 items-center">
+			<!-- Theme Toggle -->
 			<button
 				(click)="handleThemeToggle()"
-				class="p-2.5 rounded-full text-gray-400 hover:bg-dark-light hover:text-orange-500 transition-all focus:outline-none focus:ring-2 focus:ring-brand/50 active:scale-95"
+				class="p-2.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-orange-600 dark:hover:text-orange-400 transition-all focus:outline-none active:scale-95"
 				aria-label="Toggle theme"
 			>
 				@if (themeService.isDarkMode()) {
 				<!-- Sol Icon -->
 				<svg
-					class="w-5 h-5 transform transition-transform duration-500 rotate-0 hover:rotate-90"
+					class="w-5 h-5 transform transition-transform duration-500"
 					fill="none"
 					stroke="currentColor"
 					viewBox="0 0 24 24"
@@ -67,7 +89,7 @@
 				} @else {
 				<!-- Luna Icon -->
 				<svg
-					class="w-5 h-5 transform transition-transform duration-500 rotate-0 hover:-rotate-12"
+					class="w-5 h-5 transform transition-transform duration-500"
 					fill="none"
 					stroke="currentColor"
 					viewBox="0 0 24 24"
@@ -85,10 +107,10 @@
 			<!-- Cart -->
 			<a
 				routerLink="/carrito"
-				class="relative p-2.5 rounded-full text-gray-400 hover:bg-dark-light hover:text-orange-500 transition-all group active:scale-95"
+				class="relative p-2.5 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-orange-600 dark:hover:text-orange-400 transition-all group active:scale-95"
 			>
 				<svg
-					class="w-6 h-6 relative z-10"
+					class="w-6 h-6"
 					fill="none"
 					stroke="currentColor"
 					viewBox="0 0 24 24"
@@ -102,223 +124,264 @@
 				</svg>
 				@if (cartService.totalItems() > 0) {
 				<span
-					class="absolute top-0 right-0 bg-brand bg-orange-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-md animate-bounce-short"
+					class="absolute -top-1 -right-1 bg-orange-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-lg"
 				>
 					{{ cartService.totalItems() }}
 				</span>
 				}
 			</a>
 
-			<!-- User Profile (Desktop) -->
-			<div class="hidden md:block">
-				@if (api.currentUser()) {
-				<a
-					routerLink="/perfil"
-					class="flex items-center space-x-2 pl-2 pr-4 py-1.5 rounded-full hover:bg-dark-light transition-all border border-transparent hover:border-gray-700"
-				>
-					<div
-						class="w-8 h-8 bg-brand/30 rounded-full flex items-center justify-center text-orange-500 font-bold"
-					>
-						{{ api.currentUser().email.charAt(0).toUpperCase() }}
-					</div>
-					<span class="text-sm font-medium text-gray-200">Mi Cuenta</span>
-				</a>
-				} @else {
-				<a
-					routerLink="/login"
-					class="text-orange-500 px-6 py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-brand/20 hover:shadow-brand/40 transform hover:-translate-y-0.5 active:translate-y-0"
-				>
-					Ingresar
-				</a>
-				}
-			</div>
-
-			<!-- Mobile Menu Button -->
-			<button
-				(click)="toggleMenu()"
-				class="md:hidden p-2 rounded-lg text-orange-500 hover:bg-dark-light transition-colors"
-				aria-label="Menu"
-			>
-				@if (!isMenuOpen()) {
-				<svg
-					class="w-6 h-6"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M4 6h16M4 12h16M4 18h16"
-					/>
-				</svg>
-				} @else {
-				<svg
-					class="w-6 h-6"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M6 18L18 6M6 6l12 12"
-					/>
-				</svg>
-				}
-			</button>
-		</div>
-	</nav>
-
-	<!-- Mobile Menu Dropdown -->
-	@if (isMenuOpen()) {
-	<div
-		class="md:hidden absolute top-full left-0 w-full bg-gray-100/95 backdrop-blur-xl border-t border-gray-800 shadow-2xl animate-fade-in-down dark:bg-gray-900/95"
-	>
-		<div class="flex flex-col p-4 space-y-2">
+			<!-- User Profile -->
+			@if (api.currentUser()) {
 			<a
-				routerLink="/"
-				(click)="closeMenu()"
-				routerLinkActive="bg-brand/20 text-orange-500"
-				[routerLinkActiveOptions]="{ exact: true }"
-				class="px-4 py-3 rounded-xl text-gray-500 hover:bg-dark-light transition-colors font-medium flex items-center space-x-3"
+				routerLink="/perfil"
+				class="flex items-center space-x-2 pl-2 pr-4 py-1.5 rounded-xl hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-all border border-transparent hover:border-orange-200 dark:hover:border-orange-800"
 			>
-				<svg
-					class="w-5 h-5"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
+				<div
+					class="w-8 h-8 bg-orange-500/20 rounded-full flex items-center justify-center text-orange-600 dark:text-orange-400 font-bold border border-orange-300 dark:border-orange-700"
 				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-					/>
-				</svg>
-				<span>Inicio</span>
+					{{ api.currentUser().email.charAt(0).toUpperCase() }}
+				</div>
+				<span class="text-sm font-medium text-gray-700 dark:text-gray-300"
+					>Mi Cuenta</span
+				>
 			</a>
-			<a
-				routerLink="/productos"
-				(click)="closeMenu()"
-				routerLinkActive="bg-brand/20 text-orange-500"
-				class="px-4 py-3 rounded-xl text-gray-500 hover:bg-dark-light transition-colors font-medium flex items-center space-x-3"
-			>
-				<svg
-					class="w-5 h-5"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-					/>
-				</svg>
-				<span>Productos</span>
-			</a>
-			<a
-				routerLink="/about"
-				(click)="closeMenu()"
-				routerLinkActive="bg-brand/20 text-orange-500"
-				class="px-4 py-3 rounded-xl text-gray-500 hover:bg-dark-light transition-colors font-medium flex items-center space-x-3"
-			>
-				<svg
-					class="w-5 h-5"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-					/>
-				</svg>
-				<span>Nosotros</span>
-			</a>
-			<a
-				routerLink="/contacto"
-				(click)="closeMenu()"
-				routerLinkActive="bg-brand/20 text-orange-500"
-				class="px-4 py-3 rounded-xl text-gray-500 hover:bg-dark-light transition-colors font-medium flex items-center space-x-3"
-			>
-				<svg
-					class="w-5 h-5"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-					/>
-				</svg>
-				<span>Contacto</span>
-			</a>
-
-			@if (api.isAdmin()) {
-			<a
-				routerLink="/admin"
-				(click)="closeMenu()"
-				routerLinkActive="bg-brand/20 text-orange-500"
-				class="px-4 py-3 rounded-xl text-gray-500 hover:bg-dark-light transition-colors font-medium flex items-center space-x-3"
-			>
-				<svg
-					class="w-5 h-5"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-					/>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-					/>
-				</svg>
-				<span>Admin</span>
-			</a>
-			} @if (api.currentUser()) {
-			<div class="border-t border-gray-800 my-2 pt-2">
-				<a
-					routerLink="/perfil"
-					(click)="closeMenu()"
-					class="px-4 py-3 rounded-xl text-gray-500 hover:bg-dark-light transition-colors font-medium flex items-center space-x-3"
-				>
-					<div
-						class="w-6 h-6 bg-brand/30 rounded-full flex items-center justify-center text-xs text-orange-500 font-bold"
-					>
-						{{ api.currentUser().email.charAt(0).toUpperCase() }}
-					</div>
-					<span>Mi Perfil</span>
-				</a>
-			</div>
 			} @else {
-			<div class="pt-2">
-				<a
-					routerLink="/login"
-					(click)="closeMenu()"
-					class="block w-full text-gray-500 text-center py-3 rounded-xl font-medium shadow-lg shadow-brand/30 active:scale-95 transition-transform"
-				>
-					Ingresar
-				</a>
-			</div>
+			<a
+				routerLink="/login"
+				class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 transform hover:-translate-y-0.5 active:translate-y-0"
+			>
+				Ingresar
+			</a>
 			}
 		</div>
-	</div>
-	}
+
+		<!-- Mobile Cart Icon (Top Right) -->
+		<div class="flex md:hidden gap-2 items-center">
+			<a
+				routerLink="/carrito"
+				class="relative p-2 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95"
+			>
+				<svg
+					class="w-6 h-6"
+					fill="none"
+					stroke="currentColor"
+					viewBox="0 0 24 24"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+					/>
+				</svg>
+				@if (cartService.totalItems() > 0) {
+				<span
+					class="absolute -top-1 -right-1 bg-orange-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center shadow-lg"
+				>
+					{{ cartService.totalItems() }}
+				</span>
+				}
+			</a>
+		</div>
+	</nav>
 </header>
+
+<!-- Mobile Bottom Navigation (App Style) -->
+<nav
+	class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-950/95 backdrop-blur-xl border-t border-orange-500/20 dark:border-orange-500/30 shadow-[0_-4px_20px_rgba(249,115,22,0.1)] pb-safe"
+>
+	<div class="flex w-full h-16">
+		<!-- Home -->
+		<a
+			routerLink="/"
+			routerLinkActive="text-orange-600 dark:text-orange-400"
+			[routerLinkActiveOptions]="{ exact: true }"
+			class="flex-1 w-0 flex flex-col items-center justify-center py-2 text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95 group"
+		>
+			<svg
+				class="w-6 h-6 mb-1 transition-transform group-hover:scale-110"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+				/>
+			</svg>
+			<span class="text-[10px] font-medium truncate w-full text-center"
+				>Inicio</span
+			>
+		</a>
+
+		<!-- Products -->
+		<a
+			routerLink="/productos"
+			routerLinkActive="text-orange-600 dark:text-orange-400"
+			class="flex-1 w-0 flex flex-col items-center justify-center py-2 text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95 group"
+		>
+			<svg
+				class="w-6 h-6 mb-1 transition-transform group-hover:scale-110"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+				/>
+			</svg>
+			<span class="text-[10px] font-medium truncate w-full text-center"
+				>Productos</span
+			>
+		</a>
+
+		<!-- About -->
+		<a
+			routerLink="/about"
+			routerLinkActive="text-orange-600 dark:text-orange-400"
+			class="flex-1 w-0 flex flex-col items-center justify-center py-2 text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95 group"
+		>
+			<svg
+				class="w-6 h-6 mb-1 transition-transform group-hover:scale-110"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+				/>
+			</svg>
+			<span class="text-[10px] font-medium truncate w-full text-center"
+				>Nosotros</span
+			>
+		</a>
+
+		<!-- Profile or Login -->
+		@if (api.currentUser()) {
+		<a
+			routerLink="/perfil"
+			routerLinkActive="text-orange-600 dark:text-orange-400"
+			class="flex-1 w-0 flex flex-col items-center justify-center py-2 text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95 group"
+		>
+			<div
+				class="w-6 h-6 mb-1 bg-orange-500/20 rounded-full flex items-center justify-center text-orange-600 dark:text-orange-400 font-bold text-xs border border-orange-300 dark:border-orange-700 transition-transform group-hover:scale-110"
+			>
+				{{ api.currentUser().email.charAt(0).toUpperCase() }}
+			</div>
+			<span class="text-[10px] font-medium truncate w-full text-center"
+				>Perfil</span
+			>
+		</a>
+		} @else {
+		<a
+			routerLink="/login"
+			class="flex-1 w-0 flex flex-col items-center justify-center py-2 text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95 group"
+		>
+			<svg
+				class="w-6 h-6 mb-1 transition-transform group-hover:scale-110"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"
+				/>
+			</svg>
+			<span class="text-[10px] font-medium truncate w-full text-center"
+				>Ingresar</span
+			>
+		</a>
+		}
+
+		<!-- Admin (Only for admins) -->
+		@if (api.isAdmin()) {
+		<a
+			routerLink="/admin"
+			routerLinkActive="text-orange-600 dark:text-orange-400"
+			class="flex-1 w-0 flex flex-col items-center justify-center py-2 text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95 group"
+		>
+			<svg
+				class="w-6 h-6 mb-1 transition-transform group-hover:scale-110"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+				/>
+			</svg>
+			<span class="text-[10px] font-medium truncate w-full text-center"
+				>Admin</span
+			>
+		</a>
+		}
+
+		<!-- Theme Toggle -->
+		<button
+			(click)="handleThemeToggle()"
+			class="flex-1 w-0 flex flex-col items-center justify-center py-2 text-gray-600 dark:text-gray-400 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95 group"
+			aria-label="Toggle theme"
+		>
+			@if (themeService.isDarkMode()) {
+			<svg
+				class="w-6 h-6 MB-1 transition-transform group-hover:scale-110"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+				/>
+			</svg>
+			} @else {
+			<svg
+				class="w-6 h-6 mb-1 transition-transform group-hover:scale-110"
+				fill="none"
+				stroke="currentColor"
+				viewBox="0 0 24 24"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					stroke-width="2"
+					d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+				/>
+			</svg>
+			}
+			<span class="text-[10px] font-medium truncate w-full text-center"
+				>Tema</span
+			>
+		</button>
+	</div>
+</nav>
+
+<!-- Add padding to bottom of body content on mobile to prevent overlap with bottom nav -->
+<style>
+	@media (max-width: 768px) {
+		body {
+			padding-bottom: 4rem;
+		}
+	}
+
+	.pb-safe {
+		padding-bottom: env(safe-area-inset-bottom, 0);
+	}
+</style>

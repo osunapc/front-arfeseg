@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from "@angular/core";
+import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 
 import { ApiService } from "../../services/api.service";
@@ -18,10 +18,19 @@ export class ProductsComponent implements OnInit {
 	private cartService = inject(CartService);
 	private route = inject(ActivatedRoute);
 
+	selectedCategory = signal<string | null>(null);
+	selectedSubcategory = signal<string | null>(null);
+	showMobileFilters = signal(false);
+
 	products = signal<any[]>([]);
 	loading = signal(true);
-	selectedCategory = signal<string | null>(null);
-	showMobileFilters = signal(false);
+
+	filteredProducts = computed(() => {
+		const sub = this.selectedSubcategory();
+		const prods = this.products();
+		if (!sub) return prods;
+		return prods.filter((p) => p.subcategory === sub);
+	});
 
 	toggleFilters() {
 		this.showMobileFilters.update((v) => !v);
@@ -54,6 +63,7 @@ export class ProductsComponent implements OnInit {
 
 	filterByCategory(category: string | null) {
 		this.selectedCategory.set(category);
+		this.selectedSubcategory.set(null); // Reset subcategory when changing category
 		this.loading.set(true);
 
 		if (category) {
@@ -70,6 +80,17 @@ export class ProductsComponent implements OnInit {
 		} else {
 			this.loadProducts();
 		}
+	}
+
+	filterBySubcategory(subcategory: string | null) {
+		this.selectedSubcategory.set(subcategory);
+	}
+
+	getSelectedCategorySubcategories() {
+		const catId = this.selectedCategory();
+		if (!catId) return [];
+		const category = this.categories.find((c) => c.id === catId);
+		return category?.subcategories || [];
 	}
 
 	addToCart(product: any) {

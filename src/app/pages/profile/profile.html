@@ -306,7 +306,7 @@
 										<p
 											class="text-xs text-gray-500 dark:text-gray-400 uppercase font-bold tracking-wider mb-1"
 										>
-											Pedido #{{ order.id.slice(0, 8) }}
+											Pedido #{{ order.id.toString().slice(0, 8) }}
 										</p>
 										<p class="text-gray-900 dark:text-white font-bold text-lg">
 											{{ (order.created_at | date: 'longDate') }}

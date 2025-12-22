@@ -67,7 +67,8 @@ export class AdminComponent implements OnInit {
 		description: "",
 		price: 0,
 		image_url: "",
-		category: "helmets",
+		category: "SGI",
+		subcategory: "",
 		stock: 0,
 	};
 
@@ -167,6 +168,7 @@ export class AdminComponent implements OnInit {
 			price: product.price,
 			image_url: product.image_url,
 			category: product.category,
+			subcategory: product.subcategory || "",
 			stock: product.stock,
 		};
 	}
@@ -184,6 +186,9 @@ export class AdminComponent implements OnInit {
 		data.append("description", this.formData.description);
 		data.append("price", this.formData.price.toString());
 		data.append("category", this.formData.category);
+		if (this.formData.subcategory) {
+			data.append("subcategory", this.formData.subcategory);
+		}
 		data.append("stock", this.formData.stock.toString());
 
 		// Si hay archivo seleccionado, lo agregamos
@@ -242,7 +247,8 @@ export class AdminComponent implements OnInit {
 			description: "",
 			price: 0,
 			image_url: "",
-			category: "helmets",
+			category: "SGI",
+			subcategory: "",
 			stock: 0,
 		};
 		this.selectedFile.set(null);
@@ -262,6 +268,17 @@ export class AdminComponent implements OnInit {
 			failed: "Fallido",
 		};
 		return statusMap[status] || status;
+	}
+
+	getSubcategories() {
+		const category = this.categories.find(
+			(c) => c.id === this.formData.category
+		);
+		return category?.subcategories || [];
+	}
+
+	onCategoryChange() {
+		this.formData.subcategory = "";
 	}
 
 	getStatusClass(status: string): string {
