@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 	<head>
-		<title>Arfeseg</title>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Arfeseg - tu seguridad es nuestra prioridad</title>
 		<meta
 			name="description"
 			content="Arfeseg, Equipos de protección personal, Seguridad industrial, guantes de seguridad, cascos de proteccion, tapa bocas"
@@ -13,8 +13,14 @@
 			content="Arfeseg, Equipos de protección personal, Seguridad industrial, guantes de seguridad, cascos de proteccion, tapa bocas"
 		/>
 		<meta name="author" content="Gabriel Osuna" />
-		<meta icon="icon" href="icon.webp" />
+		<link rel="icon" href="icon.webp" />
 		<base href="/" />
+
+		<!-- Preconnect para Google Fonts (mejora rendimiento) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+		<!-- Tema oscuro sin bloqueo -->
 		<script>
 			if (
 				localStorage.getItem("theme") === "dark" ||
@@ -26,7 +32,9 @@
 				document.documentElement.classList.remove("dark");
 			}
 		</script>
-		<script src="https://checkout.wompi.co/widget.js"></script>
+
+		<!-- Wompi Widget - Carga asíncrona (no bloquea renderizado) -->
+		<script src="https://checkout.wompi.co/widget.js" async defer></script>
 	</head>
 	<body>
 		<app-root>Loading...</app-root>
