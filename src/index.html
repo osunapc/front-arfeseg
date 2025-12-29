@@ -37,6 +37,16 @@
 		<script src="https://checkout.wompi.co/widget.js" async defer></script>
 	</head>
 	<body>
-		<app-root>Loading...</app-root>
+		<app-root>
+			<div
+				class="fixed inset-0 flex justify-center items-center bg-white dark:bg-gray-800 z-[9999] transition-opacity duration-500"
+			>
+				<img
+					src="icon.webp"
+					alt="Cargando..."
+					class="w-[100px] h-auto animate-pulse"
+				/>
+			</div>
+		</app-root>
 	</body>
 </html>
