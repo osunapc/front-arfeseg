@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { ThemeService } from '../../services/theme.service';
+import { Component, inject } from "@angular/core";
+import { RouterLink } from "@angular/router";
+import { ThemeService } from "../../services/theme.service";
+import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
 
 @Component({
 	selector: "app-footer",
@@ -10,6 +11,7 @@ import { ThemeService } from '../../services/theme.service';
 })
 export class FooterComponent {
 	themeService = inject(ThemeService);
+	categories = PRODUCT_CATEGORIES;
 
 	currentYear = new Date().getFullYear();
 }

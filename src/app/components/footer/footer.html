@@ -1,8 +1,10 @@
 <!-- Footer Móvil Compacto (tipo app) -->
-<footer class="md:hidden bg-white text-black dark:bg-gray-950 dark:text-white pb-20">
+<footer
+	class="md:hidden bg-white text-black dark:bg-gray-950 dark:text-white pb-20"
+>
 	<div class="container mx-auto px-4 py-6">
 		<!-- Logo centrado -->
-		<div class="flex  items-center justify-center mb-4">
+		<div class="flex items-center justify-center mb-4">
 			@if (themeService.isDarkMode()) {
 			<img
 				class="h-10 w-auto"
@@ -30,7 +32,9 @@
 </footer>
 
 <!-- Footer Desktop (completo) -->
-<footer class="hidden md:block bg-white text-black dark:bg-gray-950 dark:text-white">
+<footer
+	class="hidden md:block bg-white text-black dark:bg-gray-950 dark:text-white"
+>
 	<div class="container mx-auto px-4 py-12">
 		<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
 			<div>
@@ -94,38 +98,17 @@
 			<div>
 				<h3 class="text-orange-500 font-bold mb-4 text-lg">Categorías</h3>
 				<ul class="space-y-2 text-gray-400">
+					@for (category of categories; track category.id) {
 					<li>
 						<a
 							routerLink="/productos"
-							[queryParams]="{category: 'helmets'}"
-							class="hover:text-orange-500 transition-colors"
-							>Cascos</a
+							[queryParams]="{category: category.id}"
+							class="hover:text-orange-500 transition-colors uppercase text-sm"
 						>
+							{{ category.name.split(' - ')[1] || category.name }}
+						</a>
 					</li>
-					<li>
-						<a
-							routerLink="/productos"
-							[queryParams]="{category: 'gloves'}"
-							class="hover:text-orange-500 transition-colors"
-							>Guantes</a
-						>
-					</li>
-					<li>
-						<a
-							routerLink="/productos"
-							[queryParams]="{category: 'boots'}"
-							class="hover:text-orange-500 transition-colors"
-							>Botas</a
-						>
-					</li>
-					<li>
-						<a
-							routerLink="/productos"
-							[queryParams]="{category: 'vests'}"
-							class="hover:text-orange-500 transition-colors"
-							>Chalecos</a
-						>
-					</li>
+					}
 				</ul>
 			</div>
 
