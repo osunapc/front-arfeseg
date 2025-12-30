@@ -2,10 +2,10 @@
 <footer class="md:hidden bg-white text-black dark:bg-gray-950 dark:text-white pb-20">
 	<div class="container mx-auto px-4 py-6">
 		<!-- Logo centrado -->
-		<div class="flex items-center justify-center mb-4">
+		<div class="flex  items-center justify-center mb-4">
 			@if (themeService.isDarkMode()) {
 			<img
-				class="h-8"
+				class="h-10 w-auto"
 				src="/logoB.webp"
 				alt="Arfeseg"
 				width="139"
@@ -13,7 +13,7 @@
 			/>
 			} @else {
 			<img
-				class="h-8"
+				class="h-10 w-auto"
 				src="/logoN.webp"
 				alt="Arfeseg"
 				width="139"
@@ -30,14 +30,14 @@
 </footer>
 
 <!-- Footer Desktop (completo) -->
-<footer class="hidden md:block bg-gray-900 dark:bg-gray-950 text-white">
+<footer class="hidden md:block bg-white text-black dark:bg-gray-950 dark:text-white">
 	<div class="container mx-auto px-4 py-12">
 		<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
 			<div>
 				<div class="flex items-center space-x-2 mb-4">
 					@if (themeService.isDarkMode()) {
 					<img
-						class="h-10"
+						class="h-10 w-auto"
 						src="/logoB.webp"
 						alt="logo arfeseg"
 						width="174"
@@ -45,7 +45,7 @@
 					/>
 					} @else {
 					<img
-						class="h-10"
+						class="h-10 w-auto"
 						src="/logoN.webp"
 						alt="logo arfeseg"
 						width="174"
