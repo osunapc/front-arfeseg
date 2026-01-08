@@ -13,15 +13,14 @@ RUN npm install
 # Copy the rest of the application code
 COPY . .
 
-# Recibir el argumento de Dockploy (Build-time Argument)
-ARG API_URL
-ARG WOMPI_PUBLIC_KEY
+# Recibir el argumento de Dockploy (Build-time Argument) - Usamos los mismos nombres que en el código
+ARG apiUrl
+ARG wompiPublicKey
 
 # Reemplazar el marcador en environment.prod.ts con el valor real
-# Si no se pasa el argumento, quedará como BUILD_TIME_API_URL (o fallará el build si lo validas)
 # Usamos el delimitador | para evitar conflictos con los slashes de la URL
-RUN sed -i "s|BUILD_TIME_API_URL|$API_URL|g" src/environments/environment.prod.ts
-RUN sed -i "s|BUILD_TIME_WOMPI_PUBLIC_KEY|$WOMPI_PUBLIC_KEY|g" src/environments/environment.prod.ts
+RUN sed -i "s|BUILD_TIME_API_URL|$apiUrl|g" src/environments/environment.prod.ts
+RUN sed -i "s|BUILD_TIME_WOMPI_PUBLIC_KEY|$wompiPublicKey|g" src/environments/environment.prod.ts
 
 # Build the application
 # Results will be in dist/demo/browser (for Angular 17+ application builder)
