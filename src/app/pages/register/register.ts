@@ -47,7 +47,10 @@ export class RegisterComponent {
 					this.router.navigate(["/login"]);
 				},
 				error: (err) => {
-					this.error.set(err.error?.message || "Error al crear la cuenta");
+					console.error("Registration error:", err);
+					const errorMessage =
+						err.error?.message || err.message || "Error desconocido";
+					this.error.set(`Error (${err.status}): ${errorMessage}`);
 					this.loading.set(false);
 				},
 				complete: () => {

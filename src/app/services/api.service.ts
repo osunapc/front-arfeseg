@@ -50,7 +50,16 @@ export class ApiService {
 		ciudad: string,
 		name: string
 	): Observable<any> {
-		return this.http.post(`${this.baseUrl}/auth/register`, {
+		const url = `${this.baseUrl}/auth/register`;
+		console.log("🟠 [FRONTEND] SignUp - Intentando conectar a:", url);
+		console.log("🟠 [FRONTEND] SignUp - Datos:", {
+			email,
+			username,
+			name,
+			ciudad,
+		});
+
+		return this.http.post(url, {
 			username,
 			email,
 			password,
