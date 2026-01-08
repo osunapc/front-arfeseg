@@ -4,14 +4,13 @@ FROM node:20-alpine AS build
 
 # 1. Definir argumentos (soportamos ambos casos)
 ARG apiUrl
-ARG API_URL
 ARG wompiPublicKey
-ARG WOMPI_PUBLIC_KEY
+
 
 # 2. Asignar a Variables de Entorno (ENV)
 # Esto asigna el valor del ARG a una variable ENV disponible en el build
-ENV API_URL=${API_URL:-$apiUrl}
-ENV WOMPI_PUBLIC_KEY=${WOMPI_PUBLIC_KEY:-$wompiPublicKey
+ENV apiUrl=$apiUrl
+ENV wompiPublicKey=$wompiPublicKey
 
 WORKDIR /app
 
