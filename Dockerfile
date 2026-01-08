@@ -17,24 +17,17 @@ COPY . .
 ARG apiUrl
 ARG wompiPublicKey
 
+# Validación: Detener el build si las variables críticas están vacías
+# Solo validamos apiUrl ya que es la crítica para conexión, wompi puede ser opcional
+RUN if [ -z "$apiUrl" ]; then echo "❌ ERROR FATAL: apiUrl no ha sido definida. Verifica tus Build Arguments en Dockploy."; exit 1; fi
+
+# Generar archivo de debug para verificar variables en producción
+# Se podrá ver en https://tudominio.com/config_debug.json
+RUN mkdir -p public && echo "{\"apiUrl\": \"$apiUrl\", \"wompiKey\": \"$wompiPublicKey\", \"buildDate\": \"$(date)\"}" > public/config_debug.json
+
 # Reemplazar el marcador en environment.prod.ts con el valor real
-# Por seguridad, reemplazamos en AMBOS archivos (environment.ts y environment.prod.ts)
-# para asegurar que funcione sin importar qué configuración tome el build.
 RUN sed -i "s|BUILD_TIME_API_URL|$apiUrl|g" src/environments/environment.prod.ts
 RUN sed -i "s|BUILD_TIME_WOMPI_PUBLIC_KEY|$wompiPublicKey|g" src/environments/environment.prod.ts
-
-# TAMBIÉN reemplazamos en environment.ts para cubrir el caso donde el build usa este archivo
-RUN sed -i "s|BUILD_TIME_API_URL|$apiUrl|g" src/environments/environment.ts
-RUN sed -i "s|BUILD_TIME_WOMPI_PUBLIC_KEY|$wompiPublicKey|g" src/environments/environment.ts
-
-# Intentamos reemplazar también en environment.ts si tuviera marcadores, 
-# o forzamos el contenido si es necesario. Para no romper nada,
-# vamos a escribir los valores directamente en environment.ts también por si acaso el reemplazo de archivos falla.
-# (Esto asume que environment.ts tiene la misma estructura o marcadores, pero como vimos que tiene "", 
-#  mejor usamos sed para reemplazar las comillas vacías si es que queremos forzarlo, 
-#  PERO lo más seguro es confiar en que environment.prod.ts se use).
-#
-# MEJOR ESTRATEGIA: Asegurar que se use environment.prod.ts en el build.
 
 # Build the application
 # Forzamos la configuración de producción explícitamente
