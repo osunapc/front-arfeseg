@@ -1,6 +1,18 @@
 # Stage 1: Build the Angular application
 FROM node:20-alpine AS build
 
+
+# 1. Definir argumentos (soportamos ambos casos)
+ARG apiUrl
+ARG API_URL
+ARG wompiPublicKey
+ARG WOMPI_PUBLIC_KEY
+
+# 2. Asignar a Variables de Entorno (ENV)
+# Esto asigna el valor del ARG a una variable ENV disponible en el build
+ENV API_URL=${API_URL:-$apiUrl}
+ENV WOMPI_PUBLIC_KEY=${WOMPI_PUBLIC_KEY:-$wompiPublicKey
+
 WORKDIR /app
 
 # Copy package.json and package-lock.json (if available)
@@ -8,35 +20,29 @@ COPY package*.json ./
 
 # Install dependencies
 # Using npm ci if lockfile exists, otherwise npm install
-RUN npm install
+RUN npm install --legacy-peer-deps
 
 # Copy the rest of the application code
+# Copiar todo el código
 COPY . .
 
-# Recibir el argumento de Dockploy (Build-time Argument) - Usamos los mismos nombres que en el código
-ARG apiUrl
-ARG wompiPublicKey
+# ==========================================
+# VARIABLES DE ENTORNO (Patrón Docker Standard)
+# ==========================================
 
-# Validación: Detener el build si las variables críticas están vacías
-# Solo validamos apiUrl ya que es la crítica para conexión, wompi puede ser opcional
-RUN if [ -z "$apiUrl" ]; then echo "❌ ERROR FATAL: apiUrl no ha sido definida. Verifica tus Build Arguments en Dockploy."; exit 1; fi
 
-# Generar archivo de debug para verificar variables en producción
-# Se podrá ver en https://tudominio.com/config_debug.json
-RUN mkdir -p public && echo "{\"apiUrl\": \"$apiUrl\", \"wompiKey\": \"$wompiPublicKey\", \"buildDate\": \"$(date)\"}" > public/config_debug.json
 
-# Reemplazar el marcador en environment.prod.ts con el valor real
-RUN sed -i "s|BUILD_TIME_API_URL|$apiUrl|g" src/environments/environment.prod.ts
-RUN sed -i "s|BUILD_TIME_WOMPI_PUBLIC_KEY|$wompiPublicKey|g" src/environments/environment.prod.ts
 
-# Build the application
-# Forzamos la configuración de producción explícitamente
+
+
+
+# 4. Construir la aplicación
 RUN npm run build -- --configuration production
 
-# Stage 2: Serve the application with Nginx
+# Stage 2: Servir con Nginx (Limpiar HTML anterior)
 FROM nginx:alpine
 
-# Remove default nginx website
+# Copiar configuraciones
 RUN rm -rf /usr/share/nginx/html/*
 
 # Copy the build artifacts from the build stage
