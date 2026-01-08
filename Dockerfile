@@ -23,6 +23,10 @@ ARG wompiPublicKey
 RUN sed -i "s|BUILD_TIME_API_URL|$apiUrl|g" src/environments/environment.prod.ts
 RUN sed -i "s|BUILD_TIME_WOMPI_PUBLIC_KEY|$wompiPublicKey|g" src/environments/environment.prod.ts
 
+# TAMBIÉN reemplazamos en environment.ts para cubrir el caso donde el build usa este archivo
+RUN sed -i "s|BUILD_TIME_API_URL|$apiUrl|g" src/environments/environment.ts
+RUN sed -i "s|BUILD_TIME_WOMPI_PUBLIC_KEY|$wompiPublicKey|g" src/environments/environment.ts
+
 # Intentamos reemplazar también en environment.ts si tuviera marcadores, 
 # o forzamos el contenido si es necesario. Para no romper nada,
 # vamos a escribir los valores directamente en environment.ts también por si acaso el reemplazo de archivos falla.
