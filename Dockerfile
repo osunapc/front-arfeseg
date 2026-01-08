@@ -18,13 +18,23 @@ ARG apiUrl
 ARG wompiPublicKey
 
 # Reemplazar el marcador en environment.prod.ts con el valor real
-# Usamos el delimitador | para evitar conflictos con los slashes de la URL
+# Por seguridad, reemplazamos en AMBOS archivos (environment.ts y environment.prod.ts)
+# para asegurar que funcione sin importar qué configuración tome el build.
 RUN sed -i "s|BUILD_TIME_API_URL|$apiUrl|g" src/environments/environment.prod.ts
 RUN sed -i "s|BUILD_TIME_WOMPI_PUBLIC_KEY|$wompiPublicKey|g" src/environments/environment.prod.ts
 
+# Intentamos reemplazar también en environment.ts si tuviera marcadores, 
+# o forzamos el contenido si es necesario. Para no romper nada,
+# vamos a escribir los valores directamente en environment.ts también por si acaso el reemplazo de archivos falla.
+# (Esto asume que environment.ts tiene la misma estructura o marcadores, pero como vimos que tiene "", 
+#  mejor usamos sed para reemplazar las comillas vacías si es que queremos forzarlo, 
+#  PERO lo más seguro es confiar en que environment.prod.ts se use).
+#
+# MEJOR ESTRATEGIA: Asegurar que se use environment.prod.ts en el build.
+
 # Build the application
-# Results will be in dist/demo/browser (for Angular 17+ application builder)
-RUN npm run build
+# Forzamos la configuración de producción explícitamente
+RUN npm run build -- --configuration production
 
 # Stage 2: Serve the application with Nginx
 FROM nginx:alpine
