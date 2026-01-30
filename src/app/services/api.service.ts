@@ -51,13 +51,6 @@ export class ApiService {
 		name: string
 	): Observable<any> {
 		const url = `${this.baseUrl}/auth/register`;
-		console.log("🟠 [FRONTEND] SignUp - Intentando conectar a:", url);
-		console.log("🟠 [FRONTEND] SignUp - Datos:", {
-			email,
-			username,
-			name,
-			ciudad,
-		});
 
 		return this.http.post(url, {
 			username,
@@ -70,9 +63,9 @@ export class ApiService {
 
 	forgotPassword(email: string): Observable<any> {
 		const url = `${this.baseUrl}/auth/forgot-password`;
-		console.log("🟡 [FRONTEND] ForgotPassword - URL completa:", url);
-		console.log("🟡 [FRONTEND] ForgotPassword - baseUrl:", this.baseUrl);
-		console.log("🟡 [FRONTEND] ForgotPassword - Email:", email);
+		//console.log("🟡 [FRONTEND] ForgotPassword - URL completa:", url);
+		//console.log("🟡 [FRONTEND] ForgotPassword - baseUrl:", this.baseUrl);
+		//console.log("🟡 [FRONTEND] ForgotPassword - Email:", email);
 
 		return this.http.post(url, { email }).pipe(
 			tap({
