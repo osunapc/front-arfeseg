@@ -1,9 +1,17 @@
 <!-- Products Page -->
-<article class="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-20 transition-colors duration-300 relative overflow-hidden">
+<article
+	class="min-h-screen bg-gray-50 dark:bg-gray-900 pt-8 pb-20 transition-colors duration-300 relative overflow-hidden"
+>
 	<!-- Background Elements (Futuristic Glow) -->
-	<div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-		<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-orange-500/10 rounded-full blur-[120px]"></div>
-		<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-[120px]"></div>
+	<div
+		class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none"
+	>
+		<div
+			class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-orange-500/10 rounded-full blur-[120px]"
+		></div>
+		<div
+			class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-[120px]"
+		></div>
 	</div>
 	<!-- Mobile Filter Toggle -->
 	<div class="lg:hidden container mx-auto px-4 mb-6">
@@ -32,15 +40,33 @@
 
 	<div class="container mx-auto px-4 flex flex-col lg:flex-row gap-8">
 		<!-- Sidebar Filters (Desktop) -->
-		<nav class="hidden lg:block w-64 flex-shrink-0" aria-label="Filtros de categorías">
-			<div class="sticky top-24 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl shadow-lg p-6 border border-orange-100 dark:border-orange-900/30 shadow-orange-500/5">
-				<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-					<svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+		<nav
+			class="hidden lg:block w-64 flex-shrink-0"
+			aria-label="Filtros de categorías"
+		>
+			<div
+				class="sticky top-24 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl shadow-lg p-6 border border-orange-100 dark:border-orange-900/30 shadow-orange-500/5"
+			>
+				<h2
+					class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2"
+				>
+					<svg
+						class="w-5 h-5 text-orange-600"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
+						aria-hidden="true"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+						/>
 					</svg>
 					Filtros
 				</h2>
-				
+
 				<ul class="space-y-3" role="list">
 					<li>
 						<button
@@ -53,54 +79,64 @@
 							aria-label="Mostrar todos los productos"
 						>
 							Todos
-							<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === null" aria-hidden="true"></span>
+							<span
+								class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors"
+								[class.bg-orange-500]="selectedCategory() === null"
+								aria-hidden="true"
+							></span>
 						</button>
 					</li>
 
 					@for (category of categories; track category.id) {
-						<li>
-							<button
-								(click)="filterByCategory(category.id)"
-								[class.bg-orange-50]="selectedCategory() === category.id"
-								[class.text-orange-700]="selectedCategory() === category.id"
-								[class.dark:bg-orange-900/20]="selectedCategory() === category.id"
-								[class.dark:text-orange-400]="selectedCategory() === category.id"
-								class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
-								[attr.aria-label]="'Filtrar por ' + category.name"
-							>
-								{{ category.name }}
-								<span class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors" [class.bg-orange-500]="selectedCategory() === category.id" aria-hidden="true"></span>
-							</button>
+					<li>
+						<button
+							(click)="filterByCategory(category.id)"
+							[class.bg-orange-50]="selectedCategory() === category.id"
+							[class.text-orange-700]="selectedCategory() === category.id"
+							[class.dark:bg-orange-900/20]="selectedCategory() === category.id"
+							[class.dark:text-orange-400]="selectedCategory() === category.id"
+							class="w-full text-left px-4 py-3 rounded-xl transition-all hover:bg-gray-50 dark:hover:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium flex items-center justify-between group"
+							[attr.aria-label]="'Filtrar por ' + category.name"
+						>
+							{{ category.name }}
+							<span
+								class="w-2 h-2 rounded-full bg-gray-300 group-hover:bg-orange-400 transition-colors"
+								[class.bg-orange-500]="selectedCategory() === category.id"
+								aria-hidden="true"
+							></span>
+						</button>
 
-							@if (selectedCategory() === category.id && category.subcategories) {
-								<ul class="ml-4 mt-2 space-y-2 border-l-2 border-orange-200 dark:border-orange-800/50 pl-4">
-									<li>
-										<button
-											(click)="filterBySubcategory(null)"
-											[class.text-orange-600]="selectedSubcategory() === null"
-											[class.dark:text-orange-400]="selectedSubcategory() === null"
-											[class.font-bold]="selectedSubcategory() === null"
-											class="text-sm text-gray-500 dark:text-gray-400 hover:text-orange-500 transition-colors text-left w-full"
-										>
-											Todos en {{ category.name }}
-										</button>
-									</li>
-									@for (sub of category.subcategories; track sub.id) {
-										<li>
-											<button
-												(click)="filterBySubcategory(sub.id)"
-												[class.text-orange-600]="selectedSubcategory() === sub.id"
-												[class.dark:text-orange-400]="selectedSubcategory() === sub.id"
-												[class.font-bold]="selectedSubcategory() === sub.id"
-												class="text-sm text-gray-500 dark:text-gray-400 hover:text-orange-500 transition-colors text-left w-full"
-											>
-												{{ sub.name }}
-											</button>
-										</li>
-									}
-								</ul>
+						@if (selectedCategory() === category.id && category.subcategories) {
+						<ul
+							class="ml-4 mt-2 space-y-2 border-l-2 border-orange-200 dark:border-orange-800/50 pl-4"
+						>
+							<li>
+								<button
+									(click)="filterBySubcategory(null)"
+									[class.text-orange-600]="selectedSubcategory() === null"
+									[class.dark:text-orange-400]="selectedSubcategory() === null"
+									[class.font-bold]="selectedSubcategory() === null"
+									class="text-sm text-gray-500 dark:text-gray-400 hover:text-orange-500 transition-colors text-left w-full"
+								>
+									Todos en {{ category.name }}
+								</button>
+							</li>
+							@for (sub of category.subcategories; track sub.id) {
+							<li>
+								<button
+									(click)="filterBySubcategory(sub.id)"
+									[class.text-orange-600]="selectedSubcategory() === sub.id"
+									[class.dark:text-orange-400]="selectedSubcategory() === sub.id"
+									[class.font-bold]="selectedSubcategory() === sub.id"
+									class="text-sm text-gray-500 dark:text-gray-400 hover:text-orange-500 transition-colors text-left w-full"
+								>
+									{{ sub.name }}
+								</button>
+							</li>
 							}
-						</li>
+						</ul>
+						}
+					</li>
 					}
 				</ul>
 			</div>
@@ -109,7 +145,9 @@
 		<!-- Main Content -->
 		<main class="flex-1">
 			<header class="mb-8">
-				<h1 class="text-4xl font-bold text-orange-500 dark:text-orange-600 mb-4">
+				<h1
+					class="text-4xl font-bold text-orange-500 dark:text-orange-600 mb-4"
+				>
 					Catálogo Profesional
 				</h1>
 				<p class="text-gray-600 dark:text-gray-400 text-lg">
@@ -118,128 +156,206 @@
 			</header>
 
 			@if (loading()) {
-				<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" role="status" aria-label="Cargando productos">
-					@for (item of [1,2,3,4,5,6]; track item) {
-						<div class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm animate-pulse">
-							<div class="h-64 bg-gray-200 dark:bg-gray-700 rounded-xl mb-4"></div>
-							<div class="h-6 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2"></div>
-							<div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4"></div>
-							<div class="flex justify-between items-center">
-								<div class="h-8 w-24 bg-gray-200 dark:bg-gray-700 rounded"></div>
-								<div class="h-10 w-10 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
-							</div>
-						</div>
-					}
+			<div
+				class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+				role="status"
+				aria-label="Cargando productos"
+			>
+				@for (item of [1,2,3,4,5,6]; track item) {
+				<div
+					class="bg-white dark:bg-gray-800 rounded-2xl p-4 shadow-sm animate-pulse"
+				>
+					<div class="h-64 bg-gray-200 dark:bg-gray-700 rounded-xl mb-4"></div>
+					<div
+						class="h-6 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2"
+					></div>
+					<div
+						class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4"
+					></div>
+					<div class="flex justify-between items-center">
+						<div class="h-8 w-24 bg-gray-200 dark:bg-gray-700 rounded"></div>
+						<div
+							class="h-10 w-10 bg-gray-200 dark:bg-gray-700 rounded-full"
+						></div>
+					</div>
 				</div>
+				}
+			</div>
 			} @else {
-				<ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" role="list">
-					@for (product of filteredProducts(); track product.id) {
-						<li class="group bg-white/80 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-lg shadow-orange-500/5 hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:border-orange-500/30 overflow-hidden flex flex-col hover:-translate-y-1">
-							<!-- Image -->
-							<a [routerLink]="['/productos', product.id]" class="relative h-72 overflow-hidden bg-gray-100 dark:bg-gray-700 block cursor-pointer">
-								<img
-									[src]="product.image_url"
-									[alt]="product.name"
-									class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-								/>
-								<div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
-								
-								@if (product.stock < 10 && product.stock > 0) {
-									<span class="absolute top-4 right-4 bg-orange-500/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-										¡Últimas unidades!
-									</span>
-								} @else if (product.stock === 0) {
-									<span class="absolute top-4 right-4 bg-gray-800/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-										Agotado
-									</span>
-								}
-							</a>
+			<ul
+				class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+				role="list"
+			>
+				@for (product of filteredProducts(); track product.id) {
+				<li
+					class="group bg-white/80 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-lg shadow-orange-500/5 hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:border-orange-500/30 overflow-hidden flex flex-col hover:-translate-y-1"
+				>
+					<!-- Image -->
+					<a
+						[routerLink]="['/productos', product.id]"
+						class="relative h-72 overflow-hidden bg-gray-100 dark:bg-gray-700 block cursor-pointer"
+					>
+						<img
+							[src]="product.image_url"
+							[alt]="product.name"
+							class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+						/>
+						<div
+							class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"
+						></div>
 
-							<!-- Content -->
-							<div class="p-6 flex-1 flex flex-col">
-								<a [routerLink]="['/productos', product.id]" class="block group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-									<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
-										{{ product.name }}
-									</h3>
-								</a>
-								<p class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-2 flex-1">
-									{{ product.description }}
-								</p>
+						@if (product.stock < 10 && product.stock > 0) {
+						<span
+							class="absolute top-4 right-4 bg-orange-500/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg"
+						>
+							¡Últimas unidades!
+						</span>
+						} @else if (product.stock === 0) {
+						<span
+							class="absolute top-4 right-4 bg-gray-800/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg"
+						>
+							Agotado
+						</span>
+						}
+					</a>
 
-								<div class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-700">
-									<div class="flex flex-col">
-										<span class="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider">Precio</span>
-										<span class="text-2xl font-bold text-gray-900 dark:text-white">
-											${{ product.price.toLocaleString('es-CO') }}
-										</span>
-									</div>
-									
-									<button
-										(click)="addToCart(product)"
-										[disabled]="product.stock === 0"
-										class="relative overflow-hidden bg-orange-600 hover:bg-orange-500 disabled:bg-gray-300 disabled:dark:bg-gray-700 disabled:cursor-not-allowed text-white p-3 rounded-xl transition-all shadow-lg shadow-orange-600/40 hover:shadow-orange-500/60 active:scale-95 group/btn hover:rotate-3"
-										aria-label="Agregar al carrito"
-									>
-										<svg class="w-6 h-6 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-										</svg>
-									</button>
-								</div>
+					<!-- Content -->
+					<div class="p-6 flex-1 flex flex-col">
+						<a
+							[routerLink]="['/productos', product.id]"
+							class="block group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors"
+						>
+							<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+								{{ product.name }}
+							</h3>
+						</a>
+						<p
+							class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-2 flex-1"
+						>
+							{{ product.description }}
+						</p>
+
+						<div
+							class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-700"
+						>
+							<div class="flex flex-col">
+								<span
+									class="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider"
+									>Precio</span
+								>
+								<span class="text-2xl font-bold text-gray-900 dark:text-white">
+									${{ ((product.price || 0) * 1).toLocaleString('es-CO', {
+									maximumFractionDigits: 0 }) }}
+								</span>
 							</div>
-						</li>
-					}
-				</ul>
+
+							<button
+								(click)="addToCart(product)"
+								[disabled]="product.stock === 0"
+								class="relative overflow-hidden bg-orange-600 hover:bg-orange-500 disabled:bg-gray-200 disabled:text-gray-400 disabled:dark:bg-gray-800 disabled:dark:text-gray-500 disabled:cursor-not-allowed text-white p-3 rounded-xl transition-all shadow-lg shadow-orange-600/40 hover:shadow-orange-500/60 disabled:shadow-none active:scale-95 disabled:active:scale-100 group/btn hover:rotate-3 disabled:hover:rotate-0"
+								aria-label="Agregar al carrito"
+							>
+								<svg
+									class="w-6 h-6 relative z-10"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+									/>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</li>
+				}
+			</ul>
 			}
 		</main>
 	</div>
 
 	<!-- Mobile Filter Overlay -->
 	@if (showMobileFilters()) {
-		<aside class="fixed inset-0 z-50 lg:hidden" aria-label="Filtros móviles">
-			<div class="absolute inset-0 bg-black/50 backdrop-blur-sm" (click)="toggleFilters()"></div>
-			<nav class="absolute inset-y-0 left-0 w-3/4 max-w-xs bg-white dark:bg-gray-900 shadow-2xl p-6 animate-fade-in-right">
-				<div class="flex justify-between items-center mb-8">
-					<h3 class="text-2xl font-bold text-gray-900 dark:text-white">Filtros</h3>
-					<button (click)="toggleFilters()" class="p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" aria-label="Cerrar filtros">
-						<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-						</svg>
+	<aside class="fixed inset-0 z-50 lg:hidden" aria-label="Filtros móviles">
+		<div
+			class="absolute inset-0 bg-black/50 backdrop-blur-sm"
+			(click)="toggleFilters()"
+		></div>
+		<nav
+			class="absolute inset-y-0 left-0 w-3/4 max-w-xs bg-white dark:bg-gray-900 shadow-2xl p-6 animate-fade-in-right"
+		>
+			<div class="flex justify-between items-center mb-8">
+				<h3 class="text-2xl font-bold text-gray-900 dark:text-white">
+					Filtros
+				</h3>
+				<button
+					(click)="toggleFilters()"
+					class="p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg"
+					aria-label="Cerrar filtros"
+				>
+					<svg
+						class="w-6 h-6"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M6 18L18 6M6 6l12 12"
+						/>
+					</svg>
+				</button>
+			</div>
+
+			<ul class="space-y-2" role="list">
+				<li>
+					<button
+						(click)="filterByCategory(null); toggleFilters()"
+						class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium"
+					>
+						Todos
 					</button>
-				</div>
-				
-				<ul class="space-y-2" role="list">
-					<li><button (click)="filterByCategory(null); toggleFilters()" class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium">Todos</button></li>
-					@for (category of categories; track category.id) {
-						<li class="space-y-2">
-							<button (click)="filterByCategory(category.id)" 
-								class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium"
-								[class.border-l-4]="selectedCategory() === category.id"
-								[class.border-orange-500]="selectedCategory() === category.id"
-							>
-								{{ category.name }}
-							</button>
-							@if (selectedCategory() === category.id && category.subcategories) {
-								<div class="ml-6 space-y-1">
-									<button (click)="filterBySubcategory(null); toggleFilters()" 
-										class="w-full text-left p-2 text-sm text-gray-600 dark:text-gray-400"
-										[class.text-orange-500]="selectedSubcategory() === null"
-									>
-										Todos
-									</button>
-									@for (sub of category.subcategories; track sub.id) {
-										<button (click)="filterBySubcategory(sub.id); toggleFilters()" 
-											class="w-full text-left p-2 text-sm text-gray-600 dark:text-gray-400"
-											[class.text-orange-500]="selectedSubcategory() === sub.id"
-										>
-											{{ sub.name }}
-										</button>
-									}
-								</div>
-							}
-						</li>
+				</li>
+				@for (category of categories; track category.id) {
+				<li class="space-y-2">
+					<button
+						(click)="filterByCategory(category.id)"
+						class="w-full text-left px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white font-medium"
+						[class.border-l-4]="selectedCategory() === category.id"
+						[class.border-orange-500]="selectedCategory() === category.id"
+					>
+						{{ category.name }}
+					</button>
+					@if (selectedCategory() === category.id && category.subcategories) {
+					<div class="ml-6 space-y-1">
+						<button
+							(click)="filterBySubcategory(null); toggleFilters()"
+							class="w-full text-left p-2 text-sm text-gray-600 dark:text-gray-400"
+							[class.text-orange-500]="selectedSubcategory() === null"
+						>
+							Todos
+						</button>
+						@for (sub of category.subcategories; track sub.id) {
+						<button
+							(click)="filterBySubcategory(sub.id); toggleFilters()"
+							class="w-full text-left p-2 text-sm text-gray-600 dark:text-gray-400"
+							[class.text-orange-500]="selectedSubcategory() === sub.id"
+						>
+							{{ sub.name }}
+						</button>
+						}
+					</div>
 					}
-				</ul>
-			</nav>
-		</aside>
+				</li>
+				}
+			</ul>
+		</nav>
+	</aside>
 	}
 </article>
