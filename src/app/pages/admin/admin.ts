@@ -69,6 +69,7 @@ export class AdminComponent implements OnInit {
 		image_url: "",
 		category: "SGI",
 		subcategory: "",
+		size: "",
 		stock: 0,
 	};
 
@@ -169,6 +170,7 @@ export class AdminComponent implements OnInit {
 			image_url: product.image_url,
 			category: product.category,
 			subcategory: product.subcategory || "",
+			size: product.size || "",
 			stock: product.stock,
 		};
 	}
@@ -189,6 +191,7 @@ export class AdminComponent implements OnInit {
 		if (this.formData.subcategory) {
 			data.append("subcategory", this.formData.subcategory);
 		}
+		data.append("size", this.formData.size || "");
 		data.append("stock", this.formData.stock.toString());
 
 		// Si hay archivo seleccionado, lo agregamos
@@ -249,6 +252,7 @@ export class AdminComponent implements OnInit {
 			image_url: "",
 			category: "SGI",
 			subcategory: "",
+			size: "",
 			stock: 0,
 		};
 		this.selectedFile.set(null);

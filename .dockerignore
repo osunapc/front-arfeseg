@@ -22,3 +22,42 @@ dist
 # OS
 .DS_Store
 Thumbs.db
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+*.md
+*.txt
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Testing
+coverage
+test
+*.spec.ts
+*.test.ts
+.nyc_output
+
+# Environment
+.env
+.env.*
+local.env
+
+# Logs
+*.log
+logs
+
+# Angular specific
+.angular
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+.circleci
+circle.yml
+
