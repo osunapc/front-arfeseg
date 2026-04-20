@@ -30,6 +30,9 @@ export class AdminComponent implements OnInit {
 	loadingOrders = signal(false);
 	savingProduct = signal(false);
 
+	// Error messages
+	formError = signal<string | null>(null);
+
 	// Stats
 	totalProducts = signal(0);
 	totalOrders = signal(0);
@@ -180,12 +183,58 @@ export class AdminComponent implements OnInit {
 		this.resetForm();
 	}
 
+	validateProduct(): string | null {
+		const errors: string[] = [];
+
+		if (!this.formData.name?.trim()) {
+			errors.push("El nombre es obligatorio");
+		}
+		if (!this.formData.description?.trim()) {
+			errors.push("La descripción es obligatoria");
+		}
+		if (!this.formData.price || this.formData.price <= 0) {
+			errors.push("El precio debe ser mayor a 0");
+		}
+		if (!this.formData.category) {
+			errors.push("La categoría es obligatoria");
+		}
+		if (this.formData.stock === undefined || this.formData.stock === null || this.formData.stock < 0) {
+			errors.push("El stock debe ser 0 o mayor");
+		}
+
+		return errors.length > 0 ? errors.join(", ") : null;
+	}
+
+	handleApiError(error: any): string {
+		if (error?.error?.message && Array.isArray(error.error.message)) {
+			const fieldErrors = error.error.message.map((msg: string) => {
+				if (msg.includes("name")) return "El nombre es obligatorio";
+				if (msg.includes("description")) return "La descripción es obligatoria";
+				if (msg.includes("price")) return "El precio es obligatorio y debe ser mayor a 0";
+				if (msg.includes("category")) return "La categoría es obligatoria";
+				if (msg.includes("stock")) return "El stock es obligatorio";
+				return msg;
+			});
+			return "Error de validación: " + fieldErrors.join(", ");
+		}
+		if (error?.status === 400) {
+			return "Datos inválidos. Por favor revisa los campos obligatorios.";
+		}
+		return "Error al guardar el producto. Intenta de nuevo.";
+	}
+
 	saveProduct() {
+		const validationError = this.validateProduct();
+		if (validationError) {
+			this.formError.set(validationError);
+			return;
+		}
+		this.formError.set(null);
 		this.savingProduct.set(true);
 
 		const data = new FormData();
-		data.append("name", this.formData.name);
-		data.append("description", this.formData.description);
+		data.append("name", this.formData.name.trim());
+		data.append("description", this.formData.description.trim());
 		data.append("price", this.formData.price.toString());
 		data.append("category", this.formData.category);
 		if (this.formData.subcategory) {
@@ -194,11 +243,9 @@ export class AdminComponent implements OnInit {
 		data.append("size", this.formData.size || "");
 		data.append("stock", this.formData.stock.toString());
 
-		// Si hay archivo seleccionado, lo agregamos
 		if (this.selectedFile()) {
 			data.append("image", this.selectedFile()!);
 		} else if (this.formData.image_url) {
-			// Si no hay archivo pero hay URL (edición sin cambiar imagen), la enviamos
 			data.append("image_url", this.formData.image_url);
 		}
 
@@ -212,6 +259,7 @@ export class AdminComponent implements OnInit {
 				},
 				error: (error) => {
 					console.error("Error updating product:", error);
+					this.formError.set(this.handleApiError(error));
 					this.savingProduct.set(false);
 				},
 			});
@@ -225,6 +273,7 @@ export class AdminComponent implements OnInit {
 				},
 				error: (error) => {
 					console.error("Error creating product:", error);
+					this.formError.set(this.handleApiError(error));
 					this.savingProduct.set(false);
 				},
 			});
@@ -256,6 +305,7 @@ export class AdminComponent implements OnInit {
 			stock: 0,
 		};
 		this.selectedFile.set(null);
+		this.formError.set(null);
 	}
 
 	logout() {
