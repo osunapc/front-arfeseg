@@ -243,10 +243,30 @@
 									class="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider"
 									>Precio</span
 								>
+								@if (isOfferActive(product) && product.offer_price) {
+								<div class="flex items-baseline gap-2">
+									<span class="text-2xl font-bold text-red-600 dark:text-red-400">
+										${{ (getDisplayPrice(product)).toLocaleString('es-CO', {
+										maximumFractionDigits: 0 }) }}
+									</span>
+									<span
+										class="text-sm text-gray-500 dark:text-gray-400 line-through"
+									>
+										${{ (product.price).toLocaleString('es-CO', {
+										maximumFractionDigits: 0 }) }}
+									</span>
+									<span
+										class="text-xs bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full font-medium"
+									>
+										-{{ getDiscountPercentage(product) }}%
+									</span>
+								</div>
+								} @else {
 								<span class="text-2xl font-bold text-gray-900 dark:text-white">
 									${{ ((product.price || 0) * 1).toLocaleString('es-CO', {
 									maximumFractionDigits: 0 }) }}
 								</span>
+								}
 							</div>
 
 							<button

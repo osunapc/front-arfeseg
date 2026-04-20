@@ -47,4 +47,31 @@ export class ProductDetailComponent implements OnInit {
 			this.cartService.addToCart(p);
 		}
 	}
+
+	isOfferActive(product: any): boolean {
+		if (!product?.offer_price) return false;
+		if (!product.offer_start_date && !product.offer_end_date) return false;
+		const now = new Date();
+		const start = product.offer_start_date ? new Date(product.offer_start_date) : null;
+		const end = product.offer_end_date ? new Date(product.offer_end_date) : null;
+		if (start && end) {
+			return now >= start && now <= end;
+		}
+		if (start && !end) {
+			return now >= start;
+		}
+		if (end && !start) {
+			return now <= end;
+		}
+		return false;
+	}
+
+	getDiscountPercentage(product: any): number {
+		if (!product?.offer_price || !this.isOfferActive(product)) return 0;
+		return Math.round(((product.price - product.offer_price) / product.price) * 100);
+	}
+
+	getDisplayPrice(product: any): number {
+		return this.isOfferActive(product) && product.offer_price ? product.offer_price : product.price;
+	}
 }

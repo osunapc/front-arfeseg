@@ -69,6 +69,9 @@ export class AdminComponent implements OnInit {
 		name: "",
 		description: "",
 		price: 0,
+		offer_price: 0,
+		offer_start_date: "",
+		offer_end_date: "",
 		image_url: "",
 		category: "SGI",
 		subcategory: "",
@@ -170,6 +173,9 @@ export class AdminComponent implements OnInit {
 			name: product.name,
 			description: product.description,
 			price: product.price,
+			offer_price: product.offer_price || 0,
+			offer_start_date: product.offer_start_date ? this.formatDateForInput(product.offer_start_date) : "",
+			offer_end_date: product.offer_end_date ? this.formatDateForInput(product.offer_end_date) : "",
 			image_url: product.image_url,
 			category: product.category,
 			subcategory: product.subcategory || "",
@@ -195,6 +201,16 @@ export class AdminComponent implements OnInit {
 		if (!this.formData.price || this.formData.price <= 0) {
 			errors.push("El precio debe ser mayor a 0");
 		}
+		if (this.formData.offer_price && this.formData.offer_price > this.formData.price) {
+			errors.push("El precio oferta no puede ser mayor al precio normal");
+		}
+		if (this.formData.offer_start_date && this.formData.offer_end_date) {
+			const start = new Date(this.formData.offer_start_date);
+			const end = new Date(this.formData.offer_end_date);
+			if (start > end) {
+				errors.push("La fecha de inicio no puede ser mayor a la fecha fin");
+			}
+		}
 		if (!this.formData.category) {
 			errors.push("La categoría es obligatoria");
 		}
@@ -203,6 +219,35 @@ export class AdminComponent implements OnInit {
 		}
 
 		return errors.length > 0 ? errors.join(", ") : null;
+	}
+
+	formatDateForInput(dateStr: string): string {
+		if (!dateStr) return "";
+		const date = new Date(dateStr);
+		return date.toISOString().slice(0, 16);
+	}
+
+	isOfferActive(product: any): boolean {
+		if (!product.offer_price) return false;
+		if (!product.offer_start_date && !product.offer_end_date) return false;
+		const now = new Date();
+		const start = product.offer_start_date ? new Date(product.offer_start_date) : null;
+		const end = product.offer_end_date ? new Date(product.offer_end_date) : null;
+		if (start && end) {
+			return now >= start && now <= end;
+		}
+		if (start && !end) {
+			return now >= start;
+		}
+		if (end && !start) {
+			return now <= end;
+		}
+		return false;
+	}
+
+	getDiscountPercentage(product: any): number {
+		if (!product.offer_price || !this.isOfferActive(product)) return 0;
+		return Math.round(((product.price - product.offer_price) / product.price) * 100);
 	}
 
 	handleApiError(error: any): string {
@@ -242,6 +287,16 @@ export class AdminComponent implements OnInit {
 		}
 		data.append("size", this.formData.size || "");
 		data.append("stock", this.formData.stock.toString());
+
+		if (this.formData.offer_price && this.formData.offer_price > 0) {
+			data.append("offer_price", this.formData.offer_price.toString());
+		}
+		if (this.formData.offer_start_date) {
+			data.append("offer_start_date", this.formData.offer_start_date);
+		}
+		if (this.formData.offer_end_date) {
+			data.append("offer_end_date", this.formData.offer_end_date);
+		}
 
 		if (this.selectedFile()) {
 			data.append("image", this.selectedFile()!);
@@ -298,6 +353,9 @@ export class AdminComponent implements OnInit {
 			name: "",
 			description: "",
 			price: 0,
+			offer_price: 0,
+			offer_start_date: "",
+			offer_end_date: "",
 			image_url: "",
 			category: "SGI",
 			subcategory: "",
