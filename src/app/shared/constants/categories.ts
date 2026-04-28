@@ -29,3 +29,4 @@ export const PRODUCT_CATEGORIES: Category[] = [
 			{ id: "ambiental", name: "seguridad ambiental" },
 		],
 	},
+]
