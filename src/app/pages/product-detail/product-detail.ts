@@ -19,6 +19,7 @@ export class ProductDetailComponent implements OnInit {
 	loading = signal(true);
 	selectedSize = signal<string>("");
 	selectedColor = signal<string>("");
+	imageTransition = signal<boolean>(false);
 
 	sizes = computed(() => {
 		const p = this.product();
@@ -62,6 +63,23 @@ export class ProductDetailComponent implements OnInit {
 		if (p) {
 			this.cartService.addToCart(p, this.selectedSize(), this.selectedColor());
 		}
+	}
+
+	swapImage(product: any, imgNum: number) {
+		if (!product) return;
+		this.imageTransition.set(true);
+		setTimeout(() => {
+			const main = product.image_url;
+			if (imgNum === 2) {
+				product.image_url = product.image_url2;
+				product.image_url2 = main;
+			} else if (imgNum === 3) {
+				product.image_url = product.image_url3;
+				product.image_url3 = main;
+			}
+			this.product.set({ ...product });
+			setTimeout(() => this.imageTransition.set(false), 50);
+		}, 200);
 	}
 
 	isOfferActive(product: any): boolean {

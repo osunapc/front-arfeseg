@@ -90,7 +90,7 @@ export class ProductsComponent implements OnInit {
 
 	filterByCategory(category: string | null) {
 		this.selectedCategory.set(category);
-		this.selectedSubcategory.set(null); // Reset subcategory when changing category
+		this.selectedSubcategory.set(null);
 		this.loading.set(true);
 
 		if (category) {

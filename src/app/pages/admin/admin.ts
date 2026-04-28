@@ -17,33 +17,26 @@ export class AdminComponent implements OnInit {
 	private api = inject(ApiService);
 	private router = inject(Router);
 
-	// Tabs
 	activeTab = signal<"orders" | "products">("orders");
 
-	// Data
 	products = signal<any[]>([]);
 	orders = signal<any[]>([]);
 	editingProduct = signal<any>(null);
 
-	// Loading states
 	loadingProducts = signal(false);
 	loadingOrders = signal(false);
 	savingProduct = signal(false);
 
-	// Error messages
 	formError = signal<string | null>(null);
 
-	// Stats
 	totalProducts = signal(0);
 	totalOrders = signal(0);
 	totalSales = signal(0);
 
-	// Pagination
 	productPage = signal(1);
 	orderPage = signal(1);
 	itemsPerPage = 10;
 
-	// Computed - Paginación de productos
 	totalProductPages = computed(() =>
 		Math.ceil(this.products().length / this.itemsPerPage)
 	);
@@ -54,7 +47,6 @@ export class AdminComponent implements OnInit {
 		return this.products().slice(start, end);
 	});
 
-	// Computed - Paginación de órdenes
 	totalOrderPages = computed(() =>
 		Math.ceil(this.orders().length / this.itemsPerPage)
 	);
@@ -80,13 +72,11 @@ export class AdminComponent implements OnInit {
 		stock: 0,
 	};
 
-	selectedFile = signal<File | null>(null);
+	selectedFiles = signal<File[]>([]);
 
-	onFileSelected(event: any) {
-		const file = event.target.files[0];
-		if (file) {
-			this.selectedFile.set(file);
-		}
+	onFilesSelected(event: any) {
+		const files = Array.from(event.target.files as FileList).slice(0, 3);
+		this.selectedFiles.set(files as File[]);
 	}
 
 	ngOnInit() {
@@ -128,7 +118,6 @@ export class AdminComponent implements OnInit {
 	loadOrders() {
 		this.loadingOrders.set(true);
 
-		// Cargar estadísticas
 		this.api.getOrderStats().subscribe({
 			next: (stats) => {
 				if (stats) {
@@ -141,7 +130,6 @@ export class AdminComponent implements OnInit {
 			},
 		});
 
-		// Cargar lista de órdenes
 		this.api.getAllOrders().subscribe({
 			next: (orders) => {
 				this.orders.set(orders || []);
@@ -184,6 +172,7 @@ export class AdminComponent implements OnInit {
 			color: product.color || "",
 			stock: product.stock,
 		};
+		this.selectedFiles.set([]);
 	}
 
 	cancelEdit() {
@@ -301,8 +290,11 @@ export class AdminComponent implements OnInit {
 			data.append("offer_end_date", this.formData.offer_end_date);
 		}
 
-		if (this.selectedFile()) {
-			data.append("image", this.selectedFile()!);
+		const files = this.selectedFiles();
+		if (files.length > 0) {
+			files.forEach((file) => {
+				data.append("images", file);
+			});
 		} else if (this.formData.image_url) {
 			data.append("image_url", this.formData.image_url);
 		}
@@ -366,8 +358,7 @@ export class AdminComponent implements OnInit {
 			color: "",
 			stock: 0,
 		};
-		this.selectedFile.set(null);
-		this.formError.set(null);
+		this.selectedFiles.set([]);
 	}
 
 	logout() {

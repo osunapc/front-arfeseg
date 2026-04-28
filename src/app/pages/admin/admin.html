@@ -462,7 +462,7 @@
 				<div>
 					<label
 						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-						>Imagen del Producto</label
+						>Imágenes del Producto (máx 3)</label>
 					>
 					<div
 						class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg hover:border-primary-500 dark:hover:border-primary-400 transition-colors cursor-pointer"
@@ -490,65 +490,85 @@
 									for="file-upload"
 									class="relative cursor-pointer bg-white dark:bg-gray-800 rounded-md font-medium text-primary-600 dark:text-primary-400 hover:text-primary-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary-500"
 								>
-									<span>Sube un archivo</span>
+									<span>Sube archivos</span>
 									<input
 										id="file-upload"
 										#fileInput
 										name="file-upload"
 										type="file"
 										class="sr-only"
-										(change)="onFileSelected($event)"
+										(change)="onFilesSelected($event)"
 										accept="image/*"
+										multiple
+										max="3"
 									/>
 								</label>
 								<p class="pl-1">o arrastra y suelta</p>
 							</div>
 							<p class="text-xs text-gray-500 dark:text-gray-400">
-								PNG, JPG, GIF hasta 10MB
+								PNG, JPG, GIF hasta 10MB (máximo 3)
 							</p>
 						</div>
 					</div>
-					@if (selectedFile()) {
-					<div
-						class="mt-2 flex items-center gap-2 text-sm text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 p-2 rounded-lg"
-					>
-						<svg
-							class="w-5 h-5"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
+					@if (selectedFiles().length > 0) {
+					<div class="mt-2 space-y-2">
+						@for (file of selectedFiles(); track file.name) {
+						<div
+							class="flex items-center gap-2 text-sm text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 p-2 rounded-lg"
 						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M5 13l4 4L19 7"
-							></path>
-						</svg>
-						<span class="font-medium truncate">{{ selectedFile()!.name }}</span>
-						<span class="text-xs text-gray-500 dark:text-gray-400"
-							>({{ (selectedFile()!.size / 1024 / 1024).toFixed(2) }} MB)</span
-						>
+							<svg
+								class="w-5 h-5 flex-shrink-0"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									d="M5 13l4 4L19 7"
+								></path>
+							</svg>
+							<span class="font-medium truncate">{{ file.name }}</span>
+							<span class="text-xs text-gray-500 dark:text-gray-400"
+								>({{ (file.size / 1024 / 1024).toFixed(2) }} MB)</span>
+						</div>
+						}
 					</div>
 					} @else if (editingProduct() && formData.image_url) {
 					<div
-						class="mt-2 flex items-center gap-4 p-2 border border-gray-200 dark:border-gray-700 rounded-lg"
+						class="mt-2 grid grid-cols-3 gap-2"
 					>
-						<img
-							[src]="formData.image_url"
-							alt="Current product image"
-							class="w-12 h-12 object-cover rounded-lg"
-						/>
-						<div class="flex-1 min-w-0">
-							<p
-								class="text-sm font-medium text-gray-900 dark:text-white truncate"
-							>
-								Imagen actual
-							</p>
-							<p class="text-xs text-gray-500 dark:text-gray-400 truncate">
-								{{ formData.image_url.split('/').pop() }}
-							</p>
+						@if (formData.image_url) {
+						<div class="relative">
+							<img
+								[src]="formData.image_url"
+								alt="Imagen 1"
+								class="w-full h-20 object-cover rounded-lg"
+							/>
+							<span class="absolute bottom-1 left-1 bg-black/60 text-white text-xs px-1 rounded">1</span>
 						</div>
+						}
+						@if (editingProduct()?.image_url2) {
+						<div class="relative">
+							<img
+								[src]="editingProduct().image_url2"
+								alt="Imagen 2"
+								class="w-full h-20 object-cover rounded-lg"
+							/>
+							<span class="absolute bottom-1 left-1 bg-black/60 text-white text-xs px-1 rounded">2</span>
+						</div>
+						}
+						@if (editingProduct()?.image_url3) {
+						<div class="relative">
+							<img
+								[src]="editingProduct().image_url3"
+								alt="Imagen 3"
+								class="w-full h-20 object-cover rounded-lg"
+							/>
+							<span class="absolute bottom-1 left-1 bg-black/60 text-white text-xs px-1 rounded">3</span>
+						</div>
+						}
 					</div>
 					}
 				</div>

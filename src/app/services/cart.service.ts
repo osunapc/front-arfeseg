@@ -19,11 +19,11 @@ export class CartService {
   items = this.cartItems.asReadonly();
 
   totalItems = computed(() => {
-    return this.cartItems().reduce((sum, item) => sum + item.quantity, 0);
+    return this.cartItems().reduce((sum: number, item: CartItem) => sum + item.quantity, 0);
   });
 
   totalPrice = computed(() => {
-    return this.cartItems().reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    return this.cartItems().reduce((sum: number, item: CartItem) => sum + (item.price * item.quantity), 0);
   });
 
   constructor() {
