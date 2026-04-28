@@ -14,7 +14,7 @@
 					stroke-linecap="round"
 					stroke-linejoin="round"
 					stroke-width="2"
-					d="M12 9v2m0 4v2m0 4v2M6.343 3.665c.886-.887 2.318-.887 3.203 0l9.759 9.759c.887.886.887 2.318 0 3.203l-9.759 9.759c-.886.887-2.317.887-3.203 0L3.14 16.168c-.887-.886-.887-2.317 0-3.203L6.343 3.665z"
+					d="M12 9v2m0 4v2m-6.343-5.657a1 1 0 010-1.414 0 1 1 0 000 1.414l6.243 6.243a1 1 0 010 1.414 0 1 1 0 000-1.414L6.343 3.665z"
 				/>
 			</svg>
 			<h1 class="text-3xl font-bold text-red-600 dark:text-red-400 mb-4">
@@ -205,8 +205,7 @@
 								@for (item of order.order_items; track item.id) {
 								<div class="text-sm">
 									<span class="font-bold text-primary-600 dark:text-primary-400"
-										>{{ item.quantity }}x</span
-									>
+										>{{ item.quantity }}x</span>
 									<span class="text-gray-900 dark:text-white"
 										>{{ item.product?.name || 'Producto' }}
 										@if (item.product?.size) {
@@ -280,7 +279,7 @@
 					<div>
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Nombre</label
+							>Nombre</label>
 						>
 						<input
 							type="text"
@@ -293,7 +292,7 @@
 					<div>
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Precio</label
+							>Precio</label>
 						>
 						<input
 							type="number"
@@ -307,7 +306,7 @@
 					<div>
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Precio Oferta</label
+							>Precio Oferta</label>
 						>
 						<input
 							type="number"
@@ -323,7 +322,7 @@
 					<div>
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Inicio Oferta</label
+							>Inicio Oferta</label>
 						>
 						<input
 							type="datetime-local"
@@ -335,7 +334,7 @@
 					<div>
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Fin Oferta</label
+							>Fin Oferta</label>
 						>
 						<input
 							type="datetime-local"
@@ -349,7 +348,7 @@
 				<div>
 					<label
 						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-						>Descripción</label
+						>Descripción</label>
 					>
 					<textarea
 						[(ngModel)]="formData.description"
@@ -364,7 +363,7 @@
 					<div>
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Categoría</label
+							>Categoría</label>
 						>
 						<select
 							[(ngModel)]="formData.category"
@@ -382,7 +381,7 @@
 					<div>
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Subcategoría</label
+							>Subcategoría</label>
 						>
 						<select
 							[(ngModel)]="formData.subcategory"
@@ -400,38 +399,56 @@
 					<div>
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Stock</label
+							>Talla (opcional)</label>
 						>
 						<input
-							type="number"
-							[(ngModel)]="formData.stock"
-							name="stock"
-							required
+							type="text"
+							[(ngModel)]="formData.size"
+							name="size"
+							placeholder="Ej: 20,35,42 o S,M,L"
 							class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
 						/>
 					</div>
 					}
-				</div>
+			</div>
 
-				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-					@if (getSubcategories().length > 0) {
-					<div>
-						<label
-							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Stock</label
-						>
-						<input
-							type="number"
-							[(ngModel)]="formData.stock"
-							name="stock"
-							required
-							class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
-						/>
-					</div>
-					}
-				</div>
-
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+				@if (getSubcategories().length > 0) {
 				<div>
+					<label
+						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+						>Subcategoría</label>
+					>
+					<select
+						[(ngModel)]="formData.subcategory"
+						name="subcategory"
+						required
+						class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+					>
+						<option value="">Seleccione una subcategoría</option>
+						@for (sub of getSubcategories(); track sub.id) {
+						<option [value]="sub.id">{{ sub.name }}</option>
+						}
+					</select>
+				</div>
+				} @else {
+				<div>
+					<label
+						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+						>Talla (opcional)</label>
+					>
+					<input
+						type="text"
+						[(ngModel)]="formData.size"
+						name="size"
+						placeholder="Ej: 20,35,42 o S,M,L"
+						class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+					/>
+				</div>
+				}
+			</div>
+
+			<div>
 					<label
 						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
 						>Talla (opcional)</label>
@@ -624,11 +641,6 @@
 							<th
 								class="text-left py-2 px-2 text-gray-700 dark:text-gray-300 font-bold"
 							>
-								Stock
-							</th>
-							<th
-								class="text-left py-2 px-2 text-gray-700 dark:text-gray-300 font-bold"
-							>
 								Acciones
 							</th>
 						</tr>
@@ -650,13 +662,6 @@
 								} @else {
 								<span>${{ product.price }}</span>
 								}
-							</td>
-							<td class="py-3 px-2">
-								<span
-									[class]="product.stock > 10 ? 'text-green-600' : 'text-red-600'"
-								>
-									{{ product.stock }}
-								</span>
 							</td>
 							<td class="py-3 px-2 space-x-2">
 								<button
@@ -702,12 +707,6 @@
 							</p>
 							}
 						</div>
-						<span
-							[class]="product.stock > 10 ? 'bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400'"
-							class="text-xs px-2 py-1 rounded font-medium whitespace-nowrap ml-2"
-						>
-							Stock: {{ product.stock }}
-						</span>
 					</div>
 					<div class="flex gap-2">
 						<button

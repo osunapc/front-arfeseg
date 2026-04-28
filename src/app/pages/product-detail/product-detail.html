@@ -115,29 +115,14 @@
 								<span class="text-sm bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-2 py-1 rounded-full font-medium">
 									-{{ getDiscountPercentage(product()) }}%
 								</span>
-							</div>
-							} @else {
-							<span class="text-3xl font-bold text-gray-900 dark:text-white">
-								${{ ((product()?.price || 0) * 1).toLocaleString('es-CO', {
-								maximumFractionDigits: 0 }) }}
-							</span>
-							}
-							@if (product()?.stock > 0) {
-							<span
-								class="flex items-center gap-1 text-green-600 dark:text-green-400 text-sm font-medium bg-green-50 dark:bg-green-900/20 px-3 py-1 rounded-full"
-							>
-								<span class="w-2 h-2 rounded-full bg-green-500"></span>
-								Disponible ({{ product()?.stock }})
-							</span>
-							} @else {
-							<span
-								class="flex items-center gap-1 text-red-600 dark:text-red-400 text-sm font-medium bg-red-50 dark:bg-red-900/20 px-3 py-1 rounded-full"
-							>
-								<span class="w-2 h-2 rounded-full bg-red-500"></span>
-								Agotado
-							</span>
-							}
-						</div>
+					</div>
+					} @else {
+					<span class="text-3xl font-bold text-gray-900 dark:text-white">
+						${{ ((product()?.price || 0) * 1).toLocaleString('es-CO', {
+						maximumFractionDigits: 0 }) }}
+					</span>
+					}
+				</div>
 					</div>
 
 					<p
@@ -196,7 +181,7 @@
 						<div class="flex flex-col sm:flex-row gap-4">
 					<button
 						(click)="addToCart()"
-						[disabled]="product()?.stock === 0 || (sizes().length > 0 && !selectedSize()) || (colors().length > 0 && !selectedColor())"
+						[disabled]="!selectedSize() || !selectedColor()"
 						class="flex-1 bg-orange-600 hover:bg-orange-700 disabled:bg-gray-200 disabled:text-gray-400 disabled:dark:bg-gray-800 disabled:dark:text-gray-500 disabled:cursor-not-allowed text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-orange-600/30 disabled:shadow-none hover:shadow-orange-600/50 transition-all transform active:scale-95 disabled:active:scale-100 flex items-center justify-center gap-2"
 					>
 								<svg

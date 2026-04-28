@@ -9,7 +9,7 @@ import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
 @Component({
 	selector: "app-admin",
 	standalone: true,
-	imports: [FormsModule, RouterLink],
+  imports: [FormsModule],
 	templateUrl: "./admin.html",
 })
 export class AdminComponent implements OnInit {
@@ -69,7 +69,6 @@ export class AdminComponent implements OnInit {
 		subcategory: "",
 		size: "",
 		color: "",
-		stock: 0,
 	};
 
 	selectedFiles = signal<File[]>([]);
@@ -170,7 +169,6 @@ export class AdminComponent implements OnInit {
 			subcategory: product.subcategory || "",
 			size: product.size || "",
 			color: product.color || "",
-			stock: product.stock,
 		};
 		this.selectedFiles.set([]);
 	}
@@ -204,9 +202,6 @@ export class AdminComponent implements OnInit {
 		}
 		if (!this.formData.category) {
 			errors.push("La categoría es obligatoria");
-		}
-		if (this.formData.stock === undefined || this.formData.stock === null || this.formData.stock < 0) {
-			errors.push("El stock debe ser 0 o mayor");
 		}
 
 		return errors.length > 0 ? errors.join(", ") : null;
@@ -278,7 +273,6 @@ export class AdminComponent implements OnInit {
 		}
 		data.append("size", this.formData.size || "");
 		data.append("color", this.formData.color || "");
-		data.append("stock", this.formData.stock.toString());
 
 		if (this.formData.offer_price && this.formData.offer_price > 0) {
 			data.append("offer_price", this.formData.offer_price.toString());
@@ -356,7 +350,6 @@ export class AdminComponent implements OnInit {
 			subcategory: "",
 			size: "",
 			color: "",
-			stock: 0,
 		};
 		this.selectedFiles.set([]);
 	}
