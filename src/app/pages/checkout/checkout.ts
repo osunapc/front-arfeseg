@@ -47,6 +47,8 @@ export class CheckoutComponent {
 				product_id: item.id,
 				quantity: item.quantity,
 				unit_price: item.price,
+				size: item.selectedSize || null,
+				color: item.selectedColor || null,
 			})),
 		};
 

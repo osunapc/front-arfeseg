@@ -116,6 +116,12 @@
                     <div class="flex justify-between text-sm">
                       <span class="text-gray-600 dark:text-gray-400">
                         {{ item.name }} x{{ item.quantity }}
+                        @if (item.selectedSize) {
+                        <span class="text-gray-500 dark:text-gray-400">({{ item.selectedSize }})</span>
+                        }
+                        @if (item.selectedColor) {
+                        <span class="text-gray-500 dark:text-gray-400">({{ item.selectedColor }})</span>
+                        }
                       </span>
                       <span class="font-medium text-gray-900 dark:text-white">
                         ${{ (item.price * item.quantity).toLocaleString('es-CO') }}

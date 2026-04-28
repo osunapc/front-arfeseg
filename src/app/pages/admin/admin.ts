@@ -76,6 +76,7 @@ export class AdminComponent implements OnInit {
 		category: "SGI",
 		subcategory: "",
 		size: "",
+		color: "",
 		stock: 0,
 	};
 
@@ -180,6 +181,7 @@ export class AdminComponent implements OnInit {
 			category: product.category,
 			subcategory: product.subcategory || "",
 			size: product.size || "",
+			color: product.color || "",
 			stock: product.stock,
 		};
 	}
@@ -286,6 +288,7 @@ export class AdminComponent implements OnInit {
 			data.append("subcategory", this.formData.subcategory);
 		}
 		data.append("size", this.formData.size || "");
+		data.append("color", this.formData.color || "");
 		data.append("stock", this.formData.stock.toString());
 
 		if (this.formData.offer_price && this.formData.offer_price > 0) {
@@ -360,6 +363,7 @@ export class AdminComponent implements OnInit {
 			category: "SGI",
 			subcategory: "",
 			size: "",
+			color: "",
 			stock: 0,
 		};
 		this.selectedFile.set(null);

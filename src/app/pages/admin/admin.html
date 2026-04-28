@@ -434,13 +434,27 @@
 				<div>
 					<label
 						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-						>Talla (opcional)</label
+						>Talla (opcional)</label>
 					>
 					<input
 						type="text"
 						[(ngModel)]="formData.size"
 						name="size"
-						placeholder="Ej: M, 42, XL, etc."
+						placeholder="Ej: 20,35,42 o S,M,L"
+						class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
+					/>
+				</div>
+
+				<div>
+					<label
+						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+						>Color (opcional)</label>
+					>
+					<input
+						type="text"
+						[(ngModel)]="formData.color"
+						name="color"
+						placeholder="Ej: Rojo,Azul,Negro"
 						class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
 					/>
 				</div>

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from "@angular/core";
+import { Component, OnInit, inject, signal, computed } from "@angular/core";
 
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { ApiService } from "../../services/api.service";
@@ -17,6 +17,20 @@ export class ProductDetailComponent implements OnInit {
 
 	product = signal<any>(null);
 	loading = signal(true);
+	selectedSize = signal<string>("");
+	selectedColor = signal<string>("");
+
+	sizes = computed(() => {
+		const p = this.product();
+		if (!p?.size) return [];
+		return p.size.split(",").map((s: string) => s.trim()).filter((s: string) => s);
+	});
+
+	colors = computed(() => {
+		const p = this.product();
+		if (!p?.color) return [];
+		return p.color.split(",").map((c: string) => c.trim()).filter((c: string) => c);
+	});
 
 	ngOnInit() {
 		this.route.params.subscribe((params) => {
@@ -32,6 +46,8 @@ export class ProductDetailComponent implements OnInit {
 		this.api.getProduct(id).subscribe({
 			next: (data) => {
 				this.product.set(data);
+				this.selectedSize.set("");
+				this.selectedColor.set("");
 				this.loading.set(false);
 			},
 			error: (error) => {
@@ -44,7 +60,7 @@ export class ProductDetailComponent implements OnInit {
 	addToCart() {
 		const p = this.product();
 		if (p) {
-			this.cartService.addToCart(p);
+			this.cartService.addToCart(p, this.selectedSize(), this.selectedColor());
 		}
 	}
 

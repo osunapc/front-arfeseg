@@ -6,6 +6,8 @@ export interface CartItem {
   price: number;
   quantity: number;
   image_url: string;
+  selectedSize?: string;
+  selectedColor?: string;
 }
 
 @Injectable({
@@ -31,14 +33,20 @@ export class CartService {
     }
   }
 
-  addToCart(product: any) {
+  addToCart(product: any, size?: string, color?: string) {
     const currentItems = this.cartItems();
-    const existingItem = currentItems.find(item => item.id === product.id);
+    const existingItem = currentItems.find(item =>
+      item.id === product.id &&
+      item.selectedSize === (size || '') &&
+      item.selectedColor === (color || '')
+    );
 
     if (existingItem) {
       this.cartItems.set(
         currentItems.map(item =>
-          item.id === product.id
+          item.id === product.id &&
+          item.selectedSize === (size || '') &&
+          item.selectedColor === (color || '')
             ? { ...item, quantity: item.quantity + 1 }
             : item
         )
@@ -51,7 +59,9 @@ export class CartService {
           name: product.name,
           price: product.price,
           quantity: 1,
-          image_url: product.image_url
+          image_url: product.image_url,
+          selectedSize: size || '',
+          selectedColor: color || ''
         }
       ]);
     }
