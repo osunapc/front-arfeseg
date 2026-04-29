@@ -1,7 +1,8 @@
 import { Injectable, signal, computed } from '@angular/core';
 
 export interface CartItem {
-  id: string;
+  cartItemId: string; // Identificador único para el item en el carrito
+  id: string; // ID del producto
   name: string;
   price: number;
   quantity: number;
@@ -29,24 +30,32 @@ export class CartService {
   constructor() {
     const saved = localStorage.getItem('cart');
     if (saved) {
-      this.cartItems.set(JSON.parse(saved));
+      const items = JSON.parse(saved);
+      // Migrar items antiguos que no tienen cartItemId
+      const migratedItems = items.map((item: any) => {
+        if (!item.cartItemId) {
+          const size = item.selectedSize || '';
+          const color = item.selectedColor || '';
+          return { ...item, cartItemId: `${item.id}-${size}-${color}` };
+        }
+        return item;
+      });
+      this.cartItems.set(migratedItems);
     }
   }
 
   addToCart(product: any, size?: string, color?: string) {
     const currentItems = this.cartItems();
-    const existingItem = currentItems.find(item =>
-      item.id === product.id &&
-      item.selectedSize === (size || '') &&
-      item.selectedColor === (color || '')
-    );
+    const sizeValue = size || '';
+    const colorValue = color || '';
+    const cartItemId = `${product.id}-${sizeValue}-${colorValue}`;
+
+    const existingItem = currentItems.find(item => item.cartItemId === cartItemId);
 
     if (existingItem) {
       this.cartItems.set(
         currentItems.map(item =>
-          item.id === product.id &&
-          item.selectedSize === (size || '') &&
-          item.selectedColor === (color || '')
+          item.cartItemId === cartItemId
             ? { ...item, quantity: item.quantity + 1 }
             : item
         )
@@ -55,13 +64,14 @@ export class CartService {
       this.cartItems.set([
         ...currentItems,
         {
+          cartItemId,
           id: product.id,
           name: product.name,
           price: product.price,
           quantity: 1,
           image_url: product.image_url,
-          selectedSize: size || '',
-          selectedColor: color || ''
+          selectedSize: sizeValue,
+          selectedColor: colorValue
         }
       ]);
     }
@@ -69,24 +79,24 @@ export class CartService {
     this.saveToLocalStorage();
   }
 
-  updateQuantity(productId: string, quantity: number) {
+  updateQuantity(cartItemId: string, quantity: number) {
     if (quantity <= 0) {
-      this.removeFromCart(productId);
+      this.removeFromCart(cartItemId);
       return;
     }
 
     this.cartItems.set(
       this.cartItems().map(item =>
-        item.id === productId ? { ...item, quantity } : item
+        item.cartItemId === cartItemId ? { ...item, quantity } : item
       )
     );
 
     this.saveToLocalStorage();
   }
 
-  removeFromCart(productId: string) {
+  removeFromCart(cartItemId: string) {
     this.cartItems.set(
-      this.cartItems().filter(item => item.id !== productId)
+      this.cartItems().filter(item => item.cartItemId !== cartItemId)
     );
 
     this.saveToLocalStorage();

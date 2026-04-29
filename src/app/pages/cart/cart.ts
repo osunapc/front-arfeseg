@@ -13,12 +13,12 @@ export class CartComponent {
   cartService = inject(CartService);
   private router = inject(Router);
 
-  updateQuantity(productId: string, quantity: number) {
-    this.cartService.updateQuantity(productId, quantity);
+  updateQuantity(cartItemId: string, quantity: number) {
+    this.cartService.updateQuantity(cartItemId, quantity);
   }
 
-  removeItem(productId: string) {
-    this.cartService.removeFromCart(productId);
+  removeItem(cartItemId: string) {
+    this.cartService.removeFromCart(cartItemId);
   }
 
   goToCheckout() {

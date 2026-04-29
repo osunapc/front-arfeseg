@@ -112,7 +112,7 @@
                 </h2>
 
                 <div class="space-y-3 mb-6">
-                  @for (item of cartService.items(); track item.id) {
+                  @for (item of cartService.items(); track item.cartItemId) {
                     <div class="flex justify-between text-sm">
                       <span class="text-gray-600 dark:text-gray-400">
                         {{ item.name }} x{{ item.quantity }}

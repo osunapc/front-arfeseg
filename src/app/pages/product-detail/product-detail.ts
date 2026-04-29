@@ -108,4 +108,16 @@ export class ProductDetailComponent implements OnInit {
 	getDisplayPrice(product: any): number {
 		return this.isOfferActive(product) && product.offer_price ? product.offer_price : product.price;
 	}
+
+	hasSizesOrColors = computed(() => {
+		return this.sizes().length > 0 || this.colors().length > 0;
+	});
+
+	canAddToCart = computed(() => {
+		if (!this.product()) return false;
+		if (this.hasSizesOrColors()) {
+			return this.selectedSize() !== '' && this.selectedColor() !== '';
+		}
+		return true;
+	});
 }
