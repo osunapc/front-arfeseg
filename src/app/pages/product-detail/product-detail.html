@@ -43,13 +43,13 @@
 				<!-- Product Image -->
 				<div class="space-y-4">
 					<div
-						class="relative h-96 lg:h-[500px] bg-gray-100 dark:bg-gray-700 overflow-hidden rounded-2xl"
+						class="relative bg-gray-100 dark:bg-gray-700 overflow-hidden rounded-2xl flex items-center justify-center p-4"
 					>
 						@if (product()?.image_url) {
 						<img
 							[src]="product()?.image_url"
 							[alt]="product()?.name"
-							class="w-full h-full object-cover transition-all duration-300"
+							class="max-w-full max-h-[400px] lg:max-h-[500px] object-contain transition-all duration-300"
 							[class.opacity-0]="imageTransition()"
 							[class.opacity-100]="!imageTransition()"
 						/>
