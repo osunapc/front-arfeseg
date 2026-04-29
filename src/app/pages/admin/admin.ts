@@ -72,6 +72,8 @@ export class AdminComponent implements OnInit {
 	};
 
 	selectedFiles = signal<File[]>([]);
+	deleteImage2 = signal(false);
+	deleteImage3 = signal(false);
 
 	onFilesSelected(event: any) {
 		const files = Array.from(event.target.files as FileList).slice(0, 3);
@@ -171,6 +173,8 @@ export class AdminComponent implements OnInit {
 			color: product.color || "",
 		};
 		this.selectedFiles.set([]);
+		this.deleteImage2.set(false);
+		this.deleteImage3.set(false);
 	}
 
 	cancelEdit() {
@@ -293,6 +297,14 @@ export class AdminComponent implements OnInit {
 			data.append("image_url", this.formData.image_url);
 		}
 
+		// Send delete flags for additional images
+		if (this.deleteImage2()) {
+			data.append("delete_image2", "true");
+		}
+		if (this.deleteImage3()) {
+			data.append("delete_image3", "true");
+		}
+
 		if (this.editingProduct()) {
 			this.api.updateProduct(this.editingProduct().id, data).subscribe({
 				next: () => {
@@ -352,6 +364,8 @@ export class AdminComponent implements OnInit {
 			color: "",
 		};
 		this.selectedFiles.set([]);
+		this.deleteImage2.set(false);
+		this.deleteImage3.set(false);
 	}
 
 	logout() {

@@ -65,19 +65,16 @@ export class ProductDetailComponent implements OnInit {
 		}
 	}
 
-	swapImage(product: any, imgNum: number) {
+	swapImage(imgNum: number) {
+		const product = this.product();
 		if (!product) return;
 		this.imageTransition.set(true);
 		setTimeout(() => {
-			const main = product.image_url;
-			if (imgNum === 2) {
-				product.image_url = product.image_url2;
-				product.image_url2 = main;
-			} else if (imgNum === 3) {
-				product.image_url = product.image_url3;
-				product.image_url3 = main;
+			if (imgNum === 2 && product.image_url2) {
+				this.product.set({ ...product, image_url: product.image_url2 });
+			} else if (imgNum === 3 && product.image_url3) {
+				this.product.set({ ...product, image_url: product.image_url3 });
 			}
-			this.product.set({ ...product });
 			setTimeout(() => this.imageTransition.set(false), 50);
 		}, 200);
 	}

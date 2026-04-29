@@ -39,54 +39,54 @@
 		<div
 			class="bg-white dark:bg-gray-800 rounded-3xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-700 animate-fade-in-up"
 		>
-			<div class="grid grid-cols-1 lg:grid-cols-2">
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 				<!-- Product Image -->
-				<div
-					class="relative h-96 lg:h-auto bg-gray-100 dark:bg-gray-700 overflow-hidden group"
-				>
-					@if (product()?.image_url) {
-					<img
-						[src]="product()?.image_url"
-						[alt]="product()?.name"
-						class="w-full h-full object-cover transition-all duration-300"
-						[class.opacity-0]="imageTransition()"
-						[class.opacity-100]="!imageTransition()"
-					/>
-					}
+				<div class="space-y-4">
 					<div
-						class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-					></div>
-				</div>
+						class="relative h-96 lg:h-[500px] bg-gray-100 dark:bg-gray-700 overflow-hidden rounded-2xl"
+					>
+						@if (product()?.image_url) {
+						<img
+							[src]="product()?.image_url"
+							[alt]="product()?.name"
+							class="w-full h-full object-cover transition-all duration-300"
+							[class.opacity-0]="imageTransition()"
+							[class.opacity-100]="!imageTransition()"
+						/>
+						}
+						<div
+							class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+						></div>
+					</div>
 
-				<!-- Thumbnail Gallery -->
-				@if (product()?.image_url2 || product()?.image_url3) {
-				<div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 px-4">
-					@if (product()?.image_url) {
-					<button
-						(click)="product().image_url = product().image_url"
-						class="w-16 h-16 rounded-lg overflow-hidden border-2 border-white/50 hover:border-orange-500 transition-colors"
-					>
-						<img [src]="product()?.image_url" [alt]="product()?.name" class="w-full h-full object-cover"/>
-					</button>
-					}
-					@if (product()?.image_url2) {
-					<button
-						(click)="swapImage(product(), 2)"
-						class="w-16 h-16 rounded-lg overflow-hidden border-2 border-white/50 hover:border-orange-500 transition-colors"
-					>
-						<img [src]="product()?.image_url2" [alt]="product()?.name + ' 2'" class="w-full h-full object-cover"/>
-					</button>
-					}
-					@if (product()?.image_url3) {
-					<button
-						(click)="swapImage(product(), 3)"
-						class="w-16 h-16 rounded-lg overflow-hidden border-2 border-white/50 hover:border-orange-500 transition-colors"
-					>
-						<img [src]="product()?.image_url3" [alt]="product()?.name + ' 3'" class="w-full h-full object-cover"/>
-					</button>
+					<!-- Thumbnail Gallery -->
+					@if (product()?.image_url2 || product()?.image_url3) {
+					<div class="flex gap-2">
+						@if (product()?.image_url2) {
+						<button
+							(click)="swapImage(2)"
+							class="w-20 h-20 rounded-lg overflow-hidden border-2 transition-colors"
+							[class.border-orange-500]="product()?.image_url === product()?.image_url2"
+							[class.border-gray-200]="product()?.image_url !== product()?.image_url2"
+							[class.dark:border-gray-600]="product()?.image_url !== product()?.image_url2"
+						>
+							<img [src]="product()?.image_url2" [alt]="product()?.name + ' 2'" class="w-full h-full object-cover"/>
+						</button>
+						}
+						@if (product()?.image_url3) {
+						<button
+							(click)="swapImage(3)"
+							class="w-20 h-20 rounded-lg overflow-hidden border-2 transition-colors"
+							[class.border-orange-500]="product()?.image_url === product()?.image_url3"
+							[class.border-gray-200]="product()?.image_url !== product()?.image_url3"
+							[class.dark:border-gray-600]="product()?.image_url !== product()?.image_url3"
+						>
+							<img [src]="product()?.image_url3" [alt]="product()?.name + ' 3'" class="w-full h-full object-cover"/>
+						</button>
+						}
+					</div>
 					}
 				</div>
-				}
 
 				<!-- Product Info -->
 				<div class="p-8 lg:p-12 flex flex-col justify-center">

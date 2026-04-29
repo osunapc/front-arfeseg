@@ -566,24 +566,49 @@
 							<span class="absolute bottom-1 left-1 bg-black/60 text-white text-xs px-1 rounded">1</span>
 						</div>
 						}
-						@if (editingProduct()?.image_url2) {
-						<div class="relative">
+						@if (editingProduct()?.image_url2 && !deleteImage2()) {
+						<div class="relative group">
 							<img
 								[src]="editingProduct().image_url2"
 								alt="Imagen 2"
 								class="w-full h-20 object-cover rounded-lg"
 							/>
 							<span class="absolute bottom-1 left-1 bg-black/60 text-white text-xs px-1 rounded">2</span>
+							<button
+								type="button"
+								(click)="deleteImage2.set(true)"
+								class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white w-5 h-5 rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+							>
+								×
+							</button>
 						</div>
 						}
-						@if (editingProduct()?.image_url3) {
-						<div class="relative">
+						@if (editingProduct()?.image_url3 && !deleteImage3()) {
+						<div class="relative group">
 							<img
 								[src]="editingProduct().image_url3"
 								alt="Imagen 3"
 								class="w-full h-20 object-cover rounded-lg"
 							/>
 							<span class="absolute bottom-1 left-1 bg-black/60 text-white text-xs px-1 rounded">3</span>
+							<button
+								type="button"
+								(click)="deleteImage3.set(true)"
+								class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white w-5 h-5 rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+							>
+								×
+							</button>
+						</div>
+						}
+						<!-- Show deleted indicators -->
+						@if (deleteImage2()) {
+						<div class="relative border-2 border-dashed border-red-300 dark:border-red-700 rounded-lg h-20 flex items-center justify-center">
+							<span class="text-xs text-red-500">Imagen 2 eliminada</span>
+						</div>
+						}
+						@if (deleteImage3()) {
+						<div class="relative border-2 border-dashed border-red-300 dark:border-red-700 rounded-lg h-20 flex items-center justify-center">
+							<span class="text-xs text-red-500">Imagen 3 eliminada</span>
 						</div>
 						}
 					</div>
