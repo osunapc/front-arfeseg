@@ -1,0 +1,74 @@
+<!-- Floating WhatsApp Button -->
+<button
+  (click)="toggleModal()"
+  class="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center animate-bounce"
+>
+  <!-- WhatsApp Official Icon -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.76.46 3.48 1.34 4.99L2 22l5.25-1.38c1.47.75 3.13 1.18 4.79 1.18 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm0 1.8c4.45 0 8.1 3.65 8.1 8.1s-3.65 8.1-8.1 8.1c-1.41 0-2.74-.37-3.9-1.02l-.28-.16-3.37.88.9-3.28-.18-.27c-.72-1.13-1.12-2.45-1.12-3.86 0-4.45 3.65-8.1 8.1-8.1zm4.52 10.27c-.2-.1-1.19-.59-1.37-.66-.19-.07-.33-.1-.47.1-.14.2-.54.67-.66.8-.12.14-.23.15-.43.05-.2-.1-.84-.31-1.6-.99-.59-.52-.99-1.17-1.1-1.37-.12-.2 0-.31.09-.43.09-.12.2-.32.3-.47.1-.16.14-.27.2-.45.07-.18.03-.34-.02-.47-.05-.12-.47-1.13-.64-1.55-.17-.4-.34-.35-.47-.35h-.4c-.15 0-.4.05-.6.29-.2.24-.78.76-.78 1.86s.8 2.16.91 2.31c.11.15 1.56 2.38 3.78 3.34.53.23.94.36 1.26.46.53.17 1.01.14 1.39.09.42-.06 1.19-.49 1.36-.96.17-.47.17-.87.12-.96-.05-.09-.2-.14-.4-.24z"/>
+  </svg>
+</button>
+
+<!-- Modal Overlay -->
+@if (isModalOpen()) {
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 animate-fade-in"
+  (click)="toggleModal()"
+>
+  <div
+    class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-slide-up"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Header -->
+    <div class="bg-green-500 text-white p-6">
+      <div class="flex justify-between items-start">
+        <div>
+          <h2 class="text-2xl font-bold">Inicia una conversación</h2>
+          <p class="text-green-100 mt-2 text-sm">
+            Clic aquí para tener asesoría con un experto
+          </p>
+        </div>
+        <button
+          (click)="toggleModal()"
+          class="text-white hover:text-green-200 transition-colors ml-4"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contact List -->
+    <div class="divide-y divide-gray-200 dark:divide-gray-700">
+      @for (contact of contacts; track contact.number) {
+      <a
+        [href]="getWhatsAppLink(contact.number)"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-between p-6 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group"
+      >
+        <div>
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
+            {{ contact.name }}
+          </h3>
+          <p class="text-gray-600 dark:text-gray-400 mt-1 font-mono">
+            {{ contact.display }}
+          </p>
+        </div>
+        <svg class="w-6 h-6 text-green-500 group-hover:text-green-600 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.76.46 3.48 1.34 4.99L2 22l5.25-1.38c1.47.75 3.13 1.18 4.79 1.18 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm0 1.8c4.45 0 8.1 3.65 8.1 8.1s-3.65 8.1-8.1 8.1c-1.41 0-2.74-.37-3.9-1.02l-.28-.16-3.37.88.9-3.28-.18-.27c-.72-1.13-1.12-2.45-1.12-3.86 0-4.45 3.65-8.1 8.1-8.1zm4.52 10.27c-.2-.1-1.19-.59-1.37-.66-.19-.07-.33-.1-.47.1-.14.2-.54.67-.66.8-.12.14-.23.15-.43.05-.2-.1-.84-.31-1.6-.99-.59-.52-.99-1.17-1.1-1.37-.12-.2 0-.31.09-.43.09-.12.2-.32.3-.47.1-.16.14-.27.2-.45.07-.18.03-.34-.02-.47-.05-.12-.47-1.13-.64-1.55-.17-.4-.34-.35-.47-.35h-.4c-.15 0-.4.05-.6.29-.2.24-.78.76-.78 1.86s.8 2.16.91 2.31c.11.15 1.56 2.38 3.78 3.34.53.23.94.36 1.26.46.53.17 1.01.14 1.39.09.42-.06 1.19-.49 1.36-.96.17-.47.17-.87.12-.96-.05-.09-.2-.14-.4-.24z"/>
+        </svg>
+      </a>
+      }
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-gray-50 dark:bg-gray-700 p-4 text-center">
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        Horario de atención: Lunes a Viernes 8:00 AM - 6:00 PM
+      </p>
+    </div>
+  </div>
+</div>
+}
