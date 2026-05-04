@@ -6,6 +6,29 @@ import { CartService } from "../../services/cart.service";
 
 import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
 
+interface ProductVariant {
+  size: string;
+  color: string;
+  price: number;
+  offer_price?: number;
+}
+
+interface Product {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  offer_price?: number;
+  offer_start_date?: string;
+  offer_end_date?: string;
+  image_url: string;
+  category: string;
+  subcategory?: string;
+  has_variable_prices?: boolean;
+  variants?: ProductVariant[];
+  stock?: number;
+}
+
 @Component({
 	selector: "app-products",
 	standalone: true,
@@ -22,7 +45,7 @@ export class ProductsComponent implements OnInit {
 	selectedSubcategory = signal<string | null>(null);
 	showMobileFilters = signal(false);
 
-	products = signal<any[]>([]);
+	products = signal<Product[]>([]);
 	loading = signal(true);
 
 	filteredProducts = computed(() => {
@@ -32,31 +55,45 @@ export class ProductsComponent implements OnInit {
 		return prods.filter((p) => p.subcategory === sub);
 	});
 
-	isOfferActive(product: any): boolean {
+	isOfferActive(product: Product): boolean {
 		if (!product.offer_price) return false;
 		if (!product.offer_start_date && !product.offer_end_date) return false;
 		const now = new Date();
 		const start = product.offer_start_date ? new Date(product.offer_start_date) : null;
 		const end = product.offer_end_date ? new Date(product.offer_end_date) : null;
-		if (start && end) {
-			return now >= start && now <= end;
-		}
-		if (start && !end) {
-			return now >= start;
-		}
-		if (end && !start) {
-			return now <= end;
-		}
+		if (start && end) return now >= start && now <= end;
+		if (start && !end) return now >= start;
+		if (end && !start) return now <= end;
 		return false;
 	}
 
-	getDiscountPercentage(product: any): number {
+	getDiscountPercentage(product: Product): number {
 		if (!product.offer_price || !this.isOfferActive(product)) return 0;
 		return Math.round(((product.price - product.offer_price) / product.price) * 100);
 	}
 
-	getDisplayPrice(product: any): number {
-		return this.isOfferActive(product) && product.offer_price ? product.offer_price : product.price;
+	/**
+	 * Price shown in catalog.
+	 * - Variable prices → minimum effective variant price.
+	 *   Effective price = individual offer ?? global offer ?? base price.
+	 * - Normal product  → offer_price if active, otherwise price.
+	 */
+	getDisplayPrice(product: Product): number {
+		if (product.has_variable_prices && product.variants?.length) {
+			const globalOffer =
+				this.isOfferActive(product) && product.offer_price
+					? product.offer_price
+					: null;
+			const effectivePrices = product.variants.map((v) => {
+				if (v.offer_price) return v.offer_price;
+				if (globalOffer) return globalOffer;
+				return v.price;
+			});
+			return Math.min(...effectivePrices);
+		}
+		return this.isOfferActive(product) && product.offer_price
+			? product.offer_price
+			: product.price;
 	}
 
 	toggleFilters() {
@@ -77,11 +114,11 @@ export class ProductsComponent implements OnInit {
 	loadProducts() {
 		this.loading.set(true);
 		this.api.getProducts().subscribe({
-			next: (data) => {
+			next: (data: Product[]) => {
 				this.products.set(data || []);
 				this.loading.set(false);
 			},
-			error: (error) => {
+			error: (error: unknown) => {
 				console.error("Error loading products:", error);
 				this.loading.set(false);
 			},
@@ -95,11 +132,11 @@ export class ProductsComponent implements OnInit {
 
 		if (category) {
 			this.api.getProductsByCategory(category).subscribe({
-				next: (data) => {
+				next: (data: Product[]) => {
 					this.products.set(data || []);
 					this.loading.set(false);
 				},
-				error: (error) => {
+				error: (error: unknown) => {
 					console.error("Error filtering products:", error);
 					this.loading.set(false);
 				},
@@ -120,7 +157,9 @@ export class ProductsComponent implements OnInit {
 		return category?.subcategories || [];
 	}
 
-	addToCart(product: any) {
-		this.cartService.addToCart(product, '', '');
+	addToCart(product: Product) {
+		const price = this.getDisplayPrice(product);
+		const productForCart = { ...product, price };
+		this.cartService.addToCart(productForCart, '', '');
 	}
 }

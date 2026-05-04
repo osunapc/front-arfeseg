@@ -1,15 +1,80 @@
 import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
-
 import { FormsModule } from "@angular/forms";
 import { ApiService } from "../../services/api.service";
-
 import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
+
+interface ProductVariant {
+	size: string;
+	color: string;
+	price: number;
+	offer_price?: number;
+}
+
+interface ProductFormData {
+	name: string;
+	description: string;
+	price: number;
+	offer_price: number;
+	offer_start_date: string;
+	offer_end_date: string;
+	image_url: string;
+	category: string;
+	subcategory: string;
+	size: string;
+	color: string;
+	has_variable_prices: boolean;
+	variantSizes: string;
+	variantColors: string;
+}
+
+interface Product {
+	id: number;
+	name: string;
+	description: string;
+	price: number;
+	offer_price?: number;
+	offer_start_date?: string;
+	offer_end_date?: string;
+	image_url: string;
+	image_url2?: string;
+	image_url3?: string;
+	category: string;
+	subcategory?: string;
+	size?: string;
+	color?: string;
+	has_variable_prices?: boolean;
+	variants?: ProductVariant[];
+}
+
+interface Order {
+	id: number;
+	customer_name: string;
+	customer_email: string;
+	customer_phone: string;
+	customer_address: string;
+	total_amount: number;
+	status: string;
+	transaction_id?: string;
+	payment_method?: string;
+	order_items?: OrderItem[];
+}
+
+interface OrderItem {
+	id: number;
+	quantity: number;
+	product?: { name: string; size?: string };
+}
+
+interface OrderStats {
+	total: number;
+	totalRevenue: number;
+}
 
 @Component({
 	selector: "app-admin",
 	standalone: true,
-  imports: [FormsModule],
+	imports: [FormsModule, RouterLink],
 	templateUrl: "./admin.html",
 })
 export class AdminComponent implements OnInit {
@@ -19,9 +84,9 @@ export class AdminComponent implements OnInit {
 
 	activeTab = signal<"orders" | "products">("orders");
 
-	products = signal<any[]>([]);
-	orders = signal<any[]>([]);
-	editingProduct = signal<any>(null);
+	products = signal<Product[]>([]);
+	orders = signal<Order[]>([]);
+	editingProduct = signal<Product | null>(null);
 
 	loadingProducts = signal(false);
 	loadingOrders = signal(false);
@@ -37,8 +102,11 @@ export class AdminComponent implements OnInit {
 	orderPage = signal(1);
 	itemsPerPage = 10;
 
+	/** Variantes generadas para el formulario */
+	variants = signal<ProductVariant[]>([]);
+
 	totalProductPages = computed(() =>
-		Math.ceil(this.products().length / this.itemsPerPage)
+		Math.ceil(this.products().length / this.itemsPerPage),
 	);
 
 	paginatedProducts = computed(() => {
@@ -48,7 +116,7 @@ export class AdminComponent implements OnInit {
 	});
 
 	totalOrderPages = computed(() =>
-		Math.ceil(this.orders().length / this.itemsPerPage)
+		Math.ceil(this.orders().length / this.itemsPerPage),
 	);
 
 	paginatedOrders = computed(() => {
@@ -57,42 +125,47 @@ export class AdminComponent implements OnInit {
 		return this.orders().slice(start, end);
 	});
 
-	formData = {
-		name: "",
-		description: "",
-		price: 0,
-		offer_price: 0,
-		offer_start_date: "",
-		offer_end_date: "",
-		image_url: "",
-		category: "SGI",
-		subcategory: "",
-		size: "",
-		color: "",
-	};
+	formData: ProductFormData = this.buildEmptyForm();
 
 	selectedFiles = signal<File[]>([]);
 	deleteImage2 = signal(false);
 	deleteImage3 = signal(false);
 
-	onFilesSelected(event: any) {
-		const files = Array.from(event.target.files as FileList).slice(0, 3);
-		this.selectedFiles.set(files as File[]);
+	private buildEmptyForm(): ProductFormData {
+		return {
+			name: "",
+			description: "",
+			price: 0,
+			offer_price: 0,
+			offer_start_date: "",
+			offer_end_date: "",
+			image_url: "",
+			category: "SGI",
+			subcategory: "",
+			size: "",
+			color: "",
+			has_variable_prices: false,
+			variantSizes: "",
+			variantColors: "",
+		};
+	}
+
+	onFilesSelected(event: Event) {
+		const input = event.target as HTMLInputElement;
+		const files = Array.from(input.files ?? []).slice(0, 3);
+		this.selectedFiles.set(files);
 	}
 
 	ngOnInit() {
 		const user = this.api.getCurrentUser();
-
 		if (!user) {
 			this.router.navigate(["/login"]);
 			return;
 		}
-
 		if (!this.api.isAdmin()) {
 			this.router.navigate(["/"]);
 			return;
 		}
-
 		this.loadProducts();
 		this.loadOrders();
 	}
@@ -109,7 +182,7 @@ export class AdminComponent implements OnInit {
 				this.totalProducts.set(data?.length || 0);
 				this.loadingProducts.set(false);
 			},
-			error: (error) => {
+			error: (error: unknown) => {
 				console.error("Error loading products:", error);
 				this.loadingProducts.set(false);
 			},
@@ -120,23 +193,23 @@ export class AdminComponent implements OnInit {
 		this.loadingOrders.set(true);
 
 		this.api.getOrderStats().subscribe({
-			next: (stats) => {
+			next: (stats: OrderStats) => {
 				if (stats) {
 					this.totalOrders.set(stats.total || 0);
 					this.totalSales.set(stats.totalRevenue || 0);
 				}
 			},
-			error: (error) => {
+			error: (error: unknown) => {
 				console.error("Error loading stats:", error);
 			},
 		});
 
 		this.api.getAllOrders().subscribe({
-			next: (orders) => {
+			next: (orders: Order[]) => {
 				this.orders.set(orders || []);
 				this.loadingOrders.set(false);
 			},
-			error: (error) => {
+			error: (error: unknown) => {
 				console.error("Error loading orders:", error);
 				this.loadingOrders.set(false);
 			},
@@ -150,28 +223,54 @@ export class AdminComponent implements OnInit {
 			next: () => {
 				this.loadOrders();
 			},
-			error: (error) => {
+			error: (error: unknown) => {
 				console.error("Error deleting order:", error);
 				alert("Error al eliminar la orden");
 			},
 		});
 	}
 
-	editProduct(product: any) {
+	editProduct(product: Product) {
 		this.editingProduct.set(product);
+
+		// Extract variantSizes / variantColors from existing variants
+		let variantSizes = "";
+		let variantColors = "";
+		if (product.has_variable_prices && product.variants?.length) {
+			variantSizes = [...new Set(product.variants.map((v) => v.size))].join(
+				",",
+			);
+			variantColors = [...new Set(product.variants.map((v) => v.color))].join(
+				",",
+			);
+			this.variants.set([...product.variants]);
+		} else {
+			this.variants.set([]);
+		}
+
 		this.formData = {
 			name: product.name,
 			description: product.description,
 			price: product.price,
-			offer_price: product.offer_price || 0,
-			offer_start_date: product.offer_start_date ? this.formatDateForInput(product.offer_start_date) : "",
-			offer_end_date: product.offer_end_date ? this.formatDateForInput(product.offer_end_date) : "",
+			offer_price: product.offer_price ?? 0,
+			offer_start_date:
+				product.offer_start_date ?
+					this.formatDateForInput(product.offer_start_date)
+				:	"",
+			offer_end_date:
+				product.offer_end_date ?
+					this.formatDateForInput(product.offer_end_date)
+				:	"",
 			image_url: product.image_url,
 			category: product.category,
-			subcategory: product.subcategory || "",
-			size: product.size || "",
-			color: product.color || "",
+			subcategory: product.subcategory ?? "",
+			size: product.size ?? "",
+			color: product.color ?? "",
+			has_variable_prices: product.has_variable_prices ?? false,
+			variantSizes,
+			variantColors,
 		};
+
 		this.selectedFiles.set([]);
 		this.deleteImage2.set(false);
 		this.deleteImage3.set(false);
@@ -180,6 +279,57 @@ export class AdminComponent implements OnInit {
 	cancelEdit() {
 		this.editingProduct.set(null);
 		this.resetForm();
+	}
+
+	/** Genera la matriz talla × color a partir de los inputs del formulario */
+	generateVariants() {
+		const sizes = this.formData.variantSizes
+			.split(",")
+			.map((s) => s.trim())
+			.filter((s) => s.length > 0);
+
+		const colors = this.formData.variantColors
+			.split(",")
+			.map((c) => c.trim())
+			.filter((c) => c.length > 0);
+
+		if (sizes.length === 0 || colors.length === 0) {
+			this.formError.set(
+				"Ingresa al menos una talla y un color para generar combinaciones.",
+			);
+			return;
+		}
+
+		const existing = this.variants();
+		const combinations: ProductVariant[] = [];
+
+		for (const color of colors) {
+			for (const size of sizes) {
+				const prev = existing.find((v) => v.size === size && v.color === color);
+				combinations.push({
+					size,
+					color,
+					price: prev?.price ?? 0,
+					offer_price: prev?.offer_price,
+				});
+			}
+		}
+
+		this.variants.set(combinations);
+		this.formError.set(null);
+	}
+
+	updateVariantPrice(
+		index: number,
+		field: "price" | "offer_price",
+		rawValue: string,
+	) {
+		const value = rawValue === "" ? undefined : Number(rawValue);
+		const updated = this.variants().map((v, i) => {
+			if (i !== index) return v;
+			return { ...v, [field]: value };
+		});
+		this.variants.set(updated);
 	}
 
 	validateProduct(): string | null {
@@ -191,21 +341,38 @@ export class AdminComponent implements OnInit {
 		if (!this.formData.description?.trim()) {
 			errors.push("La descripción es obligatoria");
 		}
-		if (!this.formData.price || this.formData.price <= 0) {
-			errors.push("El precio debe ser mayor a 0");
-		}
-		if (this.formData.offer_price && this.formData.offer_price > this.formData.price) {
-			errors.push("El precio oferta no puede ser mayor al precio normal");
-		}
-		if (this.formData.offer_start_date && this.formData.offer_end_date) {
-			const start = new Date(this.formData.offer_start_date);
-			const end = new Date(this.formData.offer_end_date);
-			if (start > end) {
-				errors.push("La fecha de inicio no puede ser mayor a la fecha fin");
-			}
-		}
 		if (!this.formData.category) {
 			errors.push("La categoría es obligatoria");
+		}
+
+		if (this.formData.has_variable_prices) {
+			if (this.variants().length === 0) {
+				errors.push("Genera y completa las variantes de precio");
+			} else {
+				const invalid = this.variants().find((v) => !v.price || v.price <= 0);
+				if (invalid) {
+					errors.push(
+						`La variante "${invalid.size} / ${invalid.color}" necesita un precio mayor a 0`,
+					);
+				}
+			}
+		} else {
+			if (!this.formData.price || this.formData.price <= 0) {
+				errors.push("El precio debe ser mayor a 0");
+			}
+			if (
+				this.formData.offer_price &&
+				this.formData.offer_price > this.formData.price
+			) {
+				errors.push("El precio oferta no puede ser mayor al precio normal");
+			}
+			if (this.formData.offer_start_date && this.formData.offer_end_date) {
+				const start = new Date(this.formData.offer_start_date);
+				const end = new Date(this.formData.offer_end_date);
+				if (start > end) {
+					errors.push("La fecha de inicio no puede ser mayor a la fecha fin");
+				}
+			}
 		}
 
 		return errors.length > 0 ? errors.join(", ") : null;
@@ -217,42 +384,41 @@ export class AdminComponent implements OnInit {
 		return date.toISOString().slice(0, 16);
 	}
 
-	isOfferActive(product: any): boolean {
+	isOfferActive(product: Product): boolean {
 		if (!product.offer_price) return false;
 		if (!product.offer_start_date && !product.offer_end_date) return false;
 		const now = new Date();
-		const start = product.offer_start_date ? new Date(product.offer_start_date) : null;
-		const end = product.offer_end_date ? new Date(product.offer_end_date) : null;
-		if (start && end) {
-			return now >= start && now <= end;
-		}
-		if (start && !end) {
-			return now >= start;
-		}
-		if (end && !start) {
-			return now <= end;
-		}
+		const start =
+			product.offer_start_date ? new Date(product.offer_start_date) : null;
+		const end =
+			product.offer_end_date ? new Date(product.offer_end_date) : null;
+		if (start && end) return now >= start && now <= end;
+		if (start && !end) return now >= start;
+		if (end && !start) return now <= end;
 		return false;
 	}
 
-	getDiscountPercentage(product: any): number {
+	getDiscountPercentage(product: Product): number {
 		if (!product.offer_price || !this.isOfferActive(product)) return 0;
-		return Math.round(((product.price - product.offer_price) / product.price) * 100);
+		return Math.round(
+			((product.price - product.offer_price) / product.price) * 100,
+		);
 	}
 
-	handleApiError(error: any): string {
-		if (error?.error?.message && Array.isArray(error.error.message)) {
-			const fieldErrors = error.error.message.map((msg: string) => {
+	handleApiError(error: unknown): string {
+		const err = error as { error?: { message?: string[] }; status?: number };
+		if (err?.error?.message && Array.isArray(err.error.message)) {
+			const fieldErrors = err.error.message.map((msg: string) => {
 				if (msg.includes("name")) return "El nombre es obligatorio";
 				if (msg.includes("description")) return "La descripción es obligatoria";
-				if (msg.includes("price")) return "El precio es obligatorio y debe ser mayor a 0";
+				if (msg.includes("price"))
+					return "El precio es obligatorio y debe ser mayor a 0";
 				if (msg.includes("category")) return "La categoría es obligatoria";
-				if (msg.includes("stock")) return "El stock es obligatorio";
 				return msg;
 			});
 			return "Error de validación: " + fieldErrors.join(", ");
 		}
-		if (error?.status === 400) {
+		if (err?.status === 400) {
 			return "Datos inválidos. Por favor revisa los campos obligatorios.";
 		}
 		return "Error al guardar el producto. Intenta de nuevo.";
@@ -270,17 +436,28 @@ export class AdminComponent implements OnInit {
 		const data = new FormData();
 		data.append("name", this.formData.name.trim());
 		data.append("description", this.formData.description.trim());
-		data.append("price", this.formData.price.toString());
 		data.append("category", this.formData.category);
+		data.append(
+			"has_variable_prices",
+			this.formData.has_variable_prices.toString(),
+		);
+
 		if (this.formData.subcategory) {
 			data.append("subcategory", this.formData.subcategory);
 		}
-		data.append("size", this.formData.size || "");
-		data.append("color", this.formData.color || "");
 
-		if (this.formData.offer_price && this.formData.offer_price > 0) {
-			data.append("offer_price", this.formData.offer_price.toString());
+		if (this.formData.has_variable_prices) {
+			data.append("variants", JSON.stringify(this.variants()));
+		} else {
+			data.append("price", this.formData.price.toString());
+			if (this.formData.size) data.append("size", this.formData.size);
+			if (this.formData.color) data.append("color", this.formData.color);
+			if (this.formData.offer_price && this.formData.offer_price > 0) {
+				data.append("offer_price", this.formData.offer_price.toString());
+			}
 		}
+
+		// Fechas de oferta se guardan de forma global (aplican a variantes si existen)
 		if (this.formData.offer_start_date) {
 			data.append("offer_start_date", this.formData.offer_start_date);
 		}
@@ -297,23 +474,19 @@ export class AdminComponent implements OnInit {
 			data.append("image_url", this.formData.image_url);
 		}
 
-		// Send delete flags for additional images
-		if (this.deleteImage2()) {
-			data.append("delete_image2", "true");
-		}
-		if (this.deleteImage3()) {
-			data.append("delete_image3", "true");
-		}
+		if (this.deleteImage2()) data.append("delete_image2", "true");
+		if (this.deleteImage3()) data.append("delete_image3", "true");
 
-		if (this.editingProduct()) {
-			this.api.updateProduct(this.editingProduct().id, data).subscribe({
+		const currentProduct = this.editingProduct();
+		if (currentProduct) {
+			this.api.updateProduct(currentProduct.id, data).subscribe({
 				next: () => {
 					this.resetForm();
 					this.editingProduct.set(null);
 					this.loadProducts();
 					this.savingProduct.set(false);
 				},
-				error: (error) => {
+				error: (error: unknown) => {
 					console.error("Error updating product:", error);
 					this.formError.set(this.handleApiError(error));
 					this.savingProduct.set(false);
@@ -327,7 +500,7 @@ export class AdminComponent implements OnInit {
 					this.loadProducts();
 					this.savingProduct.set(false);
 				},
-				error: (error) => {
+				error: (error: unknown) => {
 					console.error("Error creating product:", error);
 					this.formError.set(this.handleApiError(error));
 					this.savingProduct.set(false);
@@ -343,26 +516,15 @@ export class AdminComponent implements OnInit {
 			next: () => {
 				this.loadProducts();
 			},
-			error: (error) => {
+			error: (error: unknown) => {
 				console.error("Error deleting product:", error);
 			},
 		});
 	}
 
 	resetForm() {
-		this.formData = {
-			name: "",
-			description: "",
-			price: 0,
-			offer_price: 0,
-			offer_start_date: "",
-			offer_end_date: "",
-			image_url: "",
-			category: "SGI",
-			subcategory: "",
-			size: "",
-			color: "",
-		};
+		this.formData = this.buildEmptyForm();
+		this.variants.set([]);
 		this.selectedFiles.set([]);
 		this.deleteImage2.set(false);
 		this.deleteImage3.set(false);
@@ -386,7 +548,7 @@ export class AdminComponent implements OnInit {
 
 	getSubcategories() {
 		const category = this.categories.find(
-			(c) => c.id === this.formData.category
+			(c) => c.id === this.formData.category,
 		);
 		return category?.subcategories || [];
 	}

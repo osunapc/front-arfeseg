@@ -204,7 +204,7 @@
 							class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"
 						></div>
 
-						@if (product.stock < 10 && product.stock > 0) {
+						@if (product.stock !== undefined && product.stock < 10 && product.stock > 0) {
 						<span
 							class="absolute top-4 right-4 bg-orange-500/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg"
 						>
@@ -239,55 +239,56 @@
 							class="flex items-end justify-between mt-auto pt-4 border-t border-gray-100 dark:border-gray-700"
 						>
 							<div class="flex flex-col">
-								<span
-									class="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider"
-									>Precio</span
-								>
-								@if (isOfferActive(product) && product.offer_price) {
+								<span class="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider">Precio</span>
+
+								@if (product.has_variable_prices && product.variants?.length) {
+								<!-- Variable prices: show minimum -->
+								<div class="flex items-baseline gap-1">
+									<span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Desde</span>
+									<span class="text-2xl font-bold text-orange-600 dark:text-orange-400">
+										${{ getDisplayPrice(product).toLocaleString('es-CO', { maximumFractionDigits: 0 }) }}
+									</span>
+								</div>
+								} @else if (isOfferActive(product) && product.offer_price) {
+								<!-- Offer price -->
 								<div class="flex items-baseline gap-2">
 									<span class="text-2xl font-bold text-red-600 dark:text-red-400">
-										${{ (getDisplayPrice(product)).toLocaleString('es-CO', {
-										maximumFractionDigits: 0 }) }}
+										${{ getDisplayPrice(product).toLocaleString('es-CO', { maximumFractionDigits: 0 }) }}
 									</span>
-									<span
-										class="text-sm text-gray-500 dark:text-gray-400 line-through"
-									>
-										${{ (product.price).toLocaleString('es-CO', {
-										maximumFractionDigits: 0 }) }}
+									<span class="text-sm text-gray-500 dark:text-gray-400 line-through">
+										${{ product.price.toLocaleString('es-CO', { maximumFractionDigits: 0 }) }}
 									</span>
-									<span
-										class="text-xs bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full font-medium"
-									>
+									<span class="text-xs bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full font-medium">
 										-{{ getDiscountPercentage(product) }}%
 									</span>
 								</div>
 								} @else {
+								<!-- Regular price -->
 								<span class="text-2xl font-bold text-gray-900 dark:text-white">
-									${{ ((product.price || 0) * 1).toLocaleString('es-CO', {
-									maximumFractionDigits: 0 }) }}
+									${{ (product.price || 0).toLocaleString('es-CO', { maximumFractionDigits: 0 }) }}
 								</span>
 								}
 							</div>
 
-						<a
-							[routerLink]="['/productos', product.id]"
-							class="relative overflow-hidden bg-orange-600 hover:bg-orange-500 text-white p-3 rounded-xl transition-all shadow-lg shadow-orange-600/40 hover:shadow-orange-500/60 active:scale-95 group/btn hover:rotate-3 inline-block"
-							aria-label="Ver detalle del producto"
-						>
-							<svg
-								class="w-6 h-6 relative z-10"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
+							<a
+								[routerLink]="['/productos', product.id]"
+								class="relative overflow-hidden bg-orange-600 hover:bg-orange-500 text-white p-3 rounded-xl transition-all shadow-lg shadow-orange-600/40 hover:shadow-orange-500/60 active:scale-95 group/btn hover:rotate-3 inline-block"
+								aria-label="Ver detalle del producto"
 							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-								/>
-							</svg>
-						</a>
+								<svg
+									class="w-6 h-6 relative z-10"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+									/>
+								</svg>
+							</a>
 						</div>
 					</div>
 				</li>
