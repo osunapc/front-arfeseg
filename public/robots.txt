@@ -10,4 +10,4 @@ Disallow: /forgot-password/
 Disallow: /reset-password/
 
 Sitemap: https://arfeseg.com/sitemap.xml
-Sitemap: https://arfeseg.com/api/v1/products/sitemap-products.xml
+Sitemap: https://arfeseg.com/sitemap-products.xml
