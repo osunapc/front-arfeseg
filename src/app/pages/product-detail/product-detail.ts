@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
+import { Meta, Title } from "@angular/platform-browser";
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 
@@ -40,6 +41,8 @@ export class ProductDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private api = inject(ApiService);
   private cartService = inject(CartService);
+  private meta = inject(Meta);
+  private title = inject(Title);
 
   product = signal<Product | null>(null);
   loading = signal(true);
@@ -47,7 +50,6 @@ export class ProductDetailComponent implements OnInit {
   selectedColor = signal<string>("");
   imageTransition = signal<boolean>(false);
 
-  /** Tallas disponibles: desde variants (precios variables) o desde el campo size */
   sizes = computed<string[]>(() => {
     const p = this.product();
     if (!p) return [];
@@ -58,7 +60,6 @@ export class ProductDetailComponent implements OnInit {
     return p.size.split(",").map((s) => s.trim()).filter((s) => s.length > 0);
   });
 
-  /** Colores disponibles: desde variants o desde el campo color */
   colors = computed<string[]>(() => {
     const p = this.product();
     if (!p) return [];
@@ -69,7 +70,6 @@ export class ProductDetailComponent implements OnInit {
     return p.color.split(",").map((c) => c.trim()).filter((c) => c.length > 0);
   });
 
-  /** Variante actualmente seleccionada (solo para productos con precios variables) */
   selectedVariant = computed<ProductVariant | null>(() => {
     const p = this.product();
     if (!p?.has_variable_prices || !p.variants?.length) return null;
@@ -83,16 +83,13 @@ export class ProductDetailComponent implements OnInit {
     this.sizes().length > 0 || this.colors().length > 0
   );
 
-  /** Precio final a mostrar (oferta o normal, de variante o del producto base) */
   displayPrice = computed<number | null>(() => {
     const p = this.product();
     if (!p) return null;
     if (p.has_variable_prices && p.variants?.length) {
       const variant = this.selectedVariant();
-      if (!variant) return null; // espera selección
-      // 1) oferta individual de la variante
+      if (!variant) return null;
       if (variant.offer_price) return variant.offer_price;
-      // 2) oferta global del producto como fallback
       const globalOffer = this.isOfferActive(p) && p.offer_price ? p.offer_price : null;
       if (globalOffer) return globalOffer;
       return variant.price;
@@ -100,7 +97,6 @@ export class ProductDetailComponent implements OnInit {
     return this.isOfferActive(p) && p.offer_price ? p.offer_price : p.price;
   });
 
-  /** Precio original tachado (solo si hay algún descuento activo) */
   displayOriginalPrice = computed<number | null>(() => {
     const p = this.product();
     if (!p) return null;
@@ -115,7 +111,6 @@ export class ProductDetailComponent implements OnInit {
     return this.isOfferActive(p) && p.offer_price ? p.price : null;
   });
 
-  /** Porcentaje de descuento activo */
   discountPercentage = computed<number>(() => {
     const p = this.product();
     if (!p) return 0;
@@ -136,9 +131,7 @@ export class ProductDetailComponent implements OnInit {
     const p = this.product();
     if (!p) return false;
     if (p.has_variable_prices) {
-      // Variantes configuradas: requiere selección
       if (p.variants?.length) return this.selectedVariant() !== null;
-      // Sin variantes configuradas (edge case): permite agregar con precio base
       return true;
     }
     if (this.hasSizesOrColors()) {
@@ -146,6 +139,77 @@ export class ProductDetailComponent implements OnInit {
     }
     return true;
   });
+
+  private updateSeoMeta(product: Product) {
+    const categoryDisplay = this.getCategoryDisplay(product.category);
+    const pageTitle = `${product.name} | ${categoryDisplay} | Arfeseg`;
+    const pageDescription = `${product.name} - ${product.description.substring(0, 150)}... Compra equipos de protección personal con envío a toda Colombia. Arfeseg tu aliado en seguridad industrial.`;
+
+    this.title.setTitle(pageTitle);
+    this.meta.updateTag({ name: "description", content: pageDescription });
+    this.meta.updateTag({ name: "robots", content: "index, follow" });
+    this.meta.updateTag({ property: "og:title", content: pageTitle });
+    this.meta.updateTag({ property: "og:description", content: pageDescription });
+    this.meta.updateTag({ property: "og:image", content: product.image_url });
+    this.meta.updateTag({ property: "og:url", content: `https://arfeseg.com/productos/${product.id}` });
+    this.meta.updateTag({ property: "og:type", content: "product" });
+    this.meta.updateTag({ property: "product:price:amount", content: String(this.displayPrice() || product.price) });
+    this.meta.updateTag({ property: "product:price:currency", content: "COP" });
+
+    const productSchema = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      image: [product.image_url, product.image_url2, product.image_url3].filter(Boolean),
+      url: `https://arfeseg.com/productos/${product.id}`,
+      brand: {
+        "@type": "Brand",
+        name: "Arfeseg"
+      },
+      category: categoryDisplay,
+      offers: {
+        "@type": "Offer",
+        price: this.displayPrice() || product.price,
+        priceCurrency: "COP",
+        availability: "https://schema.org/InStock",
+        seller: {
+          "@type": "Organization",
+          name: "Arfeseg"
+        }
+      }
+    };
+
+    this.removeJsonLdScript();
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = "product-json-ld";
+    script.textContent = JSON.stringify(productSchema);
+    document.head.appendChild(script);
+  }
+
+  private removeJsonLdScript() {
+    const existing = document.getElementById("product-json-ld");
+    if (existing) existing.remove();
+  }
+
+  private getCategoryDisplay(category: string): string {
+    const categoryMap: Record<string, string> = {
+      "SGI": "Seguridad Industrial",
+      "visual": "Protección Visual",
+      "auditiva": "Protección Auditiva",
+      "respiratoria": "Protección Respiratoria",
+      "cabeza": "Protección de Cabeza",
+      "manual": "Protección Manual",
+      "corporal": "Protección Corporal",
+      "dotaciones": "Dotaciones",
+      "calzado": "Calzado Industrial",
+      "alturas": "Trabajo en Alturas",
+      "señalizacion": "Señalización",
+      "ambiental": "Seguridad Ambiental"
+    };
+    return categoryMap[category] || category;
+  }
 
   ngOnInit() {
     this.route.params.subscribe((params) => {
@@ -162,6 +226,7 @@ export class ProductDetailComponent implements OnInit {
         this.selectedSize.set("");
         this.selectedColor.set("");
         this.loading.set(false);
+        this.updateSeoMeta(data);
       },
       error: (error: unknown) => {
         console.error("Error loading product:", error);
@@ -174,7 +239,6 @@ export class ProductDetailComponent implements OnInit {
     const p = this.product();
     if (!p) return;
 
-    // Resolve the correct price to use
     let finalPrice = p.price;
     if (p.has_variable_prices) {
       const variant = this.selectedVariant();

@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
+import { Meta, Title } from "@angular/platform-browser";
 
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
@@ -30,136 +31,167 @@ interface Product {
 }
 
 @Component({
-	selector: "app-products",
-	standalone: true,
-	imports: [RouterLink],
-	templateUrl: "./products.html",
+  selector: "app-products",
+  standalone: true,
+  imports: [RouterLink],
+  templateUrl: "./products.html",
 })
 export class ProductsComponent implements OnInit {
-	categories = PRODUCT_CATEGORIES;
-	private api = inject(ApiService);
-	private cartService = inject(CartService);
-	private route = inject(ActivatedRoute);
+  categories = PRODUCT_CATEGORIES;
+  private api = inject(ApiService);
+  private cartService = inject(CartService);
+  private route = inject(ActivatedRoute);
+  private meta = inject(Meta);
+  private title = inject(Title);
 
-	selectedCategory = signal<string | null>(null);
-	selectedSubcategory = signal<string | null>(null);
-	showMobileFilters = signal(false);
+  selectedCategory = signal<string | null>(null);
+  selectedSubcategory = signal<string | null>(null);
+  showMobileFilters = signal(false);
 
-	products = signal<Product[]>([]);
-	loading = signal(true);
+  products = signal<Product[]>([]);
+  loading = signal(true);
 
-	filteredProducts = computed(() => {
-		const sub = this.selectedSubcategory();
-		const prods = this.products();
-		if (!sub) return prods;
-		return prods.filter((p) => p.subcategory === sub);
-	});
+  filteredProducts = computed(() => {
+    const sub = this.selectedSubcategory();
+    const prods = this.products();
+    if (!sub) return prods;
+    return prods.filter((p) => p.subcategory === sub);
+  });
 
-	isOfferActive(product: Product): boolean {
-		if (!product.offer_price) return false;
-		if (!product.offer_start_date && !product.offer_end_date) return false;
-		const now = new Date();
-		const start = product.offer_start_date ? new Date(product.offer_start_date) : null;
-		const end = product.offer_end_date ? new Date(product.offer_end_date) : null;
-		if (start && end) return now >= start && now <= end;
-		if (start && !end) return now >= start;
-		if (end && !start) return now <= end;
-		return false;
-	}
+  private updateSeoMeta(category: string | null, subcategory: string | null = null) {
+    let pageTitle = "Equipos de Protección Personal | Seguridad Industrial Colombia";
+    let pageDescription = "Compra equipos de protección personal, seguridad industrial y dotaciones con envío a toda Colombia. Los mejores precios en EPP de alta calidad.";
+    let canonicalUrl = "https://arfeseg.com/productos";
 
-	getDiscountPercentage(product: Product): number {
-		if (!product.offer_price || !this.isOfferActive(product)) return 0;
-		return Math.round(((product.price - product.offer_price) / product.price) * 100);
-	}
+    if (category) {
+      const categoryInfo = this.categories.find((c) => c.id === category);
+      if (categoryInfo) {
+        pageTitle = `${categoryInfo.name} | Arfeseg - Equipos de Protección Industrial`;
+        pageDescription = `Compra ${categoryInfo.name.toLowerCase()} de la mejor calidad. Amplio catálogo con precios competitivos y envío a toda Colombia.`;
+        canonicalUrl = `https://arfeseg.com/productos?category=${category}`;
+      }
+    }
 
-	/**
-	 * Price shown in catalog.
-	 * - Variable prices → minimum effective variant price.
-	 *   Effective price = individual offer ?? global offer ?? base price.
-	 * - Normal product  → offer_price if active, otherwise price.
-	 */
-	getDisplayPrice(product: Product): number {
-		if (product.has_variable_prices && product.variants?.length) {
-			const globalOffer =
-				this.isOfferActive(product) && product.offer_price
-					? product.offer_price
-					: null;
-			const effectivePrices = product.variants.map((v) => {
-				if (v.offer_price) return v.offer_price;
-				if (globalOffer) return globalOffer;
-				return v.price;
-			});
-			return Math.min(...effectivePrices);
-		}
-		return this.isOfferActive(product) && product.offer_price
-			? product.offer_price
-			: product.price;
-	}
+    if (subcategory) {
+      const categoryInfo = this.categories.find((c) => c.id === category);
+      const subcatInfo = categoryInfo?.subcategories?.find((s) => s.id === subcategory);
+      if (subcatInfo) {
+        pageTitle = `${subcatInfo.name} | ${categoryInfo?.name || 'Arfeseg'}`;
+        pageDescription = `Descubre nuestra línea de ${subcatInfo.name}. Equipos de protección de alta calidad con garantía y envío a toda Colombia.`;
+        canonicalUrl = `https://arfeseg.com/productos?category=${category}&subcategory=${subcategory}`;
+      }
+    }
 
-	toggleFilters() {
-		this.showMobileFilters.update((v) => !v);
-	}
+    this.title.setTitle(pageTitle);
+    this.meta.updateTag({ name: "description", content: pageDescription });
+    this.meta.updateTag({ property: "og:title", content: pageTitle });
+    this.meta.updateTag({ property: "og:description", content: pageDescription });
+    this.meta.updateTag({ property: "og:url", content: canonicalUrl });
+    this.meta.updateTag({ name: "robots", content: "index, follow" });
+  }
 
-	ngOnInit() {
-		this.route.queryParams.subscribe((params) => {
-			const category = params["category"];
-			if (category) {
-				this.filterByCategory(category);
-			} else {
-				this.loadProducts();
-			}
-		});
-	}
+  isOfferActive(product: Product): boolean {
+    if (!product.offer_price) return false;
+    if (!product.offer_start_date && !product.offer_end_date) return false;
+    const now = new Date();
+    const start = product.offer_start_date ? new Date(product.offer_start_date) : null;
+    const end = product.offer_end_date ? new Date(product.offer_end_date) : null;
+    if (start && end) return now >= start && now <= end;
+    if (start && !end) return now >= start;
+    if (end && !start) return now <= end;
+    return false;
+  }
 
-	loadProducts() {
-		this.loading.set(true);
-		this.api.getProducts().subscribe({
-			next: (data: Product[]) => {
-				this.products.set(data || []);
-				this.loading.set(false);
-			},
-			error: (error: unknown) => {
-				console.error("Error loading products:", error);
-				this.loading.set(false);
-			},
-		});
-	}
+  getDiscountPercentage(product: Product): number {
+    if (!product.offer_price || !this.isOfferActive(product)) return 0;
+    return Math.round(((product.price - product.offer_price) / product.price) * 100);
+  }
 
-	filterByCategory(category: string | null) {
-		this.selectedCategory.set(category);
-		this.selectedSubcategory.set(null);
-		this.loading.set(true);
+  getDisplayPrice(product: Product): number {
+    if (product.has_variable_prices && product.variants?.length) {
+      const globalOffer =
+        this.isOfferActive(product) && product.offer_price
+          ? product.offer_price
+          : null;
+      const effectivePrices = product.variants.map((v) => {
+        if (v.offer_price) return v.offer_price;
+        if (globalOffer) return globalOffer;
+        return v.price;
+      });
+      return Math.min(...effectivePrices);
+    }
+    return this.isOfferActive(product) && product.offer_price
+      ? product.offer_price
+      : product.price;
+  }
 
-		if (category) {
-			this.api.getProductsByCategory(category).subscribe({
-				next: (data: Product[]) => {
-					this.products.set(data || []);
-					this.loading.set(false);
-				},
-				error: (error: unknown) => {
-					console.error("Error filtering products:", error);
-					this.loading.set(false);
-				},
-			});
-		} else {
-			this.loadProducts();
-		}
-	}
+  toggleFilters() {
+    this.showMobileFilters.update((v) => !v);
+  }
 
-	filterBySubcategory(subcategory: string | null) {
-		this.selectedSubcategory.set(subcategory);
-	}
+  ngOnInit() {
+    this.route.queryParams.subscribe((params) => {
+      const category = params["category"];
+      if (category) {
+        this.filterByCategory(category);
+      } else {
+        this.loadProducts();
+      }
+    });
+  }
 
-	getSelectedCategorySubcategories() {
-		const catId = this.selectedCategory();
-		if (!catId) return [];
-		const category = this.categories.find((c) => c.id === catId);
-		return category?.subcategories || [];
-	}
+  loadProducts() {
+    this.loading.set(true);
+    this.api.getProducts().subscribe({
+      next: (data: Product[]) => {
+        this.products.set(data || []);
+        this.loading.set(false);
+        this.updateSeoMeta(null);
+      },
+      error: (error: unknown) => {
+        console.error("Error loading products:", error);
+        this.loading.set(false);
+      },
+    });
+  }
 
-	addToCart(product: Product) {
-		const price = this.getDisplayPrice(product);
-		const productForCart = { ...product, price };
-		this.cartService.addToCart(productForCart, '', '');
-	}
+  filterByCategory(category: string | null) {
+    this.selectedCategory.set(category);
+    this.selectedSubcategory.set(null);
+    this.loading.set(true);
+
+    if (category) {
+      this.api.getProductsByCategory(category).subscribe({
+        next: (data: Product[]) => {
+          this.products.set(data || []);
+          this.loading.set(false);
+          this.updateSeoMeta(category);
+        },
+        error: (error: unknown) => {
+          console.error("Error filtering products:", error);
+          this.loading.set(false);
+        },
+      });
+    } else {
+      this.loadProducts();
+    }
+  }
+
+  filterBySubcategory(subcategory: string | null) {
+    this.selectedSubcategory.set(subcategory);
+    this.updateSeoMeta(this.selectedCategory(), subcategory);
+  }
+
+  getSelectedCategorySubcategories() {
+    const catId = this.selectedCategory();
+    if (!catId) return [];
+    const category = this.categories.find((c) => c.id === catId);
+    return category?.subcategories || [];
+  }
+
+  addToCart(product: Product) {
+    const price = this.getDisplayPrice(product);
+    const productForCart = { ...product, price };
+    this.cartService.addToCart(productForCart, "", "");
+  }
 }
