@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from "@angular/router";
 import { Meta, Title } from "@angular/platform-browser";
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
+import { extractIdFromSlug } from "../../shared/utils/slugify";
 
 interface ProductVariant {
   size: string;
@@ -142,11 +143,19 @@ export class ProductDetailComponent implements OnInit {
 
   private updateSeoMeta(product: Product) {
     const categoryDisplay = this.getCategoryDisplay(product.category);
-    const pageTitle = `${product.name} | ${categoryDisplay} | Arfeseg`;
-    const pageDescription = `${product.name} - ${product.description.substring(0, 150)}... Compra equipos de protección personal con envío a toda Colombia. Arfeseg tu aliado en seguridad industrial.`;
+    const isIgnifuga = product.category === "ignifugas" || product.subcategory === "ignifugas";
+
+    let pageTitle = `${product.name} | ${categoryDisplay} | Arfeseg - Fabricantes`;
+    let pageDescription = `${product.name} - ${product.description.substring(0, 120)}... Fabricantes de equipos de protección personal al por mayor. Envío a toda Colombia.`;
+
+    if (isIgnifuga) {
+      pageTitle = `${product.name} | Dotación Industrial Ignifuga - Arfeseg`;
+      pageDescription = `${product.name} - Dotación ignifuga industrial certificada. Fabricantes al por mayor con los mejores precios. Envío a toda Colombia.`;
+    }
 
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: "description", content: pageDescription });
+    this.meta.updateTag({ name: "keywords", content: `fabricantes ${categoryDisplay.toLowerCase()}, dotaciones industriales, EPP Colombia, ${product.name}` });
     this.meta.updateTag({ name: "robots", content: "index, follow" });
     this.meta.updateTag({ property: "og:title", content: pageTitle });
     this.meta.updateTag({ property: "og:description", content: pageDescription });
@@ -167,7 +176,11 @@ export class ProductDetailComponent implements OnInit {
         "@type": "Brand",
         name: "Arfeseg"
       },
-      category: categoryDisplay,
+      category: isIgnifuga ? "Dotación Industrial Ignifuga" : categoryDisplay,
+      manufacturer: {
+        "@type": "Organization",
+        name: "Arfeseg"
+      },
       offers: {
         "@type": "Offer",
         price: this.displayPrice() || product.price,
@@ -202,19 +215,33 @@ export class ProductDetailComponent implements OnInit {
       "cabeza": "Protección de Cabeza",
       "manual": "Protección Manual",
       "corporal": "Protección Corporal",
-      "dotaciones": "Dotaciones",
+      "dotaciones": "Dotaciones Industriales",
       "calzado": "Calzado Industrial",
       "alturas": "Trabajo en Alturas",
       "señalizacion": "Señalización",
-      "ambiental": "Seguridad Ambiental"
+      "ambiental": "Seguridad Ambiental",
+      "ignifugas": "Dotación Ignifuga"
     };
     return categoryMap[category] || category;
   }
 
   ngOnInit() {
     this.route.params.subscribe((params) => {
-      const id = params["id"];
-      if (id) this.loadProduct(+id);
+      const slugOrId = params["id"];
+      if (slugOrId) {
+        const id = extractIdFromSlug(slugOrId);
+        if (id) {
+          this.loadProduct(id);
+        } else {
+          const numericId = parseInt(slugOrId, 10);
+          if (!isNaN(numericId)) {
+            this.loadProduct(numericId);
+          } else {
+            console.error("Invalid product ID");
+            this.loading.set(false);
+          }
+        }
+      }
     });
   }
 

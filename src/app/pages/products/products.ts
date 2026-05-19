@@ -6,6 +6,7 @@ import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 
 import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
+import { slugify, generateProductSlug } from "../../shared/utils/slugify";
 
 interface ProductVariant {
   size: string;
@@ -58,32 +59,46 @@ export class ProductsComponent implements OnInit {
     return prods.filter((p) => p.subcategory === sub);
   });
 
+  getProductUrl(product: Product): string {
+    return `/productos/${generateProductSlug(product.name, product.id)}`;
+  }
+
   private updateSeoMeta(category: string | null, subcategory: string | null = null) {
-    let pageTitle = "Equipos de Protección Personal | Seguridad Industrial Colombia";
-    let pageDescription = "Compra equipos de protección personal, seguridad industrial y dotaciones con envío a toda Colombia. Los mejores precios en EPP de alta calidad.";
+    let pageTitle = "Equipos de Protección Personal | Fabricantes al por Mayor";
+    let pageDescription = "Arfeseg: Fabricantes de equipos de protección personal y dotaciones industriales al por mayor en Colombia. Más de 10 años protegiendo trabajadores. Envío a toda Colombia.";
     let canonicalUrl = "https://arfeseg.com/productos";
+    let keywords = "fabricantes equipos protección personal, dotaciones industriales, EPP Colombia, seguridad industrial";
 
     if (category) {
       const categoryInfo = this.categories.find((c) => c.id === category);
       if (categoryInfo) {
-        pageTitle = `${categoryInfo.name} | Arfeseg - Equipos de Protección Industrial`;
-        pageDescription = `Compra ${categoryInfo.name.toLowerCase()} de la mejor calidad. Amplio catálogo con precios competitivos y envío a toda Colombia.`;
+        pageTitle = `${categoryInfo.name} | Arfeseg - Fabricantes al por Mayor`;
+        pageDescription = `Compra ${categoryInfo.name.toLowerCase()} directamente de fabricante. Los mejores precios al por mayor. Envío a toda Colombia.`;
         canonicalUrl = `https://arfeseg.com/productos?category=${category}`;
+        keywords = `fabricantes ${categoryInfo.name.toLowerCase()}, dotaciones industriales al por mayor, EPP Colombia`;
       }
     }
 
     if (subcategory) {
       const categoryInfo = this.categories.find((c) => c.id === category);
       const subcatInfo = categoryInfo?.subcategories?.find((s) => s.id === subcategory);
-      if (subcatInfo) {
-        pageTitle = `${subcatInfo.name} | ${categoryInfo?.name || 'Arfeseg'}`;
-        pageDescription = `Descubre nuestra línea de ${subcatInfo.name}. Equipos de protección de alta calidad con garantía y envío a toda Colombia.`;
-        canonicalUrl = `https://arfeseg.com/productos?category=${category}&subcategory=${subcategory}`;
+
+      if (subcategory === "ignifugas") {
+        pageTitle = "Dotaciones Ignifugas Industriales | Arfeseg - Certificadas";
+        pageDescription = "Dotaciones ignifugas certificadas para industrias. Overoles, chaquetas y guantes ignifugas certificados EN ISO 11612. Fabricantes al por mayor con envío a toda Colombia.";
+        keywords = "dotaciones ignifugas, ropa ignifuga industrial, overol ignifugo, equipos ignifugas, fabricante dotaciones ignifugas Colombia";
+      } else if (subcatInfo) {
+        pageTitle = `${subcatInfo.name} | ${categoryInfo?.name || 'Arfeseg'} - Fabricantes`;
+        pageDescription = `Descubre nuestra línea de ${subcatInfo.name}. Equipos de protección de alta calidad con garantía. Fabricantes al por mayor con envío a toda Colombia.`;
+        keywords = `fabricantes ${subcatInfo.name}, equipos protección industrial, dotaciones ${subcatInfo.name}`;
       }
+
+      canonicalUrl = `https://arfeseg.com/productos?category=${category}&subcategory=${subcategory}`;
     }
 
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: "description", content: pageDescription });
+    this.meta.updateTag({ name: "keywords", content: keywords });
     this.meta.updateTag({ property: "og:title", content: pageTitle });
     this.meta.updateTag({ property: "og:description", content: pageDescription });
     this.meta.updateTag({ property: "og:url", content: canonicalUrl });
@@ -132,6 +147,7 @@ export class ProductsComponent implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       const category = params["category"];
+      const subcategory = params["subcategory"];
       if (category) {
         this.filterByCategory(category);
       } else {

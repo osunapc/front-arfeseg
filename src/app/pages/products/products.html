@@ -192,7 +192,7 @@
 				>
 					<!-- Image -->
 					<a
-						[routerLink]="['/productos', product.id]"
+						[routerLink]="getProductUrl(product)"
 						class="relative h-72 overflow-hidden bg-gray-100 dark:bg-gray-700 block cursor-pointer"
 					>
 						<img
@@ -224,7 +224,7 @@
 					<!-- Content -->
 					<div class="p-6 flex-1 flex flex-col">
 						<a
-							[routerLink]="['/productos', product.id]"
+							[routerLink]="getProductUrl(product)"
 							class="block group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors"
 						>
 							<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
@@ -273,7 +273,7 @@
 							</div>
 
 							<a
-								[routerLink]="['/productos', product.id]"
+								[routerLink]="getProductUrl(product)"
 								class="relative overflow-hidden bg-orange-600 hover:bg-orange-500 text-white p-3 rounded-xl transition-all shadow-lg shadow-orange-600/40 hover:shadow-orange-500/60 active:scale-95 group/btn hover:rotate-3 inline-block"
 								aria-label="Ver detalle del producto"
 							>
