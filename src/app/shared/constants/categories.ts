@@ -24,9 +24,10 @@ export const PRODUCT_CATEGORIES: Category[] = [
 			{ id: "corporal", name: "protección corporal" },
 			{ id: "dotaciones", name: "Dotaciones" },
 			{ id: "calzado", name: "calzado industrial" },
-			{ id: "alturas", name: "Alturas" },
+			{ id: "alturas", name: "Alturas" }, 
 			{ id: "señalizacion", name: "Señalizacion" },
 			{ id: "ambiental", name: "seguridad ambiental" },
+			{ id: "ignifugas", name: "proteccion ignifuga" },
 		],
 	},
-]
+];
