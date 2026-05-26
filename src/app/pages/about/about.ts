@@ -1,6 +1,6 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { Meta, Title } from "@angular/platform-browser";
+import { SeoService } from "../../services/seo.service";
 
 @Component({
   selector: "app-about",
@@ -9,17 +9,15 @@ import { Meta, Title } from "@angular/platform-browser";
   templateUrl: "./about.html",
 })
 export class AboutComponent implements OnInit {
-  constructor(private meta: Meta, private title: Title) {}
+  private seo = inject(SeoService);
 
   ngOnInit() {
-    this.title.setTitle("Sobre Nosotros | Arfeseg - Historia y Compromiso");
-    this.meta.updateTag({
-      name: "description",
-      content: "Conoce la historia de Arfeseg. Más de 10 años protegiendo trabajadores colombianos con equipos de seguridad industrial de la más alta calidad. Sucursales en Duitama y Bogotá."
-    });
-    this.meta.updateTag({ property: "og:title", content: "Sobre Nosotros | Arfeseg" });
-    this.meta.updateTag({ property: "og:description", content: "Más de 10 años de experiencia protegiendo trabajadores colombianos con equipos de protección personal de alta calidad." });
-    this.meta.updateTag({ property: "og:url", content: "https://arfeseg.com/sobre-nosotros" });
-    this.meta.updateTag({ name: "robots", content: "index, follow" });
+    this.seo.setTitle("Sobre Nosotros | Arfeseg - Historia y Compromiso");
+    this.seo.setMeta("description", "Conoce la historia de Arfeseg. Más de 10 años protegiendo trabajadores colombianos con equipos de seguridad industrial de la más alta calidad. Sucursales en Duitama y Bogotá.");
+    this.seo.setOgMeta("og:title", "Sobre Nosotros | Arfeseg");
+    this.seo.setOgMeta("og:description", "Más de 10 años de experiencia protegiendo trabajadores colombianos con equipos de protección personal de alta calidad.");
+    this.seo.setOgMeta("og:url", "https://arfeseg.com/sobre-nosotros");
+    this.seo.setCanonical("https://arfeseg.com/sobre-nosotros");
+    this.seo.setRobots("index, follow");
   }
 }

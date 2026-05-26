@@ -1,9 +1,9 @@
 import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { Meta, Title } from "@angular/platform-browser";
 
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
+import { SeoService } from "../../services/seo.service";
 
 import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
 import { slugify, generateProductSlug } from "../../shared/utils/slugify";
@@ -42,8 +42,7 @@ export class ProductsComponent implements OnInit {
   private api = inject(ApiService);
   private cartService = inject(CartService);
   private route = inject(ActivatedRoute);
-  private meta = inject(Meta);
-  private title = inject(Title);
+  private seo = inject(SeoService);
 
   selectedCategory = signal<string | null>(null);
   selectedSubcategory = signal<string | null>(null);
@@ -96,13 +95,14 @@ export class ProductsComponent implements OnInit {
       canonicalUrl = `https://arfeseg.com/productos?category=${category}&subcategory=${subcategory}`;
     }
 
-    this.title.setTitle(pageTitle);
-    this.meta.updateTag({ name: "description", content: pageDescription });
-    this.meta.updateTag({ name: "keywords", content: keywords });
-    this.meta.updateTag({ property: "og:title", content: pageTitle });
-    this.meta.updateTag({ property: "og:description", content: pageDescription });
-    this.meta.updateTag({ property: "og:url", content: canonicalUrl });
-    this.meta.updateTag({ name: "robots", content: "index, follow" });
+    this.seo.setTitle(pageTitle);
+    this.seo.setMeta("description", pageDescription);
+    this.seo.setMeta("keywords", keywords);
+    this.seo.setOgMeta("og:title", pageTitle);
+    this.seo.setOgMeta("og:description", pageDescription);
+    this.seo.setOgMeta("og:url", canonicalUrl);
+    this.seo.setCanonical(canonicalUrl);
+    this.seo.setRobots("index, follow");
   }
 
   isOfferActive(product: Product): boolean {

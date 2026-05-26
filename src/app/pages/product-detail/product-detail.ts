@@ -1,8 +1,9 @@
-import { Component, OnInit, inject, signal, computed } from "@angular/core";
+import { Component, OnInit, inject, signal, computed, Inject, PLATFORM_ID } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { Meta, Title } from "@angular/platform-browser";
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
+import { SeoService } from "../../services/seo.service";
 import { extractIdFromSlug } from "../../shared/utils/slugify";
 
 interface ProductVariant {
@@ -39,11 +40,11 @@ interface Product {
   templateUrl: "./product-detail.html",
 })
 export class ProductDetailComponent implements OnInit {
+  private platformId = inject(PLATFORM_ID);
   private route = inject(ActivatedRoute);
   private api = inject(ApiService);
   private cartService = inject(CartService);
-  private meta = inject(Meta);
-  private title = inject(Title);
+  private seo = inject(SeoService);
 
   product = signal<Product | null>(null);
   loading = signal(true);
@@ -153,17 +154,18 @@ export class ProductDetailComponent implements OnInit {
       pageDescription = `${product.name} - Dotación ignifuga industrial certificada. Fabricantes al por mayor con los mejores precios. Envío a toda Colombia.`;
     }
 
-    this.title.setTitle(pageTitle);
-    this.meta.updateTag({ name: "description", content: pageDescription });
-    this.meta.updateTag({ name: "keywords", content: `fabricantes ${categoryDisplay.toLowerCase()}, dotaciones industriales, EPP Colombia, ${product.name}` });
-    this.meta.updateTag({ name: "robots", content: "index, follow" });
-    this.meta.updateTag({ property: "og:title", content: pageTitle });
-    this.meta.updateTag({ property: "og:description", content: pageDescription });
-    this.meta.updateTag({ property: "og:image", content: product.image_url });
-    this.meta.updateTag({ property: "og:url", content: `https://arfeseg.com/productos/${product.id}` });
-    this.meta.updateTag({ property: "og:type", content: "product" });
-    this.meta.updateTag({ property: "product:price:amount", content: String(this.displayPrice() || product.price) });
-    this.meta.updateTag({ property: "product:price:currency", content: "COP" });
+    this.seo.setTitle(pageTitle);
+    this.seo.setMeta("description", pageDescription);
+    this.seo.setMeta("keywords", `fabricantes ${categoryDisplay.toLowerCase()}, dotaciones industriales, EPP Colombia, ${product.name}`);
+    this.seo.setRobots("index, follow");
+    this.seo.setOgMeta("og:title", pageTitle);
+    this.seo.setOgMeta("og:description", pageDescription);
+    this.seo.setOgMeta("og:image", product.image_url);
+    this.seo.setOgMeta("og:url", `https://arfeseg.com/productos/${product.id}`);
+    this.seo.setOgMeta("og:type", "product");
+    this.seo.setOgMeta("product:price:amount", String(this.displayPrice() || product.price));
+    this.seo.setOgMeta("product:price:currency", "COP");
+    this.seo.setCanonical(`https://arfeseg.com/productos/${product.id}`);
 
     const productSchema = {
       "@context": "https://schema.org",
@@ -193,12 +195,14 @@ export class ProductDetailComponent implements OnInit {
       }
     };
 
-    this.removeJsonLdScript();
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.id = "product-json-ld";
-    script.textContent = JSON.stringify(productSchema);
-    document.head.appendChild(script);
+    if (isPlatformBrowser(this.platformId)) {
+      this.removeJsonLdScript();
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.id = "product-json-ld";
+      script.textContent = JSON.stringify(productSchema);
+      document.head.appendChild(script);
+    }
   }
 
   private removeJsonLdScript() {

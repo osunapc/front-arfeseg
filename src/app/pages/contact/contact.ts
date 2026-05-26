@@ -1,6 +1,7 @@
-import { Component, OnInit, signal, inject } from "@angular/core";
+import { Component, OnInit, signal, inject, Inject, PLATFORM_ID } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Meta, Title } from "@angular/platform-browser";
+import { SeoService } from "../../services/seo.service";
 
 @Component({
   selector: "app-contact",
@@ -11,8 +12,8 @@ import { Meta, Title } from "@angular/platform-browser";
 export class ContactComponent implements OnInit {
   private readonly FORMSUBMIT_EMAIL = "docarfeseg@gmail.com";
 
-  private meta = inject(Meta);
-  private title = inject(Title);
+  private platformId = inject(PLATFORM_ID);
+  private seo = inject(SeoService);
 
   formData = {
     name: "",
@@ -27,15 +28,13 @@ export class ContactComponent implements OnInit {
   errorMessage = signal<string | null>(null);
 
   ngOnInit() {
-    this.title.setTitle("Contacto | Arfeseg - Comunícate con Nosotros");
-    this.meta.updateTag({
-      name: "description",
-      content: "Contáctanos para comprar equipos de protección personal. Sucursales en Duitama y Bogotá. Teléfono: +57 313 407 4884. Atención personalizada y asesoría en seguridad industrial."
-    });
-    this.meta.updateTag({ property: "og:title", content: "Contacto | Arfeseg - Equipos de Protección Personal" });
-    this.meta.updateTag({ property: "og:description", content: "Comunícate con Arfeseg. Estamos listos para ayudarte a proteger a tus trabajadores con los mejores equipos de seguridad industrial." });
-    this.meta.updateTag({ property: "og:url", content: "https://arfeseg.com/contacto" });
-    this.meta.updateTag({ name: "robots", content: "index, follow" });
+    this.seo.setTitle("Contacto | Arfeseg - Comunícate con Nosotros");
+    this.seo.setMeta("description", "Contáctanos para comprar equipos de protección personal. Sucursales en Duitama y Bogotá. Teléfono: +57 313 407 4884. Atención personalizada y asesoría en seguridad industrial.");
+    this.seo.setOgMeta("og:title", "Contacto | Arfeseg - Equipos de Protección Personal");
+    this.seo.setOgMeta("og:description", "Comunícate con Arfeseg. Estamos listos para ayudarte a proteger a tus trabajadores con los mejores equipos de seguridad industrial.");
+    this.seo.setOgMeta("og:url", "https://arfeseg.com/contacto");
+    this.seo.setCanonical("https://arfeseg.com/contacto");
+    this.seo.setRobots("index, follow");
 
     this.injectLocalBusinessSchema();
   }
@@ -92,14 +91,16 @@ export class ContactComponent implements OnInit {
       ]
     };
 
-    const existing = document.getElementById("contact-json-ld");
-    if (existing) existing.remove();
+    if (isPlatformBrowser(this.platformId)) {
+      const existing = document.getElementById("contact-json-ld");
+      if (existing) existing.remove();
 
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.id = "contact-json-ld";
-    script.textContent = JSON.stringify(schema);
-    document.head.appendChild(script);
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.id = "contact-json-ld";
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    }
   }
 
   async submitForm() {

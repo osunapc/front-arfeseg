@@ -1,4 +1,5 @@
-import { Injectable, inject, signal } from "@angular/core";
+import { Injectable, inject, signal, Inject, PLATFORM_ID } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { tap } from "rxjs/operators";
@@ -19,11 +20,12 @@ export class ApiService {
 	private http = inject(HttpClient);
 	private baseUrl = environment.apiUrl;
 
-	constructor() {
-		// Inicializar la señal con el usuario del localStorage si existe
-		const userStr = localStorage.getItem("user");
-		if (userStr) {
-			this.currentUser.set(JSON.parse(userStr));
+	constructor(@Inject(PLATFORM_ID) private platformId: object) {
+		if (isPlatformBrowser(this.platformId)) {
+			const userStr = localStorage.getItem("user");
+			if (userStr) {
+				this.currentUser.set(JSON.parse(userStr));
+			}
 		}
 	}
 
@@ -34,9 +36,10 @@ export class ApiService {
 			.pipe(
 				tap((response) => {
 					if (response.access_token) {
-						localStorage.setItem("access_token", response.access_token);
-						localStorage.setItem("user", JSON.stringify(response.user));
-						// Actualizar la señal reactiva
+						if (isPlatformBrowser(this.platformId)) {
+							localStorage.setItem("access_token", response.access_token);
+							localStorage.setItem("user", JSON.stringify(response.user));
+						}
 						this.currentUser.set(response.user);
 					}
 				})
@@ -91,9 +94,10 @@ export class ApiService {
 	}
 
 	signOut(): void {
-		localStorage.removeItem("access_token");
-		localStorage.removeItem("user");
-		// Limpiar la señal reactiva
+		if (isPlatformBrowser(this.platformId)) {
+			localStorage.removeItem("access_token");
+			localStorage.removeItem("user");
+		}
 		this.currentUser.set(null);
 	}
 
