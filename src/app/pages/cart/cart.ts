@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
+import { CurrencyFormatPipe } from '../../pipes/currency-format.pipe';
 import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, CurrencyFormatPipe],
   templateUrl: './cart.html',
 })
 export class CartComponent {

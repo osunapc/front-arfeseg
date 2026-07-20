@@ -2,6 +2,7 @@ import { Component, inject, signal } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 
 import { FormsModule } from "@angular/forms";
+import { CurrencyFormatPipe } from "../../pipes/currency-format.pipe";
 import { CartService } from "../../services/cart.service";
 import { ApiService } from "../../services/api.service";
 import { environment } from "../../../environments/environment";
@@ -9,7 +10,7 @@ import { environment } from "../../../environments/environment";
 @Component({
 	selector: "app-checkout",
 	standalone: true,
-	imports: [FormsModule, RouterLink],
+	imports: [FormsModule, RouterLink, CurrencyFormatPipe],
 	templateUrl: "./checkout.html",
 })
 export class CheckoutComponent {

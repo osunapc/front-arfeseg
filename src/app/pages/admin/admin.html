@@ -69,7 +69,7 @@
 			<div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
 				<div class="text-center">
 					<div class="text-4xl font-bold text-blue-600 dark:text-blue-400">
-						${{ totalSales().toLocaleString('es-CO') }}
+						{{ totalSales() | currencyFormat }}
 					</div>
 					<p class="text-gray-600 dark:text-gray-400 mt-2">Ventas Totales</p>
 				</div>
@@ -180,7 +180,7 @@
 								💳 Pago
 							</h4>
 							<p class="text-lg font-bold text-green-600 dark:text-green-400">
-								${{ order.total_amount.toLocaleString('es-CO') }} COP
+								{{ order.total_amount | currencyFormat }} COP
 							</p>
 							@if (order.transaction_id) {
 							<p class="text-xs text-gray-600 dark:text-gray-400">
@@ -790,15 +790,15 @@
 								@if (isOfferActive(product) && product.offer_price) {
 								<div class="flex flex-col">
 									<span class="text-red-600 dark:text-red-400 font-bold"
-										>${{ product.offer_price }}</span
+										>{{ product.offer_price | currencyFormat }}</span
 									>
 									<span
 										class="text-xs text-gray-500 dark:text-gray-400 line-through"
-										>${{ product.price }}</span
+										>{{ product.price | currencyFormat }}</span
 									>
 								</div>
 								} @else {
-								<span>${{ product.price }}</span>
+								<span>{{ product.price | currencyFormat }}</span>
 								}
 							</td>
 							<td class="py-3 px-2 space-x-2">
@@ -837,18 +837,18 @@
 							@if (isOfferActive(product) && product.offer_price) {
 							<div class="flex items-center gap-2 mt-1">
 								<span class="text-lg font-bold text-red-600 dark:text-red-400"
-									>${{ product.offer_price }}</span
+									>{{ product.offer_price | currencyFormat }}</span
 								>
 								<span
 									class="text-sm text-gray-500 dark:text-gray-400 line-through"
-									>${{ product.price }}</span
+									>{{ product.price | currencyFormat }}</span
 								>
 							</div>
 							} @else {
 							<p
 								class="text-lg font-bold text-green-600 dark:text-green-400 mt-1"
 							>
-								${{ product.price }}
+								{{ product.price | currencyFormat }}
 							</p>
 							}
 						</div>

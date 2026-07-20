@@ -119,10 +119,10 @@
 							<!-- Offer / variant with discount -->
 							<div class="flex items-baseline gap-3 flex-wrap">
 								<span class="text-3xl font-bold text-red-600 dark:text-red-400">
-									${{ (displayPrice() ?? 0).toLocaleString('es-CO', { maximumFractionDigits: 0 }) }}
+									{{ (displayPrice() ?? 0) | currencyFormat }}
 								</span>
 								<span class="text-xl text-gray-500 dark:text-gray-400 line-through">
-									${{ (displayOriginalPrice() ?? 0).toLocaleString('es-CO', { maximumFractionDigits: 0 }) }}
+									{{ (displayOriginalPrice() ?? 0) | currencyFormat }}
 								</span>
 								@if (discountPercentage() > 0) {
 								<span class="text-sm bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 px-2 py-1 rounded-full font-medium">
@@ -133,7 +133,7 @@
 							} @else if (displayPrice() !== null) {
 							<!-- Regular price -->
 							<span class="text-3xl font-bold text-gray-900 dark:text-white">
-								${{ (displayPrice() ?? 0).toLocaleString('es-CO', { maximumFractionDigits: 0 }) }}
+								{{ (displayPrice() ?? 0) | currencyFormat }}
 							</span>
 							}
 						</div>

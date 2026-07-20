@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 import { FormsModule } from "@angular/forms";
+import { CurrencyFormatPipe } from "../../pipes/currency-format.pipe";
 import { ApiService } from "../../services/api.service";
 import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
 
@@ -74,7 +75,7 @@ interface OrderStats {
 @Component({
 	selector: "app-admin",
 	standalone: true,
-	imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, CurrencyFormatPipe],
 	templateUrl: "./admin.html",
 })
 export class AdminComponent implements OnInit {

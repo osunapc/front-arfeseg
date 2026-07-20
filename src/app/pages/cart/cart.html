@@ -35,7 +35,7 @@
                       {{ item.name }}
                     </h3>
                     <p class="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-4">
-                      ${{ item.price.toLocaleString('es-CO') }}
+                      {{ item.price | currencyFormat }}
                     </p>
                     <div class="flex items-center gap-4">
                       <div class="flex items-center border border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden">
@@ -63,7 +63,7 @@
                   <div class="text-right">
                     <p class="text-sm text-gray-600 dark:text-gray-400 mb-1">Subtotal</p>
                     <p class="text-2xl font-bold text-gray-900 dark:text-white">
-                      ${{ (item.price * item.quantity).toLocaleString('es-CO') }}
+                      {{ (item.price * item.quantity) | currencyFormat }}
                     </p>
                   </div>
                 </div>
@@ -79,7 +79,7 @@
                 <div class="space-y-3 mb-6">
                   <div class="flex justify-between text-gray-600 dark:text-gray-400">
                     <span>Subtotal ({{ cartService.totalItems() }} items)</span>
-                    <span>${{ cartService.totalPrice().toLocaleString('es-CO') }}</span>
+                    <span>{{ cartService.totalPrice() | currencyFormat }}</span>
                   </div>
                   <div class="flex justify-between text-gray-600 dark:text-gray-400">
                     <span>Envío</span>
@@ -88,7 +88,7 @@
                   <div class="border-t border-gray-200 dark:border-gray-700 pt-3">
                     <div class="flex justify-between text-xl font-bold text-gray-900 dark:text-white">
                       <span>Total</span>
-                      <span>${{ cartService.totalPrice().toLocaleString('es-CO') }}</span>
+                      <span>{{ cartService.totalPrice() | currencyFormat }}</span>
                     </div>
                   </div>
                 </div>

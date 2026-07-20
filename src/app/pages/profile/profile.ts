@@ -1,12 +1,13 @@
 import { Component, OnInit, inject, signal } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 import { CommonModule } from "@angular/common";
+import { CurrencyFormatPipe } from "../../pipes/currency-format.pipe";
 import { ApiService } from "../../services/api.service";
 
 @Component({
 	selector: "app-profile",
 	standalone: true,
-	imports: [CommonModule, RouterLink],
+	imports: [CommonModule, RouterLink, CurrencyFormatPipe],
 	templateUrl: "./profile.html",
 })
 export class ProfileComponent implements OnInit {

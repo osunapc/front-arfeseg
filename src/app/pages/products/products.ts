@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 
+import { CurrencyFormatPipe } from "../../pipes/currency-format.pipe";
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 import { SeoService } from "../../services/seo.service";
@@ -34,7 +35,7 @@ interface Product {
 @Component({
   selector: "app-products",
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, CurrencyFormatPipe],
   templateUrl: "./products.html",
 })
 export class ProductsComponent implements OnInit {

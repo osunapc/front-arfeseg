@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal, computed, Inject, PLATFORM_ID } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { ActivatedRoute, RouterLink } from "@angular/router";
+import { CurrencyFormatPipe } from "../../pipes/currency-format.pipe";
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 import { SeoService } from "../../services/seo.service";
@@ -36,7 +37,7 @@ interface Product {
 @Component({
   selector: "app-product-detail",
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, CurrencyFormatPipe],
   templateUrl: "./product-detail.html",
 })
 export class ProductDetailComponent implements OnInit {
