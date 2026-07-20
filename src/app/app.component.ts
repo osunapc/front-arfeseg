@@ -3,11 +3,12 @@ import { RouterOutlet } from "@angular/router";
 import { HeaderComponent } from "./components/header/header";
 import { FooterComponent } from "./components/footer/footer";
 import { WhatsAppWidgetComponent } from "./components/whatsapp-widget/whatsapp-widget";
+import { CookieBannerComponent } from "./components/cookies/cookie-banner/cookie-banner";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, WhatsAppWidgetComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, WhatsAppWidgetComponent, CookieBannerComponent],
   template: `
     <div class="min-h-screen bg-white dark:bg-gray-900">
       <app-header />
@@ -16,6 +17,7 @@ import { WhatsAppWidgetComponent } from "./components/whatsapp-widget/whatsapp-w
       </main>
       <app-footer />
       <app-whatsapp-widget />
+      <app-cookie-banner />
     </div>
   `,
 })
