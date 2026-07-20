@@ -5,12 +5,13 @@ import { Categorias } from "../../components/home/categorias/categorias";
 import { Cta } from "../../components/home/cta/cta";
 import { Valores } from "../../components/home/valores/valores";
 import { Certificaciones } from "../../components/home/certificaciones/certificaciones";
+import { Faq } from "../../components/home/faq/faq";
 import { SeoService } from "../../services/seo.service";
 
 @Component({
   selector: "app-home",
   standalone: true,
-  imports: [Hero, Features, Categorias, Cta, Valores, Certificaciones],
+  imports: [Hero, Features, Categorias, Cta, Valores, Certificaciones, Faq],
   templateUrl: "./home.html",
 })
 export class HomeComponent implements OnInit {

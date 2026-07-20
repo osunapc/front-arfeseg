@@ -34,4 +34,15 @@ export class SeoService {
   setRobots(content: string) {
     this.meta.updateTag({ name: "robots", content });
   }
+
+  setJsonLd(id: string, schema: object) {
+    const head = this.document.querySelector("head");
+    const existing = head?.querySelector(`#${id}`);
+    if (existing) existing.remove();
+    const script = this.document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = id;
+    script.textContent = JSON.stringify(schema);
+    head?.appendChild(script);
+  }
 }

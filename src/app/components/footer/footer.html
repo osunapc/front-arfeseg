@@ -3,7 +3,6 @@
 	class="md:hidden bg-white text-black dark:bg-gray-950 dark:text-white pb-20"
 >
 	<div class="container mx-auto px-4 py-6">
-		<!-- Logo centrado -->
 		<div class="flex items-center justify-center mb-4">
 			@if (themeService.isDarkMode()) {
 			<img
@@ -23,8 +22,6 @@
 			/>
 			}
 		</div>
-
-		<!-- Copyright compacto -->
 		<p class="text-center text-gray-500 text-xs">
 			© {{ currentYear }} Arfeseg. Todos los derechos reservados.
 		</p>
@@ -90,6 +87,49 @@
 							routerLink="/contacto"
 							class="hover:text-orange-500 transition-colors"
 							>Contacto</a
+						>
+					</li>
+				</ul>
+
+				<h4 class="text-orange-500 font-semibold mt-6 mb-3 text-sm uppercase tracking-wider">Legales</h4>
+				<ul class="space-y-2 text-gray-400">
+					<li>
+						<a routerLink="/politica-de-privacidad" class="hover:text-orange-500 transition-colors text-sm"
+							>Política de Privacidad</a
+						>
+					</li>
+					<li>
+						<a routerLink="/terminos-y-condiciones" class="hover:text-orange-500 transition-colors text-sm"
+							>Términos y Condiciones</a
+						>
+					</li>
+					<li>
+						<a routerLink="/politica-de-reembolso" class="hover:text-orange-500 transition-colors text-sm"
+							>Política de Reembolso</a
+						>
+					</li>
+					<li>
+						<a routerLink="/politicas-de-envio" class="hover:text-orange-500 transition-colors text-sm"
+							>Políticas de Envío</a
+						>
+					</li>
+				</ul>
+
+				<h4 class="text-orange-500 font-semibold mt-6 mb-3 text-sm uppercase tracking-wider">Información</h4>
+				<ul class="space-y-2 text-gray-400">
+					<li>
+						<a routerLink="/factores-de-riesgo" class="hover:text-orange-500 transition-colors text-sm"
+							>Factores de Riesgo</a
+						>
+					</li>
+					<li>
+						<a routerLink="/lentes-de-seguridad" class="hover:text-orange-500 transition-colors text-sm"
+							>Lentes de Seguridad</a
+						>
+					</li>
+					<li>
+						<a routerLink="/sistema-gestion-seguridad" class="hover:text-orange-500 transition-colors text-sm"
+							>SG-SST</a
 						>
 					</li>
 				</ul>

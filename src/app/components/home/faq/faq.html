@@ -1,0 +1,172 @@
+<section class="py-24 bg-gray-50 dark:bg-gray-800">
+  <div class="container mx-auto px-4 max-w-4xl">
+    <h2 class="text-4xl font-bold text-center text-gray-900 dark:text-white mb-4">
+      Preguntas Frecuentes
+    </h2>
+    <p class="text-center text-gray-600 dark:text-gray-400 mb-16 max-w-2xl mx-auto">
+      Resolvemos tus dudas sobre nuestros productos y servicios
+    </p>
+
+    <div class="space-y-4">
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(0)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Qué productos ofrece Arfeseg S.A.S.?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 0) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>Arfeseg S.A.S. se especializa en la importación, fabricación, distribución y comercialización de productos de ferretería y seguridad industrial. Ofrecemos una amplia gama de productos que garantizan la seguridad y eficiencia en los lugares de trabajo, incluyendo nuestra marca propia MD Safety enfocada en productos de protección personal.</p>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(1)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Cómo puedo realizar una compra?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 1) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <ol class="list-decimal list-inside space-y-1">
+              <li>Navega por nuestro catálogo y selecciona los productos.</li>
+              <li>Añade los productos al carrito de compras.</li>
+              <li>Procede a la pantalla de pago y proporciona la información requerida.</li>
+              <li>Confirma tu pedido y realiza el pago.</li>
+            </ol>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(2)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Cuáles son los métodos de pago?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 2) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>Aceptamos los siguientes métodos de pago:</p>
+            <ul class="list-disc list-inside space-y-1 mt-2">
+              <li>Tarjetas de crédito (Visa, MasterCard, American Express)</li>
+              <li>Tarjetas de débito</li>
+              <li>Transferencias bancarias</li>
+              <li>Pagos a través de plataformas como PSE</li>
+            </ul>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(3)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Cuál es el tiempo de entrega?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 3) {
+          <div class="px-6 pb-6">
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+              <li class="flex justify-between items-center"><span>Bogotá y alrededores:</span><span class="font-bold text-orange-600">1-2 días hábiles</span></li>
+              <li class="flex justify-between items-center"><span>Principales ciudades:</span><span class="font-bold text-orange-600">3-5 días hábiles</span></li>
+              <li class="flex justify-between items-center"><span>Zonas rurales:</span><span class="font-bold text-orange-600">5-8 días hábiles</span></li>
+            </ul>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(4)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Puedo rastrear mi pedido?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 4) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>Sí, una vez que tu pedido haya sido enviado, recibirás un número de seguimiento vía correo electrónico. Puedes utilizarlo para rastrear el estado de tu envío en el sitio web de la empresa de mensajería correspondiente.</p>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(5)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Cuál es la política de devoluciones?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 5) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>Conforme a la Ley 1480 de 2011, tienes derecho a retractarte de la compra dentro de los cinco (5) días hábiles siguientes a la entrega, siempre que el producto no haya sido usado y se encuentre en su estado original. <a routerLink="/politica-de-reembolso" class="text-orange-600 hover:text-orange-700 font-medium">Ver política completa</a></p>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(6)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Qué hago si recibo un producto defectuoso?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 6) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>Si recibes un producto defectuoso o incorrecto, debes notificarnos dentro de los cinco (5) días hábiles siguientes a la recepción. Nos encargaremos de los costos de devolución y te ofreceremos la opción de un reembolso completo o el reemplazo del producto.</p>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(7)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Cómo puedo contactar al servicio al cliente?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 7) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>Puedes contactarnos a través de:</p>
+            <ul class="space-y-1 mt-2">
+              <li><strong>Email:</strong> Servicioalcliente@arfeseg.com</li>
+              <li><strong>Teléfono:</strong> +57 3134074884</li>
+              <li><strong>Dirección:</strong> Calle 37B Sur No 69 A 08, Bogotá D.C.</li>
+            </ul>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(8)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Ofrecen envíos internacionales?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 8) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>Actualmente no ofrecemos envíos internacionales. Nuestros servicios de entrega están limitados a nivel nacional dentro de Colombia.</p>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-orange-500/5 border border-orange-200 dark:border-orange-900/50 overflow-hidden">
+        <button (click)="toggle(9)" class="w-full flex items-center justify-between p-6 text-left hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-colors">
+          <span class="text-lg font-bold text-gray-900 dark:text-white">¿Qué promociones y descuentos están disponibles?</span>
+          <svg class="w-5 h-5 text-orange-500 transition-transform duration-300" [class.rotate-180]="openIndex() === 9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        @if (openIndex() === 9) {
+          <div class="px-6 pb-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p>En ocasiones ofrecemos promociones de envío gratuito o descuentos en ciertos productos. Estas ofertas se comunicarán en nuestro sitio web. Te recomendamos suscribirte a nuestro boletín para estar al tanto de las últimas promociones.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

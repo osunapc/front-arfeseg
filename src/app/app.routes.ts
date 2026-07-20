@@ -13,6 +13,13 @@ import { RegisterComponent } from "./pages/register/register";
 import { ProfileComponent } from "./pages/profile/profile";
 import { ForgotPasswordComponent } from "./pages/forgot-password/forgot-password";
 import { ResetPasswordComponent } from "./pages/reset-password/reset-password";
+import { FactoresRiesgoComponent } from "./pages/factores-riesgo/factores-riesgo";
+import { LentesSeguridadComponent } from "./pages/lentes-seguridad/lentes-seguridad";
+import { PoliticaPrivacidadComponent } from "./pages/politica-privacidad/politica-privacidad";
+import { PoliticaReembolsoComponent } from "./pages/politica-reembolso/politica-reembolso";
+import { PoliticasEnvioComponent } from "./pages/politicas-envio/politicas-envio";
+import { SistemaGestionSeguridadComponent } from "./pages/sistema-gestion-seguridad/sistema-gestion-seguridad";
+import { TerminosCondicionesComponent } from "./pages/terminos-condiciones/terminos-condiciones";
 import { ApiService } from "./services/api.service";
 
 export const routes: Routes = [
@@ -35,6 +42,13 @@ export const routes: Routes = [
 	{ path: "forgot-password", component: ForgotPasswordComponent },
 	{ path: "reset-password", component: ResetPasswordComponent },
 	{ path: "perfil", component: ProfileComponent },
+	{ path: "factores-de-riesgo", component: FactoresRiesgoComponent },
+	{ path: "lentes-de-seguridad", component: LentesSeguridadComponent },
+	{ path: "politica-de-privacidad", component: PoliticaPrivacidadComponent },
+	{ path: "politica-de-reembolso", component: PoliticaReembolsoComponent },
+	{ path: "politicas-de-envio", component: PoliticasEnvioComponent },
+	{ path: "sistema-gestion-seguridad", component: SistemaGestionSeguridadComponent },
+	{ path: "terminos-y-condiciones", component: TerminosCondicionesComponent },
 	{
 		path: "admin",
 		component: AdminComponent,
