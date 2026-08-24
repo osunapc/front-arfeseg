@@ -289,8 +289,12 @@
 							[(ngModel)]="formData.name"
 							name="name"
 							required
+							[class.border-red-500]="fieldErrors()['name']"
 							class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
 						/>
+						@if (fieldErrors()['name']) {
+						<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ fieldErrors()['name'] }}</p>
+						}
 					</div>
 					@if (!formData.has_variable_prices) {
 					<div>
@@ -304,8 +308,12 @@
 							name="price"
 							required
 							step="0.01"
+							[class.border-red-500]="fieldErrors()['price']"
 							class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
 						/>
+						@if (fieldErrors()['price']) {
+						<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ fieldErrors()['price'] }}</p>
+						}
 					</div>
 					<div>
 						<label
@@ -361,8 +369,12 @@
 						name="description"
 						required
 						rows="2"
+						[class.border-red-500]="fieldErrors()['description']"
 						class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
 					></textarea>
+					@if (fieldErrors()['description']) {
+					<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ fieldErrors()['description'] }}</p>
+					}
 				</div>
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -377,12 +389,16 @@
 							name="category"
 							(change)="onCategoryChange()"
 							required
+							[class.border-red-500]="fieldErrors()['category']"
 							class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
 						>
 							@for (category of categories; track category.id) {
 							<option [value]="category.id">{{ category.name }}</option>
 							}
 						</select>
+						@if (fieldErrors()['category']) {
+						<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ fieldErrors()['category'] }}</p>
+						}
 					</div>
 					@if (getSubcategories().length > 0) {
 					<div>
@@ -490,6 +506,9 @@
 					</div>
 					}
 				</div>
+				@if (fieldErrors()['variants']) {
+				<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ fieldErrors()['variants'] }}</p>
+				}
 				} @else {
 				<!-- Campos simples talla / color -->
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -582,6 +601,7 @@
 					>
 					<div
 						class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg hover:border-primary-500 dark:hover:border-primary-400 transition-colors cursor-pointer"
+						[class.border-red-500]="fieldErrors()['image_url']"
 						(click)="fileInput.click()"
 					>
 						<div class="space-y-1 text-center">
@@ -720,6 +740,9 @@
 						</div>
 						}
 					</div>
+					}
+					@if (fieldErrors()['image_url']) {
+					<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ fieldErrors()['image_url'] }}</p>
 					}
 				</div>
 

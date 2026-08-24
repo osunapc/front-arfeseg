@@ -231,6 +231,7 @@ export class ProductDetailComponent implements OnInit {
   }
 
   ngOnInit() {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.route.params.subscribe((params) => {
       const slugOrId = params["id"];
       if (slugOrId) {

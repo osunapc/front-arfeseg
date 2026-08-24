@@ -94,6 +94,7 @@ export class AdminComponent implements OnInit {
 	savingProduct = signal(false);
 
 	formError = signal<string | null>(null);
+	fieldErrors = signal<Record<string, string>>({});
 
 	totalProducts = signal(0);
 	totalOrders = signal(0);
@@ -407,20 +408,55 @@ export class AdminComponent implements OnInit {
 	}
 
 	handleApiError(error: unknown): string {
-		const err = error as { error?: { message?: string[] }; status?: number };
-		if (err?.error?.message && Array.isArray(err.error.message)) {
-			const fieldErrors = err.error.message.map((msg: string) => {
-				if (msg.includes("name")) return "El nombre es obligatorio";
-				if (msg.includes("description")) return "La descripción es obligatoria";
-				if (msg.includes("price"))
-					return "El precio es obligatorio y debe ser mayor a 0";
-				if (msg.includes("category")) return "La categoría es obligatoria";
-				return msg;
-			});
-			return "Error de validación: " + fieldErrors.join(", ");
+		const err = error as {
+			error?: { message?: string | string[]; error?: string };
+			status?: number;
+		};
+
+		const fieldMap: Record<string, string> = {
+			name: "name",
+			description: "description",
+			price: "price",
+			category: "category",
+			image_url: "image_url",
+			offer_price: "offer_price",
+			offer_start_date: "offer_start_date",
+			offer_end_date: "offer_end_date",
+			subcategory: "subcategory",
+			size: "size",
+			color: "color",
+			variants: "variants",
+		};
+
+		const messages: string[] = Array.isArray(err?.error?.message)
+			? err.error.message
+			: typeof err?.error?.message === "string"
+				? [err.error.message]
+				: typeof err?.error?.error === "string"
+					? [err.error.error]
+					: [];
+
+		const newFieldErrors: Record<string, string> = {};
+
+		for (const msg of messages) {
+			const lower = msg.toLowerCase();
+			for (const [keyword, fieldName] of Object.entries(fieldMap)) {
+				if (lower.includes(keyword)) {
+					if (!newFieldErrors[fieldName]) {
+						newFieldErrors[fieldName] = msg;
+					}
+					break;
+				}
+			}
 		}
+
+		if (Object.keys(newFieldErrors).length > 0) {
+			this.fieldErrors.set(newFieldErrors);
+		}
+
 		if (err?.status === 400) {
-			return "Datos inválidos. Por favor revisa los campos obligatorios.";
+			const details = messages.length > 0 ? messages.join("; ") : "";
+			return `Datos inválidos: ${details || "Por favor revisa los campos obligatorios."}`;
 		}
 		return "Error al guardar el producto. Intenta de nuevo.";
 	}
@@ -432,6 +468,7 @@ export class AdminComponent implements OnInit {
 			return;
 		}
 		this.formError.set(null);
+		this.fieldErrors.set({});
 		this.savingProduct.set(true);
 
 		const data = new FormData();
@@ -529,6 +566,8 @@ export class AdminComponent implements OnInit {
 		this.selectedFiles.set([]);
 		this.deleteImage2.set(false);
 		this.deleteImage3.set(false);
+		this.formError.set(null);
+		this.fieldErrors.set({});
 	}
 
 	logout() {

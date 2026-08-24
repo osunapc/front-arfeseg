@@ -5,7 +5,10 @@ import {
 	OnInit,
 	OnDestroy,
 	AfterViewInit,
+	inject,
+	PLATFORM_ID,
 } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { CommonModule } from "@angular/common";
 
@@ -21,6 +24,7 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 	@ViewChild("carouselContainer")
 	carouselContainer!: ElementRef<HTMLDivElement>;
 
+	private platformId = inject(PLATFORM_ID);
 	private autoScrollInterval: any;
 	currentIndex = 0;
 	private isScrolling = false;
@@ -30,7 +34,7 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 	}
 
 	ngAfterViewInit() {
-		// Start auto-scroll after view is ready
+		if (!isPlatformBrowser(this.platformId)) return;
 		setTimeout(() => {
 			this.startAutoScroll();
 		}, 1000);
@@ -41,11 +45,12 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 	}
 
 	startAutoScroll() {
+		if (!isPlatformBrowser(this.platformId)) return;
 		this.autoScrollInterval = setInterval(() => {
 			if (!this.isScrolling) {
 				this.scrollNext();
 			}
-		}, 4000); // Increased to 4 seconds for better viewing time
+		}, 4000);
 	}
 
 	stopAutoScroll() {
@@ -55,11 +60,12 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 	}
 
 	scrollNext() {
+		if (!isPlatformBrowser(this.platformId)) return;
 		if (!this.carouselContainer || this.isScrolling) return;
 
 		this.isScrolling = true;
 		const container = this.carouselContainer.nativeElement;
-		const cardWidth = 320 + 24; // card width + gap
+		const cardWidth = 320 + 24;
 
 		this.currentIndex = (this.currentIndex + 1) % this.categories.length;
 
@@ -68,13 +74,13 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 			behavior: "smooth",
 		});
 
-		// Reset scrolling flag after animation completes
 		setTimeout(() => {
 			this.isScrolling = false;
 		}, 600);
 	}
 
 	scrollPrev() {
+		if (!isPlatformBrowser(this.platformId)) return;
 		if (!this.carouselContainer || this.isScrolling) return;
 
 		this.isScrolling = true;
@@ -91,17 +97,16 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 			behavior: "smooth",
 		});
 
-		// Reset scrolling flag after animation completes
 		setTimeout(() => {
 			this.isScrolling = false;
 		}, 600);
 
-		// Restart auto-scroll
 		this.stopAutoScroll();
 		this.startAutoScroll();
 	}
 
 	scrollToIndex(index: number) {
+		if (!isPlatformBrowser(this.platformId)) return;
 		if (!this.carouselContainer || this.isScrolling) return;
 
 		this.isScrolling = true;
@@ -115,27 +120,22 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 			behavior: "smooth",
 		});
 
-		// Reset scrolling flag after animation completes
 		setTimeout(() => {
 			this.isScrolling = false;
 		}, 600);
 
-		// Restart auto-scroll timer
 		this.stopAutoScroll();
 		this.startAutoScroll();
 	}
 
-	// Pause auto-scroll on hover
 	pauseAutoScroll() {
 		this.stopAutoScroll();
 	}
 
-	// Resume auto-scroll on mouse leave
 	resumeAutoScroll() {
 		this.startAutoScroll();
 	}
 
-	// Handle navigation button clicks
 	handlePrevClick(event: Event) {
 		event.preventDefault();
 		event.stopPropagation();
