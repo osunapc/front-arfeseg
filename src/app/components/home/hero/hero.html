@@ -1,18 +1,21 @@
 <section
-	class="relative min-h-[85vh] flex items-center overflow-hidden bg-[url('/assets/light-hero-gradient.svg')] dark:bg-[url('/assets/dark-hero-gradient.svg')] bg-no-repeat bg-cover"
+	class="relative min-h-screen md:min-h-[85vh] flex items-center overflow-hidden bg-[url('/assets/light-hero-gradient.svg')] dark:bg-[url('/assets/dark-hero-gradient.svg')] bg-no-repeat bg-cover"
 >
 	<!-- Background Image with Overlay -->
 	<div class="absolute inset-0 z-0">
-		<img
-			src="/arfihero.webp"
-			alt="Arfeseg - Equipos de protección personal y seguridad industrial en Colombia. Más de 10 años protegiendo trabajadores."
-			class="w-full h-full object-cover object-center"
-			width="1920"
-			height="1080"
-			fetchpriority="high"
-			loading="eager"
-			decoding="async"
-		/>
+	<picture>
+			<source media="(max-width: 767px)" srcset="/hero-movil.webp" />
+			<img
+				src="/arfihero.webp"
+				alt="Arfeseg - Equipos de protección personal y seguridad industrial en Colombia. Más de 10 años protegiendo trabajadores."
+				class="w-full h-full object-cover object-center"
+				width="1920"
+				height="1080"
+				fetchpriority="high"
+				loading="eager"
+				decoding="async"
+			/>
+		</picture>
 		<div
 			class="absolute inset-0 bg-linear-to-r from-gray-900/95 via-gray-900/80 to-gray-900/40 dark:from-black/95 dark:via-black/80 dark:to-black/50"
 		></div>
@@ -33,11 +36,11 @@
 			<h1
 				class="text-5xl md:text-7xl font-bold mb-8 leading-tight text-white tracking-tight"
 			>
-				Protege lo que más
+				Seguridad para cada
 				<span
 					class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-800"
 				>
-					importa
+					trabajo
 				</span>
 			</h1>
 
