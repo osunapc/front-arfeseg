@@ -4,11 +4,12 @@ import { HeaderComponent } from "./components/header/header";
 import { FooterComponent } from "./components/footer/footer";
 import { WhatsAppWidgetComponent } from "./components/whatsapp-widget/whatsapp-widget";
 import { CookieBannerComponent } from "./components/cookies/cookie-banner/cookie-banner";
+import { ChatbotComponent } from "./components/chatbot/chatbot";
 
 @Component({
   selector: "app-root",
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, WhatsAppWidgetComponent, CookieBannerComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, WhatsAppWidgetComponent, CookieBannerComponent, ChatbotComponent],
   template: `
     <div class="min-h-screen bg-white dark:bg-gray-900">
       <app-header />
@@ -17,6 +18,7 @@ import { CookieBannerComponent } from "./components/cookies/cookie-banner/cookie
       </main>
       <app-footer />
       <app-whatsapp-widget />
+      <app-chatbot />
       <app-cookie-banner />
     </div>
   `,
