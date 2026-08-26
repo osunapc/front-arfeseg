@@ -49,4 +49,9 @@ export class ChatbotComponent {
   formatTime(date: Date): string {
     return date.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
   }
+
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    img.style.display = "none";
+  }
 }

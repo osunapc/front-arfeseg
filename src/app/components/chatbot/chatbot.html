@@ -1,5 +1,5 @@
 <!-- Floating Chat Button -->
-<div class="fixed bottom-6 right-6 z-40 flex flex-col items-end">
+<div class="fixed bottom-24 right-6 z-40 flex flex-col items-end">
   <!-- Tooltip -->
   @if (isHovered() && !chatService.isOpen()) {
     <div
@@ -17,9 +17,8 @@
     (mouseenter)="isHovered.set(true)"
     (mouseleave)="isHovered.set(false)"
     (click)="chatService.togglePanel()"
-    class="w-16 h-16 rounded-full shadow-lg hover:shadow-xl active:scale-95 transition-all duration-300 overflow-hidden border-2 border-orange-400 bg-cover bg-center"
+    class="w-16 h-16 rounded-full shadow-lg hover:shadow-xl active:scale-95 transition-all duration-300 overflow-hidden border-2 border-orange-400 relative"
     [class.animate-bounce]="!chatService.isOpen()"
-    [style.background-image]="chatService.isOpen() ? 'none' : 'url(/ARFI.PNG)'"
   >
     @if (chatService.isOpen()) {
       <div class="w-full h-full bg-orange-500 hover:bg-orange-600 flex items-center justify-center text-white">
@@ -27,6 +26,8 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </div>
+    } @else {
+      <img src="/ARFI.png" alt="Arfi" class="w-full h-full object-cover" (error)="onImageError($event)" />
     }
   </button>
 </div>
@@ -49,9 +50,7 @@
     >
       <!-- Header -->
       <div class="bg-orange-500 text-white p-4 flex items-center gap-3 flex-shrink-0">
-        <div class="w-10 h-10 rounded-full bg-orange-600 flex items-center justify-center text-lg font-bold shadow-inner">
-          A
-        </div>
+        <img src="/ARFI.png" alt="Arfi" class="w-10 h-10 rounded-full object-cover shadow-inner" />
         <div class="flex-1 min-w-0">
           <h3 class="font-bold text-base leading-tight">Arfi</h3>
           <p class="text-orange-100 text-xs flex items-center gap-1">
