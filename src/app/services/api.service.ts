@@ -1,6 +1,7 @@
 import { Injectable, inject, signal, Inject, PLATFORM_ID } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
+import { Router } from "@angular/router";
 import { Observable } from "rxjs";
 import { tap } from "rxjs/operators";
 import { environment } from "../../environments/environment";
@@ -18,7 +19,9 @@ export class ApiService {
 	currentUser = signal<any>(null);
 
 	private http = inject(HttpClient);
+	private router = inject(Router);
 	private baseUrl = environment.apiUrl;
+	private logoutTimer?: ReturnType<typeof setTimeout>;
 
 	constructor(@Inject(PLATFORM_ID) private platformId: object) {
 		if (isPlatformBrowser(this.platformId)) {
@@ -26,7 +29,51 @@ export class ApiService {
 			if (userStr) {
 				this.currentUser.set(JSON.parse(userStr));
 			}
+			const token = localStorage.getItem("access_token");
+			if (token) {
+				this.scheduleAutoLogout(token);
+			}
 		}
+	}
+
+	private getTokenExpiry(token: string): number | null {
+		try {
+			const payload = JSON.parse(
+				atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
+			);
+			return payload.exp ? payload.exp * 1000 : null;
+		} catch {
+			return null;
+		}
+	}
+
+	scheduleAutoLogout(token: string): void {
+		if (!isPlatformBrowser(this.platformId)) {
+			return;
+		}
+		this.clearAutoLogout();
+		const expiryMs = this.getTokenExpiry(token);
+		if (expiryMs === null) {
+			return;
+		}
+		const delay = expiryMs - Date.now();
+		if (delay <= 0) {
+			this.performAutoLogout();
+			return;
+		}
+		this.logoutTimer = setTimeout(() => this.performAutoLogout(), delay);
+	}
+
+	private clearAutoLogout(): void {
+		if (this.logoutTimer) {
+			clearTimeout(this.logoutTimer);
+			this.logoutTimer = undefined;
+		}
+	}
+
+	private performAutoLogout(): void {
+		this.signOut();
+		this.router.navigate(["/login"]);
 	}
 
 	// Auth
@@ -40,6 +87,7 @@ export class ApiService {
 							localStorage.setItem("access_token", response.access_token);
 							localStorage.setItem("user", JSON.stringify(response.user));
 						}
+						this.scheduleAutoLogout(response.access_token);
 						this.currentUser.set(response.user);
 					}
 				})
@@ -94,6 +142,7 @@ export class ApiService {
 	}
 
 	signOut(): void {
+		this.clearAutoLogout();
 		if (isPlatformBrowser(this.platformId)) {
 			localStorage.removeItem("access_token");
 			localStorage.removeItem("user");
