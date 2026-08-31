@@ -67,6 +67,42 @@
 			}
 		</div>
 
+		<!-- Desktop Search -->
+		<form
+			class="hidden md:flex flex-1 max-w-xl mx-6"
+			(submit)="$event.preventDefault(); onSearch()"
+		>
+			<div class="relative flex w-full">
+				<input
+					type="search"
+					[value]="searchQuery()"
+					(input)="searchQuery.set($any($event.target).value)"
+					placeholder="Buscar productos, categorías..."
+					class="w-full pl-5 pr-14 py-3 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border border-transparent focus:border-orange-500 focus:bg-white dark:focus:bg-gray-900 outline-none transition-all"
+					aria-label="Buscar productos"
+				/>
+				<button
+					type="submit"
+					class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-orange-600 hover:bg-orange-500 text-white p-2.5 rounded-xl transition-all active:scale-95"
+					aria-label="Buscar"
+				>
+					<svg
+						class="w-5 h-5"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
+					>
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+						/>
+					</svg>
+				</button>
+			</div>
+		</form>
+
 		<!-- Desktop Actions -->
 		<div class="hidden md:flex gap-2 items-center">
 			<!-- Theme Toggle -->
@@ -162,6 +198,28 @@
 
 		<!-- Mobile Cart Icon (Top Right) -->
 		<div class="flex md:hidden gap-2 items-center">
+			<button
+				(click)="toggleSearch()"
+				class="p-2 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95"
+				[class.bg-orange-50]="searchExpanded()"
+				[class.dark:bg-orange-900/20]="searchExpanded()"
+				aria-label="Buscar"
+			>
+				<svg
+					class="w-6 h-6"
+					fill="none"
+					stroke="currentColor"
+					viewBox="0 0 24 24"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+					/>
+				</svg>
+			</button>
+
 			<a
 				routerLink="/carrito"
 				class="relative p-2 rounded-xl text-gray-600 dark:text-gray-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 hover:text-orange-600 dark:hover:text-orange-400 transition-all active:scale-95"
@@ -189,6 +247,45 @@
 			</a>
 		</div>
 	</nav>
+
+	<!-- Mobile Expandable Search -->
+	@if (searchExpanded()) {
+	<div
+			class="md:hidden px-4 py-3 bg-white/95 dark:bg-gray-950/95 border-b border-orange-500/20 dark:border-orange-500/30"
+		>
+			<form (submit)="$event.preventDefault(); onSearch()">
+				<div class="relative flex w-full">
+					<input
+						type="search"
+						[value]="searchQuery()"
+						(input)="searchQuery.set($any($event.target).value)"
+						placeholder="Buscar productos, categorías..."
+						class="w-full pl-5 pr-14 py-3 rounded-2xl bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border border-transparent focus:border-orange-500 focus:bg-white dark:focus:bg-gray-900 outline-none transition-all"
+						aria-label="Buscar productos"
+					/>
+					<button
+						type="submit"
+						class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-orange-600 hover:bg-orange-500 text-white p-2.5 rounded-xl transition-all active:scale-95"
+						aria-label="Buscar"
+					>
+						<svg
+							class="w-5 h-5"
+							fill="none"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+							/>
+						</svg>
+					</button>
+				</div>
+			</form>
+		</div>
+	}
 </header>
 
 <!-- Mobile Bottom Navigation (App Style) -->

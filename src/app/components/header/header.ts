@@ -17,15 +17,31 @@ export class HeaderComponent {
 	api = inject(ApiService);
 	router = inject(Router);
 
-	isMenuOpen = signal(false);
+  isMenuOpen = signal(false);
+  searchQuery = signal("");
+  searchExpanded = signal(false);
 
-	toggleMenu() {
-		this.isMenuOpen.update((val) => !val);
-	}
+  toggleMenu() {
+    this.isMenuOpen.update((val) => !val);
+  }
 
-	closeMenu() {
-		this.isMenuOpen.set(false);
-	}
+  closeMenu() {
+    this.isMenuOpen.set(false);
+  }
+
+  toggleSearch() {
+    this.searchExpanded.update((val) => !val);
+  }
+
+  onSearch() {
+    const q = this.searchQuery().trim();
+    if (q) {
+      this.router.navigate(["/productos"], { queryParams: { q } });
+    } else {
+      this.router.navigate(["/productos"]);
+    }
+    this.searchExpanded.set(false);
+  }
 
 	handleThemeToggle() {
 		console.log("Theme toggle button clicked");

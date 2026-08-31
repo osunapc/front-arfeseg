@@ -179,6 +179,16 @@ export class ApiService {
 		return this.http.get<any>(`${this.baseUrl}/products/${id}`);
 	}
 
+	searchProducts(query: string): Observable<any[]> {
+		const q = query?.trim();
+		if (!q) {
+			return this.getProducts();
+		}
+		return this.http.get<any[]>(`${this.baseUrl}/products/search`, {
+			params: { q },
+		});
+	}
+
 	createProduct(productData: FormData): Observable<any> {
 		return this.http.post<any>(`${this.baseUrl}/products`, productData);
 	}

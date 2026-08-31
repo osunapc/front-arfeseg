@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal, computed } from "@angular/core";
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 
 import { CurrencyFormatPipe } from "../../pipes/currency-format.pipe";
 import { ApiService } from "../../services/api.service";
@@ -43,10 +43,12 @@ export class ProductsComponent implements OnInit {
   private api = inject(ApiService);
   private cartService = inject(CartService);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private seo = inject(SeoService);
 
   selectedCategory = signal<string | null>(null);
   selectedSubcategory = signal<string | null>(null);
+  searchTerm = signal<string | null>(null);
   showMobileFilters = signal(false);
 
   products = signal<Product[]>([]);
@@ -147,10 +149,17 @@ export class ProductsComponent implements OnInit {
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
+      const q = params["q"]?.trim();
       const category = params["category"];
       const subcategory = params["subcategory"];
-      if (category) {
+      this.searchTerm.set(q || null);
+      if (q) {
+        this.searchProducts(q);
+      } else if (category) {
         this.filterByCategory(category);
+        if (subcategory) {
+          this.filterBySubcategory(subcategory);
+        }
       } else {
         this.loadProducts();
       }
@@ -170,6 +179,34 @@ export class ProductsComponent implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  searchProducts(query: string) {
+    this.loading.set(true);
+    this.selectedCategory.set(null);
+    this.selectedSubcategory.set(null);
+    this.api.searchProducts(query).subscribe({
+      next: (data: Product[]) => {
+        this.products.set(data || []);
+        this.loading.set(false);
+        this.seo.setTitle(`Búsqueda: ${query} | Arfeseg`);
+        this.seo.setMeta(
+          "description",
+          `Resultados de búsqueda para "${query}" en Arfeseg. Equipos de protección personal al por mayor.`
+        );
+        this.seo.setRobots("noindex, follow");
+        this.seo.setCanonical(`https://arfeseg.com/productos?q=${encodeURIComponent(query)}`);
+      },
+      error: (error: unknown) => {
+        console.error("Error searching products:", error);
+        this.loading.set(false);
+      },
+    });
+  }
+
+  clearSearch() {
+    this.searchTerm.set(null);
+    this.router.navigate(["/productos"]);
   }
 
   filterByCategory(category: string | null) {
