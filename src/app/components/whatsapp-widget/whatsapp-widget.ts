@@ -10,8 +10,8 @@ export class WhatsAppWidgetComponent {
 
   contacts = [
     { name: 'SEDE GENERAL', number: '3218429172', display: '321 842 9172' },
-    { name: 'SEDE DUITAMA', number: '3103029597', display: '310 302 9597' },
-    { name: 'SEDE BOGOTÁ', number: '3107773360', display: '310 777 3360' },
+    { name: 'SEDE DUITAMA', number: '3134074884', display: '313 407 4884' },
+    { name: 'SEDE BOGOTÁ', number: '3245830235', display: '324 583 0235' },
     { name: 'ASESOR', number: '3028342840', display: '302 834 2840' },
   ];
 
