@@ -4,6 +4,9 @@
 	"scripts": {
 		"start": "ng serve",
 		"build": "ng build",
+		"test": "ng test --watch=false",
+		"test:watch": "ng test --watch=true",
+		"test:cov": "ng test --watch=false --coverage",
 		"build:ssr": "ng build",
 		"serve:ssr": "node dist/demo/server/server.mjs"
 	},
@@ -27,9 +30,12 @@
 		"@angular/compiler-cli": "^21.0.0",
 		"@types/express": "^5.0.6",
 		"@types/node": "^24.10.1",
+		"@vitest/coverage-v8": "^5.0.2",
 		"autoprefixer": "^10.4.22",
+		"jsdom": "^29.1.1",
 		"postcss": "^8.5.6",
 		"tailwindcss": "^4.1.17",
-		"typescript": "^5.9.3"
+		"typescript": "^5.9.3",
+		"vitest": "^5.0.2"
 	}
 }

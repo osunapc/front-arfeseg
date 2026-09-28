@@ -142,7 +142,7 @@ export class AdminComponent implements OnInit {
 			offer_start_date: "",
 			offer_end_date: "",
 			image_url: "",
-			category: "SGI",
+			category: PRODUCT_CATEGORIES[0]?.id ?? "",
 			subcategory: "",
 			size: "",
 			color: "",
@@ -334,6 +334,39 @@ export class AdminComponent implements OnInit {
 		this.variants.set(updated);
 	}
 
+	/** Arrastra los datos entre modos al alternar "precios variables" */
+	onVariablePricesChange(next: boolean) {
+		const previous = this.formData.has_variable_prices;
+		this.formData.has_variable_prices = next;
+		if (next === previous) return;
+
+		if (next) {
+			this.formData.variantSizes = this.formData.size;
+			this.formData.variantColors = this.formData.color;
+			if (this.formData.variantSizes && this.formData.variantColors) {
+				this.generateVariants();
+			}
+			return;
+		}
+
+		const current = this.variants();
+		this.formData.size = [
+			...new Set(current.map((v) => v.size)),
+		].join(",");
+		this.formData.color = [
+			...new Set(current.map((v) => v.color)),
+		].join(",");
+
+		if (!this.formData.price || this.formData.price <= 0) {
+			const prices = current
+				.map((v) => v.price)
+				.filter((price) => price > 0);
+			if (prices.length > 0) {
+				this.formData.price = Math.min(...prices);
+			}
+		}
+	}
+
 	validateProduct(): string | null {
 		const errors: string[] = [];
 
@@ -455,7 +488,10 @@ export class AdminComponent implements OnInit {
 		}
 
 		if (err?.status === 400) {
-			const details = messages.length > 0 ? messages.join("; ") : "";
+			const shown = messages.slice(0, 3);
+			const hidden = messages.length - shown.length;
+			const details =
+				shown.join("; ") + (hidden > 0 ? ` (+${hidden} más)` : "");
 			return `Datos inválidos: ${details || "Por favor revisa los campos obligatorios."}`;
 		}
 		return "Error al guardar el producto. Intenta de nuevo.";
@@ -503,19 +539,20 @@ export class AdminComponent implements OnInit {
 			data.append("offer_end_date", this.formData.offer_end_date);
 		}
 
+		const currentProduct = this.editingProduct();
+
 		const files = this.selectedFiles();
 		if (files.length > 0) {
 			files.forEach((file) => {
 				data.append("images", file);
 			});
-		} else if (this.formData.image_url) {
+		} else if (!currentProduct && this.formData.image_url) {
 			data.append("image_url", this.formData.image_url);
 		}
 
 		if (this.deleteImage2()) data.append("delete_image2", "true");
 		if (this.deleteImage3()) data.append("delete_image3", "true");
 
-		const currentProduct = this.editingProduct();
 		if (currentProduct) {
 			this.api.updateProduct(currentProduct.id, data).subscribe({
 				next: () => {

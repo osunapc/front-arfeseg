@@ -6,6 +6,7 @@ import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 import { SeoService } from "../../services/seo.service";
 import { extractIdFromSlug } from "../../shared/utils/slugify";
+import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
 
 interface ProductVariant {
   size: string;
@@ -82,10 +83,6 @@ export class ProductDetailComponent implements OnInit {
     return p.variants.find((v) => v.size === size && v.color === color) ?? null;
   });
 
-  hasSizesOrColors = computed<boolean>(() =>
-    this.sizes().length > 0 || this.colors().length > 0
-  );
-
   displayPrice = computed<number | null>(() => {
     const p = this.product();
     if (!p) return null;
@@ -137,10 +134,11 @@ export class ProductDetailComponent implements OnInit {
       if (p.variants?.length) return this.selectedVariant() !== null;
       return true;
     }
-    if (this.hasSizesOrColors()) {
-      return this.selectedSize() !== "" && this.selectedColor() !== "";
-    }
-    return true;
+    const needsSize = this.sizes().length > 0;
+    const needsColor = this.colors().length > 0;
+    if (!needsSize && !needsColor) return true;
+    return (!needsSize || this.selectedSize() !== "") &&
+      (!needsColor || this.selectedColor() !== "");
   });
 
   private updateSeoMeta(product: Product) {
@@ -212,22 +210,14 @@ export class ProductDetailComponent implements OnInit {
   }
 
   private getCategoryDisplay(category: string): string {
-    const categoryMap: Record<string, string> = {
-      "SGI": "Seguridad Industrial",
-      "visual": "Protección Visual",
-      "auditiva": "Protección Auditiva",
-      "respiratoria": "Protección Respiratoria",
-      "cabeza": "Protección de Cabeza",
-      "manual": "Protección Manual",
-      "corporal": "Protección Corporal",
-      "dotaciones": "Dotaciones Industriales",
-      "calzado": "Calzado Industrial",
-      "alturas": "Trabajo en Alturas",
-      "señalizacion": "Señalización",
-      "ambiental": "Seguridad Ambiental",
-      "ignifugas": "Dotación Ignifuga"
-    };
-    return categoryMap[category] || category;
+    const found = PRODUCT_CATEGORIES.find((c) => c.id === category);
+    if (found) return found.name;
+
+    const subcategory = PRODUCT_CATEGORIES.flatMap(
+      (c) => c.subcategories ?? [],
+    ).find((s) => s.id === category);
+
+    return subcategory?.name ?? category;
   }
 
   ngOnInit() {
@@ -256,8 +246,10 @@ export class ProductDetailComponent implements OnInit {
     this.api.getProduct(id).subscribe({
       next: (data: Product) => {
         this.product.set(data);
-        this.selectedSize.set("");
-        this.selectedColor.set("");
+        const sizes = this.sizes();
+        const colors = this.colors();
+        this.selectedSize.set(sizes.length === 1 ? sizes[0] : "");
+        this.selectedColor.set(colors.length === 1 ? colors[0] : "");
         this.loading.set(false);
         this.updateSeoMeta(data);
       },
@@ -275,7 +267,12 @@ export class ProductDetailComponent implements OnInit {
     let finalPrice = p.price;
     if (p.has_variable_prices) {
       const variant = this.selectedVariant();
-      if (!variant) return;
+      if (!variant) {
+        console.warn(
+          "No hay una variante seleccionada para agregar al carrito.",
+        );
+        return;
+      }
       finalPrice = variant.offer_price ?? variant.price;
     } else if (this.isOfferActive(p) && p.offer_price) {
       finalPrice = p.offer_price;

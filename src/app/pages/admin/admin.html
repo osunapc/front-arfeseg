@@ -363,7 +363,6 @@
 						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
 						>Descripción</label
 					>
-					>
 					<textarea
 						[(ngModel)]="formData.description"
 						name="description"
@@ -382,7 +381,6 @@
 						<label
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
 							>Categoría</label
-						>
 						>
 						<select
 							[(ngModel)]="formData.category"
@@ -406,7 +404,6 @@
 							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
 							>Subcategoría</label
 						>
-						>
 						<select
 							[(ngModel)]="formData.subcategory"
 							name="subcategory"
@@ -419,21 +416,6 @@
 							}
 						</select>
 					</div>
-					} @else {
-					<div>
-						<label
-							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Talla (opcional)</label
-						>
-						>
-						<input
-							type="text"
-							[(ngModel)]="formData.size"
-							name="size"
-							placeholder="Ej: 20,35,42 o S,M,L"
-							class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
-						/>
-					</div>
 					}
 				</div>
 
@@ -443,7 +425,8 @@
 						type="checkbox"
 						id="has_variable_prices"
 						name="has_variable_prices"
-						[(ngModel)]="formData.has_variable_prices"
+						[ngModel]="formData.has_variable_prices"
+						(ngModelChange)="onVariablePricesChange($event)"
 						class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
 					/>
 					<label for="has_variable_prices" class="text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer">
@@ -525,79 +508,10 @@
 				</div>
 				}
 
-				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-					@if (getSubcategories().length > 0) {
-					<div>
-						<label
-							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Subcategoría</label
-						>
-						>
-						<select
-							[(ngModel)]="formData.subcategory"
-							name="subcategory"
-							required
-							class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
-						>
-							<option value="">Seleccione una subcategoría</option>
-							@for (sub of getSubcategories(); track sub.id) {
-							<option [value]="sub.id">{{ sub.name }}</option>
-							}
-						</select>
-					</div>
-					} @else {
-					<div>
-						<label
-							class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-							>Talla (opcional)</label
-						>
-						>
-						<input
-							type="text"
-							[(ngModel)]="formData.size"
-							name="size"
-							placeholder="Ej: 20,35,42 o S,M,L"
-							class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
-						/>
-					</div>
-					}
-				</div>
-
-				<div>
-					<label
-						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-						>Talla (opcional)</label
-					>
-					>
-					<input
-						type="text"
-						[(ngModel)]="formData.size"
-						name="size"
-						placeholder="Ej: 20,35,42 o S,M,L"
-						class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
-					/>
-				</div>
-
-				<div>
-					<label
-						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-						>Color (opcional)</label
-					>
-					>
-					<input
-						type="text"
-						[(ngModel)]="formData.color"
-						name="color"
-						placeholder="Ej: Rojo,Azul,Negro"
-						class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none"
-					/>
-				</div>
-
 				<div>
 					<label
 						class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
 						>Imágenes del Producto (máx 3)</label
-					>
 					>
 					<div
 						class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg hover:border-primary-500 dark:hover:border-primary-400 transition-colors cursor-pointer"
