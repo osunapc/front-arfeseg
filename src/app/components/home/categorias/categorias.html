@@ -1,177 +1,115 @@
-<section class="py-24 bg-gray-100 dark:bg-gray-800/50 relative overflow-hidden">
+<section class="bg-gray-100 dark:bg-gray-800/50 relative overflow-hidden">
 	<!-- Glassmorphism Background Overlay -->
 	<div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-orange-600/10 backdrop-blur-sm"></div>
-	
-	<div class="container mx-auto px-4 relative z-10">
-		<div
-			class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6"
+
+	<div class="relative z-10" (mouseenter)="pauseAutoScroll()" (mouseleave)="resumeAutoScroll()">
+		<!-- Navigation Button - Left -->
+		<button
+			(click)="handlePrevClick($event)"
+			type="button"
+			class="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 bg-orange-500/90 backdrop-blur-md hover:bg-orange-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/50 transition-all hover:scale-110 active:scale-95 group touch-manipulation"
+			aria-label="Previous slide"
 		>
-			<div class="max-w-2xl">
-				<h2 class="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-700 dark:from-orange-400 dark:to-orange-600">
-					Explora por Categoría
-				</h2>
-				<p class="text-xl text-gray-600 dark:text-gray-300">
-					Encuentra rápidamente el equipo específico para tu labor.
-				</p>
-			</div>
+			<svg class="w-6 h-6 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+			</svg>
+		</button>
+
+		<!-- Navigation Button - Right -->
+		<button
+			(click)="handleNextClick($event)"
+			type="button"
+			class="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 bg-orange-500/90 backdrop-blur-md hover:bg-orange-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/50 transition-all hover:scale-110 active:scale-95 group touch-manipulation"
+			aria-label="Next slide"
+		>
+			<svg class="w-6 h-6 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+			</svg>
+		</button>
+
+		<!-- Slide: one card at a time, full width, full height -->
+		<div
+			#carouselContainer
+			class="flex gap-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar"
+			style="scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth;"
+		>
+		@for (category of categories; track category.id) {
 			<a
 				routerLink="/productos"
-				class="group text-orange-600 dark:text-orange-400 font-bold hover:text-orange-700 dark:hover:text-orange-300 flex items-center gap-2 transition-all"
+				[queryParams]="{category: category.id}"
+				class="group relative flex-shrink-0 w-full snap-start h-[65vh] min-h-[420px] max-h-[680px] overflow-hidden cursor-pointer transition-all duration-500 will-change-transform"
 			>
-				Ver todo el catálogo
-				<svg
-					class="w-5 h-5 transition-transform group-hover:translate-x-1"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-				>
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M17 8l4 4m0 0l-4 4m4-4H3"
-					/>
-				</svg>
-			</a>
-		</div>
+				<!-- Fallback background (visible if image fails) -->
+				<div
+					class="absolute inset-0 bg-gradient-to-br from-orange-600 via-orange-500 to-orange-700"
+				></div>
 
-		<!-- Carousel Container -->
-		<div class="relative" (mouseenter)="pauseAutoScroll()" (mouseleave)="resumeAutoScroll()">
-			<!-- Navigation Button - Left -->
-			<button
-				(click)="handlePrevClick($event)"
-				type="button"
-				class="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-12 h-12 bg-orange-500/90 backdrop-blur-md hover:bg-orange-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/50 transition-all hover:scale-110 active:scale-95 group touch-manipulation"
-				aria-label="Previous slide"
-			>
-				<svg class="w-6 h-6 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-					<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-				</svg>
-			</button>
+				<!-- Image Background (landscape) -->
+				<img
+					[src]="category.image"
+					[alt]="category.name"
+					(error)="onImageError($event)"
+					class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+					loading="lazy"
+					decoding="async"
+				/>
 
-			<!-- Navigation Button - Right -->
-			<button
-				(click)="handleNextClick($event)"
-				type="button"
-				class="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-12 h-12 bg-orange-500/90 backdrop-blur-md hover:bg-orange-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-orange-500/50 transition-all hover:scale-110 active:scale-95 group touch-manipulation"
-				aria-label="Next slide"
-			>
-				<svg class="w-6 h-6 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-					<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-				</svg>
-			</button>
+				<!-- Gradient Overlay -->
+				<div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25 z-10 transition-opacity duration-300"></div>
 
-			<!-- Gradient Fade Left -->
-			<div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-gray-100 dark:from-gray-800/50 to-transparent z-20 pointer-events-none hidden md:block"></div>
-			
-			<!-- Gradient Fade Right -->
-			<div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-gray-100 dark:from-gray-800/50 to-transparent z-20 pointer-events-none hidden md:block"></div>
+				<!-- Orange Glow Border -->
+				<div class="absolute inset-0 border-2 border-orange-500/0 group-hover:border-orange-500/80 z-30 transition-all duration-500"></div>
 
-			<!-- Scrollable Carousel -->
-			<div 
-				#carouselContainer
-				class="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6 hide-scrollbar px-2 carousel-container"
-				style="scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth;"
-			>
-			@for (category of categories; track category.id) {
-				<a
-					routerLink="/productos"
-					[queryParams]="{category: category.id}"
-					class="group relative flex-shrink-0 w-[86vw] max-w-[440px] sm:w-[400px] lg:w-[440px] h-[240px] sm:h-[250px] rounded-3xl overflow-hidden cursor-pointer snap-center transition-all duration-500 hover:scale-105 will-change-transform shadow-xl shadow-orange-500/20 hover:shadow-2xl hover:shadow-orange-500/40"
-				>
-					<!-- Fallback background (visible if image fails) -->
-					<div
-						class="absolute inset-0 bg-gradient-to-br from-orange-600 via-orange-500 to-orange-700"
-					></div>
-
-					<!-- Image Background (landscape) -->
-					<img
-						[src]="category.image"
-						[alt]="category.name"
-						(error)="onImageError($event)"
-						class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
-						loading="lazy"
-						decoding="async"
-					/>
-
-					<!-- Gradient Overlay -->
-					<div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/15 z-10 transition-opacity duration-300"></div>
-
-					<!-- Orange Glow Border -->
-					<div class="absolute inset-0 border-2 border-orange-500/0 group-hover:border-orange-500/80 rounded-3xl z-30 transition-all duration-500 group-hover:shadow-[0_0_20px_rgba(249,115,22,0.6)]"></div>
-
-					<!-- Content -->
-					<div class="absolute inset-0 z-20 p-5 sm:p-6 flex flex-col justify-between">
-						<div class="flex items-start gap-3 sm:gap-4">
-							<!-- Icon with Glassmorphism -->
-							<div
-								class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-orange-500/20 backdrop-blur-xl border border-orange-400/30 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:shadow-orange-500/40 transition-all duration-300 group-hover:scale-110"
+				<!-- Content -->
+				<div class="absolute inset-0 z-20 p-6 sm:p-10 flex flex-col justify-between">
+					<div class="flex items-start gap-3 sm:gap-5">
+						<!-- Icon with Glassmorphism -->
+						<div
+							class="w-12 h-12 sm:w-16 sm:h-16 shrink-0 bg-orange-500/20 backdrop-blur-xl border border-orange-400/30 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:shadow-orange-500/40 transition-all duration-300 group-hover:scale-110"
+						>
+							<svg
+								class="w-6 h-6 sm:w-8 sm:h-8"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
 							>
-								<svg
-									class="w-6 h-6 sm:w-7 sm:h-7"
-									fill="none"
-									stroke="currentColor"
-									viewBox="0 0 24 24"
-								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										stroke-width="2"
-										[attr.d]="category.icon"
-									/>
-								</svg>
-							</div>
-
-							<div class="min-w-0">
-								<h3 class="text-xl sm:text-2xl font-bold text-white mb-1 drop-shadow">
-									{{ category.name }}
-								</h3>
-								<p class="text-gray-200 text-xs sm:text-sm line-clamp-2 hidden sm:block">
-									{{ category.description }}
-								</p>
-							</div>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									[attr.d]="category.icon"
+								/>
+							</svg>
 						</div>
 
-						<!-- CTA -->
-						<div class="flex items-center justify-between gap-3">
-							<span
-								class="hidden sm:flex items-center gap-1.5 text-white/70 text-xs font-medium uppercase tracking-wider"
-							>
-								Explorar
-							</span>
-							<span
-								class="ml-auto inline-flex items-center gap-2 bg-orange-500 group-hover:bg-orange-400 text-white text-sm font-bold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-lg shadow-orange-600/40 transition-all duration-300 group-hover:shadow-orange-400/60 group-hover:translate-x-1"
-							>
-								Ver productos
-								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-									<path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-								</svg>
-							</span>
+						<div class="min-w-0">
+							<h3 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-2 drop-shadow">
+								{{ category.name }}
+							</h3>
+							<p class="text-gray-200 text-sm sm:text-lg line-clamp-2 max-w-2xl">
+								{{ category.description }}
+							</p>
 						</div>
 					</div>
 
-					<!-- Futuristic Corner Accents -->
-					<div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-orange-400/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30"></div>
-					<div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-orange-400/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30"></div>
-				</a>
-			}
-			</div>
+					<!-- CTA -->
+					<div class="flex items-center justify-end gap-3">
+						<span
+							class="ml-auto inline-flex items-center gap-2 bg-orange-500 group-hover:bg-orange-400 text-white text-base sm:text-lg font-bold px-6 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-lg shadow-orange-600/40 transition-all duration-300 group-hover:shadow-orange-400/60 group-hover:translate-x-1"
+						>
+							Ver productos
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+							</svg>
+						</span>
+					</div>
+				</div>
 
-			<!-- Scroll Indicators (dots) -->
-			<div class="flex justify-center gap-2 mt-8">
-				@for (category of categories; track category.id; let i = $index) {
-					<button
-						(click)="handleDotClick($event, i)"
-						type="button"
-						[class.bg-orange-500]="i === currentIndex"
-						[class.bg-orange-500/30]="i !== currentIndex"
-						[class.scale-125]="i === currentIndex"
-						class="w-2.5 h-2.5 rounded-full hover:bg-orange-500/60 transition-all duration-300 cursor-pointer active:scale-90 touch-manipulation"
-						[attr.aria-label]="'Go to slide ' + (i + 1)"
-						[attr.aria-current]="i === currentIndex ? 'true' : 'false'"
-					></button>
-				}
-			</div>
+				<!-- Futuristic Corner Accents -->
+				<div class="absolute top-6 right-6 w-10 h-10 border-t-2 border-r-2 border-orange-400/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30"></div>
+				<div class="absolute bottom-6 left-6 w-10 h-10 border-b-2 border-l-2 border-orange-400/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30"></div>
+			</a>
+		}
 		</div>
 	</div>
 </section>
@@ -179,10 +117,5 @@
 <style>
 	.hide-scrollbar::-webkit-scrollbar {
 		display: none;
-	}
-	
-	.carousel-container {
-		-webkit-overflow-scrolling: touch;
-		overscroll-behavior-x: contain;
 	}
 </style>
