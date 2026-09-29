@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from "@angular/core";
 import { Hero } from "../../components/home/hero/hero";
 import { Features } from "../../components/home/features/features";
 import { Categorias } from "../../components/home/categorias/categorias";
+import { ProductosCategoria } from "../../components/home/productos-categoria/productos-categoria";
 import { Cta } from "../../components/home/cta/cta";
 import { Valores } from "../../components/home/valores/valores";
 import { Certificaciones } from "../../components/home/certificaciones/certificaciones";
@@ -11,7 +12,7 @@ import { SeoService } from "../../services/seo.service";
 @Component({
   selector: "app-home",
   standalone: true,
-  imports: [Hero, Features, Categorias, Cta, Valores, Certificaciones, Faq],
+  imports: [Hero, Features, Categorias, ProductosCategoria, Cta, Valores, Certificaciones, Faq],
   templateUrl: "./home.html",
 })
 export class HomeComponent implements OnInit {

@@ -59,20 +59,27 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 		}
 	}
 
+	private scrollToElement(index: number) {
+		if (!this.carouselContainer) return;
+		const container = this.carouselContainer.nativeElement;
+		const element = container.children[index] as HTMLElement | undefined;
+		if (!element) return;
+
+		const left =
+			element.getBoundingClientRect().left -
+			container.getBoundingClientRect().left +
+			container.scrollLeft;
+
+		container.scrollTo({ left, behavior: "smooth" });
+	}
+
 	scrollNext() {
 		if (!isPlatformBrowser(this.platformId)) return;
 		if (!this.carouselContainer || this.isScrolling) return;
 
 		this.isScrolling = true;
-		const container = this.carouselContainer.nativeElement;
-		const cardWidth = 320 + 24;
-
 		this.currentIndex = (this.currentIndex + 1) % this.categories.length;
-
-		container.scrollTo({
-			left: this.currentIndex * cardWidth,
-			behavior: "smooth",
-		});
+		this.scrollToElement(this.currentIndex);
 
 		setTimeout(() => {
 			this.isScrolling = false;
@@ -84,18 +91,11 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 		if (!this.carouselContainer || this.isScrolling) return;
 
 		this.isScrolling = true;
-		const container = this.carouselContainer.nativeElement;
-		const cardWidth = 320 + 24;
-
 		this.currentIndex =
 			this.currentIndex === 0
 				? this.categories.length - 1
 				: this.currentIndex - 1;
-
-		container.scrollTo({
-			left: this.currentIndex * cardWidth,
-			behavior: "smooth",
-		});
+		this.scrollToElement(this.currentIndex);
 
 		setTimeout(() => {
 			this.isScrolling = false;
@@ -110,15 +110,8 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 		if (!this.carouselContainer || this.isScrolling) return;
 
 		this.isScrolling = true;
-		const container = this.carouselContainer.nativeElement;
-		const cardWidth = 320 + 24;
-
 		this.currentIndex = index;
-
-		container.scrollTo({
-			left: index * cardWidth,
-			behavior: "smooth",
-		});
+		this.scrollToElement(this.currentIndex);
 
 		setTimeout(() => {
 			this.isScrolling = false;
@@ -152,5 +145,10 @@ export class Categorias implements OnInit, AfterViewInit, OnDestroy {
 		event.preventDefault();
 		event.stopPropagation();
 		this.scrollToIndex(index);
+	}
+
+	onImageError(event: Event) {
+		const img = event.target as HTMLImageElement;
+		img.style.display = "none";
 	}
 }
