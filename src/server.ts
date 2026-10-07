@@ -10,6 +10,11 @@ import { request } from "node:https";
 
 const browserDistFolder = join(import.meta.dirname, "../browser");
 
+// El service worker usa ngsw.json para detectar versiones nuevas: cachearlo rompe
+// las actualizaciones de la app instalada. Los .html prerenderizados por ruta
+// tampoco llevan hash, asi que tampoco pueden cachearse un ano.
+const NEVER_CACHE = /[\\/]ngsw\.json$|[\\/]ngsw-worker\.js$|manifest\.webmanifest$|\.html$/;
+
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
@@ -49,6 +54,11 @@ app.use(
     maxAge: "1y",
     index: false,
     redirect: false,
+    setHeaders: (res, filePath) => {
+      if (NEVER_CACHE.test(filePath)) {
+        res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      }
+    },
   }),
 );
 

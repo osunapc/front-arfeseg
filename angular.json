@@ -9,6 +9,7 @@
 			"architect": {
 				"build": {
 					"builder": "@angular/build:application",
+					"defaultConfiguration": "production",
 					"configurations": {
 						"development": {
 							"extractLicenses": false,
@@ -39,6 +40,7 @@
 								"output": "/"
 							}
 						],
+						"serviceWorker": "ngsw-config.json",
 						"index": "src/index.html",
 						"browser": "src/main.ts",
 						"server": "src/main.server.ts",

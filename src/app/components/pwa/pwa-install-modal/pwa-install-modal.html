@@ -1,0 +1,126 @@
+@if (visible()) {
+	<div
+		class="fixed inset-0 z-[70] flex items-start justify-center p-4 pt-6 md:pt-10"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="pwa-install-title"
+	>
+		<div
+			class="absolute inset-0 bg-black/50 backdrop-blur-sm animate-pwa-fade-in"
+			(click)="close()"
+		></div>
+
+		<div
+			class="relative w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden animate-pwa-drop-in"
+		>
+			<div class="flex items-start justify-between gap-3 p-6 pb-4">
+				<div class="flex items-center gap-3">
+					<img
+						src="icons/icon-192.png"
+						alt=""
+						width="56"
+						height="56"
+						class="w-14 h-14 rounded-xl shrink-0"
+					/>
+					<div>
+						<h3
+							id="pwa-install-title"
+							class="text-lg font-bold text-gray-900 dark:text-white leading-tight"
+						>
+							Instala Arfeseg
+						</h3>
+						<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+							Tenla siempre a mano en tu pantalla
+						</p>
+					</div>
+				</div>
+				<button
+					(click)="close()"
+					class="p-2 -mt-1 -mr-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors shrink-0"
+					aria-label="Cerrar"
+				>
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+					</svg>
+				</button>
+			</div>
+
+			<div class="px-6 pb-2">
+				<ul class="space-y-2.5">
+					<li class="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+						<svg class="w-5 h-5 shrink-0 text-orange-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+							<path
+								fill-rule="evenodd"
+								d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+						Abrir el catálogo en un toque, sin buscar en el navegador
+					</li>
+					<li class="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+						<svg class="w-5 h-5 shrink-0 text-orange-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+							<path
+								fill-rule="evenodd"
+								d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+						Consulta productos y precios aunque tengas mala señal
+					</li>
+					<li class="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+						<svg class="w-5 h-5 shrink-0 text-orange-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+							<path
+								fill-rule="evenodd"
+								d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+						Siempre actualizada, sin depender de la tienda de apps
+					</li>
+				</ul>
+			</div>
+
+			@if (showInstructions()) {
+				<div class="mx-6 mt-4 p-4 bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900/50 rounded-xl">
+					@if (isIos()) {
+						<p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+							En iPhone o iPad: pulsa el botón
+							<span class="font-bold">Compartir</span> (el cuadro con la flecha hacia arriba) en la barra
+							de Safari y luego
+							<span class="font-bold">Añadir a pantalla de inicio</span>.
+						</p>
+					} @else {
+						<p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+							Abre el menú del navegador (los tres puntos) y pulsa
+							<span class="font-bold">Instalar app</span> o
+							<span class="font-bold">Añadir a pantalla de inicio</span>.
+						</p>
+					}
+				</div>
+			}
+
+			<div class="p-6 pt-5">
+				<button
+					(click)="install()"
+					[disabled]="installing()"
+					class="w-full bg-orange-600 hover:bg-orange-700 disabled:opacity-60 text-white py-3 rounded-xl font-bold transition-all active:scale-95 inline-flex items-center justify-center gap-2"
+				>
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"
+						/>
+					</svg>
+					{{ canPrompt() ? "Instalar app" : "Ver cómo instalarla" }}
+				</button>
+				<button
+					(click)="close()"
+					class="w-full mt-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 py-2 rounded-xl font-medium text-sm transition-colors"
+				>
+					Ahora no
+				</button>
+			</div>
+		</div>
+	</div>
+}
