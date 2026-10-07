@@ -15,13 +15,7 @@
 							"extractLicenses": false,
 							"namedChunks": true,
 							"optimization": false,
-							"sourceMap": true,
-							"fileReplacements": [
-								{
-									"replace": "src/environments/environment.ts",
-									"with": "src/environments/environment.prod.ts"
-								}
-							]
+							"sourceMap": true
 						},
 						"production": {
 							"aot": true,
@@ -29,7 +23,13 @@
 							"namedChunks": false,
 							"optimization": true,
 							"outputHashing": "all",
-							"sourceMap": false
+							"sourceMap": false,
+							"fileReplacements": [
+								{
+									"replace": "src/environments/environment.ts",
+									"with": "src/environments/environment.prod.ts"
+								}
+							]
 						}
 					},
 					"options": {
