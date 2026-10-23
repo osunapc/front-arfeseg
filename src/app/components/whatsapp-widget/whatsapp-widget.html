@@ -1,7 +1,9 @@
 <!-- Floating WhatsApp Button -->
 <button
-  (click)="toggleModal()"
-  class="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center animate-bounce"
+  (click)="onFloatingClick()"
+  id="whatsapp-float"
+  aria-label="WhatsApp"
+  class="gtm-whatsapp fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center animate-bounce"
 >
   <!-- WhatsApp Official Icon -->
   <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
@@ -46,7 +48,8 @@
         [href]="getWhatsAppLink(contact.number)"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center justify-between p-6 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group"
+        (click)="onContactClick(contact.name)"
+        class="gtm-whatsapp flex items-center justify-between p-6 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group"
       >
         <div>
           <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">

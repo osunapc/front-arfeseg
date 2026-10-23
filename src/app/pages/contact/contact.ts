@@ -1,7 +1,10 @@
 import { Component, OnInit, signal, inject, Inject, PLATFORM_ID } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
+import { HttpErrorResponse } from "@angular/common/http";
+import { firstValueFrom } from "rxjs";
 import { SeoService } from "../../services/seo.service";
+import { ApiService } from "../../services/api.service";
 
 @Component({
   selector: "app-contact",
@@ -10,10 +13,9 @@ import { SeoService } from "../../services/seo.service";
   templateUrl: "./contact.html",
 })
 export class ContactComponent implements OnInit {
-  private readonly FORMSUBMIT_EMAIL = "docarfeseg@gmail.com";
-
   private platformId = inject(PLATFORM_ID);
   private seo = inject(SeoService);
+  private api = inject(ApiService);
 
   formData = {
     name: "",
@@ -108,33 +110,45 @@ export class ContactComponent implements OnInit {
     this.errorMessage.set(null);
 
     try {
-      const formDataToSend = new FormData();
-      formDataToSend.append("name", this.formData.name);
-      formDataToSend.append("email", this.formData.email);
-      formDataToSend.append("phone", this.formData.phone || "No proporcionado");
-      formDataToSend.append("subject", this.formData.subject);
-      formDataToSend.append("message", this.formData.message);
-      formDataToSend.append("_subject", `Nuevo mensaje de contacto - ${this.formData.subject}`);
-      formDataToSend.append("_template", "table");
-      formDataToSend.append("_captcha", "false");
+      const result = await firstValueFrom(
+        this.api.sendContactForm({
+          name: this.formData.name,
+          email: this.formData.email,
+          phone: this.formData.phone,
+          subject: this.formData.subject,
+          message: this.formData.message,
+        }),
+        { defaultValue: { success: false, message: "" } }
+      );
 
-      const response = await fetch(`https://formsubmit.co/ajax/${this.FORMSUBMIT_EMAIL}`, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: formDataToSend,
-      });
-
-      const result = await response.json();
-      if (response.ok && result.success) {
+      if (result.success) {
         this.submitted.set(true);
+        this.pushDataLayerEvent("form_submit", { status: "success" });
       } else {
         this.errorMessage.set("Hubo un problema al enviar el mensaje. Por favor, intenta de nuevo.");
+        this.pushDataLayerEvent("form_submit", { status: "error" });
       }
     } catch (error) {
       console.error("Error al enviar formulario:", error);
-      this.errorMessage.set("Error de conexión. Por favor, verifica tu internet e intenta nuevamente.");
+      const serverMessage =
+        error instanceof HttpErrorResponse &&
+        typeof error.error?.message === "string"
+          ? error.error.message
+          : null;
+      this.errorMessage.set(
+        serverMessage ?? "Error de conexión. Por favor, verifica tu internet e intenta nuevamente."
+      );
+      this.pushDataLayerEvent("form_submit", { status: "error" });
     } finally {
       this.isLoading.set(false);
+    }
+  }
+
+  private pushDataLayerEvent(eventName: string, data: Record<string, unknown>) {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
+    if (Array.isArray(dataLayer)) {
+      dataLayer.push({ event: eventName, ...data });
     }
   }
 

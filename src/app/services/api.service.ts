@@ -6,10 +6,18 @@ import { Observable } from "rxjs";
 import { tap } from "rxjs/operators";
 import { environment } from "../../environments/environment";
 
-interface LoginResponse {
-	access_token: string;
-	user: any;
-}
+	interface LoginResponse {
+		access_token: string;
+		user: any;
+	}
+
+	export interface ContactPayload {
+		name: string;
+		email: string;
+		phone?: string;
+		subject: string;
+		message: string;
+	}
 
 @Injectable({
 	providedIn: "root",
@@ -246,6 +254,14 @@ export class ApiService {
 					currency,
 				},
 			}
+		);
+	}
+
+	// Contact
+	sendContactForm(payload: ContactPayload): Observable<{ success: boolean; message: string }> {
+		return this.http.post<{ success: boolean; message: string }>(
+			`${this.baseUrl}/contact`,
+			payload
 		);
 	}
 }

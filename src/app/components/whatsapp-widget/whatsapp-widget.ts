@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-whatsapp-widget',
@@ -6,6 +7,8 @@ import { Component, signal } from '@angular/core';
   templateUrl: './whatsapp-widget.html',
 })
 export class WhatsAppWidgetComponent {
+  private platformId = inject(PLATFORM_ID);
+
   isModalOpen = signal(false);
 
   contacts = [
@@ -19,7 +22,24 @@ export class WhatsAppWidgetComponent {
     this.isModalOpen.update(v => !v);
   }
 
+  onFloatingClick() {
+    this.pushDataLayerEvent('whatsapp_click', { location: 'float' });
+    this.toggleModal();
+  }
+
+  onContactClick(name: string) {
+    this.pushDataLayerEvent('whatsapp_click', { location: 'modal', contact: name });
+  }
+
   getWhatsAppLink(number: string): string {
     return `https://wa.me/57${number}`;
+  }
+
+  private pushDataLayerEvent(eventName: string, data: Record<string, unknown>) {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
+    if (Array.isArray(dataLayer)) {
+      dataLayer.push({ event: eventName, ...data });
+    }
   }
 }

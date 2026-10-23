@@ -1,4 +1,5 @@
-import { Component, inject, signal, computed, ElementRef, viewChild, effect } from "@angular/core";
+import { Component, inject, signal, computed, ElementRef, viewChild, effect, PLATFORM_ID } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ChatService, QuickAction } from "../../services/chat.service";
 import { ThemeService } from "../../services/theme.service";
@@ -12,6 +13,7 @@ import { ThemeService } from "../../services/theme.service";
 export class ChatbotComponent {
   chatService = inject(ChatService);
   themeService = inject(ThemeService);
+  private platformId = inject(PLATFORM_ID);
 
   userInput = signal("");
   isHovered = signal(false);
@@ -41,8 +43,19 @@ export class ChatbotComponent {
   }
 
   handleQuickAction(action: QuickAction): void {
+    if (action.action === "whatsapp") {
+      this.pushDataLayerEvent("whatsapp_click", { location: "chatbot" });
+    }
     if (action.url) {
       window.open(action.url, "_blank", "noopener,noreferrer");
+    }
+  }
+
+  private pushDataLayerEvent(eventName: string, data: Record<string, unknown>) {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
+    if (Array.isArray(dataLayer)) {
+      dataLayer.push({ event: eventName, ...data });
     }
   }
 
