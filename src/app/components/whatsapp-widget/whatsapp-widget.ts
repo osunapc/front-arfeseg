@@ -23,13 +23,6 @@ export class WhatsAppWidgetComponent {
   }
 
   onFloatingClick() {
-    const defaultContact = this.contacts[0];
-    this.pushDataLayerEvent('whatsapp_click', {
-      location: 'float',
-      contact: defaultContact.name,
-      phone: defaultContact.number,
-      link: this.getWhatsAppLink(defaultContact.number),
-    });
     this.toggleModal();
   }
 
