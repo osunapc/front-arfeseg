@@ -23,12 +23,23 @@ export class WhatsAppWidgetComponent {
   }
 
   onFloatingClick() {
-    this.pushDataLayerEvent('whatsapp_click', { location: 'float' });
+    const defaultContact = this.contacts[0];
+    this.pushDataLayerEvent('whatsapp_click', {
+      location: 'float',
+      contact: defaultContact.name,
+      phone: defaultContact.number,
+      link: this.getWhatsAppLink(defaultContact.number),
+    });
     this.toggleModal();
   }
 
-  onContactClick(name: string) {
-    this.pushDataLayerEvent('whatsapp_click', { location: 'modal', contact: name });
+  onContactClick(name: string, number: string) {
+    this.pushDataLayerEvent('whatsapp_click', {
+      location: 'modal',
+      contact: name,
+      phone: number,
+      link: this.getWhatsAppLink(number),
+    });
   }
 
   getWhatsAppLink(number: string): string {

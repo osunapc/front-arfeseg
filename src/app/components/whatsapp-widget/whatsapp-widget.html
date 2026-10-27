@@ -48,7 +48,7 @@
         [href]="getWhatsAppLink(contact.number)"
         target="_blank"
         rel="noopener noreferrer"
-        (click)="onContactClick(contact.name)"
+        (click)="onContactClick(contact.name, contact.number)"
         class="gtm-whatsapp flex items-center justify-between p-6 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group"
       >
         <div>

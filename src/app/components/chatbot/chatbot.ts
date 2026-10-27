@@ -44,7 +44,13 @@ export class ChatbotComponent {
 
   handleQuickAction(action: QuickAction): void {
     if (action.action === "whatsapp") {
-      this.pushDataLayerEvent("whatsapp_click", { location: "chatbot" });
+      const phoneMatch = action.url?.match(/wa\.me\/57(\d+)/);
+      this.pushDataLayerEvent("whatsapp_click", {
+        location: "chatbot",
+        contact: action.label,
+        phone: phoneMatch ? phoneMatch[1] : "",
+        link: action.url ?? "",
+      });
     }
     if (action.url) {
       window.open(action.url, "_blank", "noopener,noreferrer");
