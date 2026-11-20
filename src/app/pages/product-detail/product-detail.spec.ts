@@ -58,6 +58,7 @@ describe("ProductDetailComponent", () => {
 		setRobots: ReturnType<typeof vi.fn>;
 		setOgMeta: ReturnType<typeof vi.fn>;
 		setCanonical: ReturnType<typeof vi.fn>;
+		setJsonLd: ReturnType<typeof vi.fn>;
 	};
 
 	function setup(product: ProductInput | null = null) {
@@ -69,6 +70,7 @@ describe("ProductDetailComponent", () => {
 			setRobots: vi.fn(),
 			setOgMeta: vi.fn(),
 			setCanonical: vi.fn(),
+			setJsonLd: vi.fn(),
 		};
 
 		TestBed.resetTestingModule();
@@ -103,6 +105,7 @@ describe("ProductDetailComponent", () => {
 			setRobots: vi.fn(),
 			setOgMeta: vi.fn(),
 			setCanonical: vi.fn(),
+			setJsonLd: vi.fn(),
 		};
 
 		TestBed.resetTestingModule();
@@ -294,7 +297,11 @@ describe("ProductDetailComponent", () => {
 				expect.stringContaining("Guante de nitrilo"),
 			);
 			expect(seo.setCanonical).toHaveBeenCalledWith(
-				"https://arfeseg.com/productos/1",
+				"https://arfeseg.com/productos/guante-de-nitrilo-1",
+			);
+			expect(seo.setJsonLd).toHaveBeenCalledWith(
+				"product-json-ld",
+				expect.objectContaining({ "@type": "Product" }),
 			);
 		});
 	});

@@ -11,8 +11,8 @@ export class FactoresRiesgoComponent implements OnInit {
   private seo = inject(SeoService);
 
   ngOnInit() {
-    this.seo.setTitle("Factores de Riesgo Laborales | Arfeseg - Seguridad Industrial");
-    this.seo.setMeta("description", "Conoce los principales factores de riesgo laborales: físicos, químicos, biológicos, ergonómicos, psicosociales y de seguridad. Medidas preventivas para un entorno laboral seguro.");
+    this.seo.setTitle("Factores de Riesgo Laborales | Arfeseg");
+    this.seo.setMeta("description", "Factores de riesgo laborales: físicos, químicos, biológicos, ergonómicos y más. Medidas preventivas para un entorno seguro.");
     this.seo.setOgMeta("og:title", "Factores de Riesgo Laborales | Arfeseg");
     this.seo.setOgMeta("og:description", "Identifica y gestiona los factores de riesgo laborales para garantizar un entorno de trabajo seguro y eficiente.");
     this.seo.setOgMeta("og:url", "https://arfeseg.com/factores-de-riesgo");

@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, inject, Inject, PLATFORM_ID } from "@angular/core";
+import { Component, OnInit, signal, inject, PLATFORM_ID } from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { HttpErrorResponse } from "@angular/common/http";
@@ -30,8 +30,8 @@ export class ContactComponent implements OnInit {
   errorMessage = signal<string | null>(null);
 
   ngOnInit() {
-    this.seo.setTitle("Contacto | Arfeseg - Comunícate con Nosotros");
-    this.seo.setMeta("description", "Contáctanos para comprar equipos de protección personal. Sucursales en Duitama y Bogotá. Teléfono: +57 313 407 4884. Atención personalizada y asesoría en seguridad industrial.");
+    this.seo.setTitle("Contacto | Arfeseg - Equipos de Protección Personal");
+    this.seo.setMeta("description", "Contáctanos para comprar EPP al por mayor. Sucursales en Duitama y Bogotá. Teléfono: +57 313 407 4884. Asesoría en seguridad industrial.");
     this.seo.setOgMeta("og:title", "Contacto | Arfeseg - Equipos de Protección Personal");
     this.seo.setOgMeta("og:description", "Comunícate con Arfeseg. Estamos listos para ayudarte a proteger a tus trabajadores con los mejores equipos de seguridad industrial.");
     this.seo.setOgMeta("og:url", "https://arfeseg.com/contacto");
@@ -93,16 +93,7 @@ export class ContactComponent implements OnInit {
       ]
     };
 
-    if (isPlatformBrowser(this.platformId)) {
-      const existing = document.getElementById("contact-json-ld");
-      if (existing) existing.remove();
-
-      const script = document.createElement("script");
-      script.type = "application/ld+json";
-      script.id = "contact-json-ld";
-      script.textContent = JSON.stringify(schema);
-      document.head.appendChild(script);
-    }
+    this.seo.setJsonLd("contact-json-ld", schema);
   }
 
   async submitForm() {

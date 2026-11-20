@@ -1,11 +1,10 @@
-import { Component, OnInit, inject, signal, computed, Inject, PLATFORM_ID } from "@angular/core";
-import { isPlatformBrowser } from "@angular/common";
+import { Component, OnInit, inject, signal, computed } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { CurrencyFormatPipe } from "../../pipes/currency-format.pipe";
 import { ApiService } from "../../services/api.service";
 import { CartService } from "../../services/cart.service";
 import { SeoService } from "../../services/seo.service";
-import { extractIdFromSlug } from "../../shared/utils/slugify";
+import { extractIdFromSlug, generateProductSlug } from "../../shared/utils/slugify";
 import { PRODUCT_CATEGORIES } from "../../shared/constants/categories";
 
 interface ProductVariant {
@@ -42,7 +41,6 @@ interface Product {
   templateUrl: "./product-detail.html",
 })
 export class ProductDetailComponent implements OnInit {
-  private platformId = inject(PLATFORM_ID);
   private route = inject(ActivatedRoute);
   private api = inject(ApiService);
   private cartService = inject(CartService);
@@ -144,13 +142,22 @@ export class ProductDetailComponent implements OnInit {
   private updateSeoMeta(product: Product) {
     const categoryDisplay = this.getCategoryDisplay(product.category);
     const isIgnifuga = product.category === "ignifugas" || product.subcategory === "ignifugas";
+    const slug = generateProductSlug(product.name, product.id);
+    const productUrl = `https://arfeseg.com/productos/${slug}`;
 
-    let pageTitle = `${product.name} | ${categoryDisplay} | Arfeseg - Fabricantes`;
-    let pageDescription = `${product.name} - ${product.description.substring(0, 120)}... Fabricantes de equipos de protección personal al por mayor. Envío a toda Colombia.`;
+    let pageTitle = `${product.name} | ${categoryDisplay} | Arfeseg`;
+    let pageDescription = `${product.name} - ${product.description.substring(0, 100).trim()}... Fabricantes de EPP al por mayor. Envío a toda Colombia.`;
 
     if (isIgnifuga) {
-      pageTitle = `${product.name} | Dotación Industrial Ignifuga - Arfeseg`;
-      pageDescription = `${product.name} - Dotación ignifuga industrial certificada. Fabricantes al por mayor con los mejores precios. Envío a toda Colombia.`;
+      pageTitle = `${product.name} | Dotación Ignifuga | Arfeseg`;
+      pageDescription = `${product.name} - Dotación ignifuga industrial certificada. Fabricantes al por mayor con envío a toda Colombia.`;
+    }
+
+    if (pageTitle.length > 60) {
+      pageTitle = `${product.name} | Arfeseg`;
+    }
+    if (pageDescription.length > 160) {
+      pageDescription = `${product.name} - Fabricantes de EPP al por mayor. Envío a toda Colombia.`;
     }
 
     this.seo.setTitle(pageTitle);
@@ -160,19 +167,19 @@ export class ProductDetailComponent implements OnInit {
     this.seo.setOgMeta("og:title", pageTitle);
     this.seo.setOgMeta("og:description", pageDescription);
     this.seo.setOgMeta("og:image", product.image_url);
-    this.seo.setOgMeta("og:url", `https://arfeseg.com/productos/${product.id}`);
+    this.seo.setOgMeta("og:url", productUrl);
     this.seo.setOgMeta("og:type", "product");
     this.seo.setOgMeta("product:price:amount", String(this.displayPrice() || product.price));
     this.seo.setOgMeta("product:price:currency", "COP");
-    this.seo.setCanonical(`https://arfeseg.com/productos/${product.id}`);
+    this.seo.setCanonical(productUrl);
 
-    const productSchema = {
+    this.seo.setJsonLd("product-json-ld", {
       "@context": "https://schema.org",
       "@type": "Product",
       name: product.name,
       description: product.description,
       image: [product.image_url, product.image_url2, product.image_url3].filter(Boolean),
-      url: `https://arfeseg.com/productos/${product.id}`,
+      url: productUrl,
       brand: {
         "@type": "Brand",
         name: "Arfeseg"
@@ -192,21 +199,7 @@ export class ProductDetailComponent implements OnInit {
           name: "Arfeseg"
         }
       }
-    };
-
-    if (isPlatformBrowser(this.platformId)) {
-      this.removeJsonLdScript();
-      const script = document.createElement("script");
-      script.type = "application/ld+json";
-      script.id = "product-json-ld";
-      script.textContent = JSON.stringify(productSchema);
-      document.head.appendChild(script);
-    }
-  }
-
-  private removeJsonLdScript() {
-    const existing = document.getElementById("product-json-ld");
-    if (existing) existing.remove();
+    });
   }
 
   private getCategoryDisplay(category: string): string {
@@ -221,7 +214,6 @@ export class ProductDetailComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (!isPlatformBrowser(this.platformId)) return;
     this.route.params.subscribe((params) => {
       const slugOrId = params["id"];
       if (slugOrId) {

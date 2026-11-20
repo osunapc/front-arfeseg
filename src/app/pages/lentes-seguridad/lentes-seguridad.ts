@@ -12,7 +12,7 @@ export class LentesSeguridadComponent implements OnInit {
 
   ngOnInit() {
     this.seo.setTitle("Importancia de los Lentes de Seguridad | Arfeseg");
-    this.seo.setMeta("description", "Protege tu visión con lentes de seguridad industrial. Conoce su importancia contra partículas, químicos y radiación. Cumplimiento normativo y cultura de seguridad.");
+    this.seo.setMeta("description", "Protege la visión con lentes de seguridad industrial. Importancia contra partículas, químicos y radiación. Cumplimiento normativo.");
     this.seo.setOgMeta("og:title", "Importancia de los Lentes de Seguridad | Arfeseg");
     this.seo.setOgMeta("og:description", "Los lentes de seguridad son una herramienta esencial en la protección ocular diaria de los trabajadores. Conoce por qué.");
     this.seo.setOgMeta("og:url", "https://arfeseg.com/lentes-de-seguridad");

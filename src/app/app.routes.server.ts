@@ -38,7 +38,56 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server
   },
   {
-    path: "**",
+    path: "",
     renderMode: RenderMode.Prerender
+  },
+  {
+    path: "productos",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "sobre-nosotros",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "about",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "contacto",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "factores-de-riesgo",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "lentes-de-seguridad",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "politica-de-privacidad",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "politica-de-reembolso",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "politicas-de-envio",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "sistema-gestion-seguridad",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "terminos-y-condiciones",
+    renderMode: RenderMode.Prerender
+  },
+  {
+    path: "**",
+    renderMode: RenderMode.Server,
+    status: 404
   }
 ];

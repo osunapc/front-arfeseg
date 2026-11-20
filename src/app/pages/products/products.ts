@@ -66,8 +66,8 @@ export class ProductsComponent implements OnInit {
   }
 
   private updateSeoMeta(category: string | null, subcategory: string | null = null) {
-    let pageTitle = "Equipos de Protección Personal | Fabricantes al por Mayor";
-    let pageDescription = "Arfeseg: Fabricantes de equipos de protección personal y dotaciones industriales al por mayor en Colombia. Más de 10 años protegiendo trabajadores. Envío a toda Colombia.";
+    let pageTitle = "EPP y Dotaciones Industriales | Fabricantes Arfeseg";
+    let pageDescription = "Fabricantes de equipos de protección personal y dotaciones industriales al por mayor en Colombia. +10 años. Envío a toda Colombia.";
     let canonicalUrl = "https://arfeseg.com/productos";
     let keywords = "fabricantes equipos protección personal, dotaciones industriales, EPP Colombia, seguridad industrial";
 
@@ -87,7 +87,7 @@ export class ProductsComponent implements OnInit {
 
       if (subcategory === "ignifugas") {
         pageTitle = "Dotaciones Ignifugas Industriales | Arfeseg - Certificadas";
-        pageDescription = "Dotaciones ignifugas certificadas para industrias. Overoles, chaquetas y guantes ignifugas certificados EN ISO 11612. Fabricantes al por mayor con envío a toda Colombia.";
+        pageDescription = "Dotaciones ignifugas certificadas: overoles, chaquetas y guantes EN ISO 11612. Fabricantes al por mayor en Colombia.";
         keywords = "dotaciones ignifugas, ropa ignifuga industrial, overol ignifugo, equipos ignifugas, fabricante dotaciones ignifugas Colombia";
       } else if (subcatInfo) {
         pageTitle = `${subcatInfo.name} | ${categoryInfo?.name || 'Arfeseg'} - Fabricantes`;

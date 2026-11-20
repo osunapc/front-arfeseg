@@ -19,8 +19,8 @@ export class HomeComponent implements OnInit {
   private seo = inject(SeoService);
 
   ngOnInit() {
-    this.seo.setTitle("Arfeseg - Equipos de Protección Personal | Seguridad Industrial Colombia");
-    this.seo.setMeta("description", "Arfeseg: Líderes en equipos de protección personal y seguridad industrial en Colombia. Más de 10 años protegiendo trabajadores. Sucursales en Duitama y Bogotá.");
+    this.seo.setTitle("Arfeseg | EPP y Dotaciones Industriales al por Mayor");
+    this.seo.setMeta("description", "Fabricantes de EPP y dotaciones industriales en Colombia. Más de 10 años protegiendo trabajadores. Sucursales en Duitama y Bogotá.");
     this.seo.setOgMeta("og:title", "Arfeseg - Equipos de Protección Personal Colombia");
     this.seo.setOgMeta("og:description", "Líderes en distribución de equipos de protección personal y seguridad industrial. Más de 10 años protegiendo trabajadores.");
     this.seo.setOgMeta("og:url", "https://arfeseg.com");

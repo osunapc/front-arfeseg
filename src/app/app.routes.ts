@@ -20,6 +20,7 @@ import { PoliticaReembolsoComponent } from "./pages/politica-reembolso/politica-
 import { PoliticasEnvioComponent } from "./pages/politicas-envio/politicas-envio";
 import { SistemaGestionSeguridadComponent } from "./pages/sistema-gestion-seguridad/sistema-gestion-seguridad";
 import { TerminosCondicionesComponent } from "./pages/terminos-condiciones/terminos-condiciones";
+import { NotFoundComponent } from "./pages/not-found/not-found";
 import { ApiService } from "./services/api.service";
 
 export const routes: Routes = [
@@ -64,5 +65,5 @@ export const routes: Routes = [
 			},
 		],
 	},
-	{ path: "**", redirectTo: "" },
+	{ path: "**", component: NotFoundComponent },
 ];

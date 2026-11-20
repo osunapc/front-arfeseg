@@ -11,7 +11,7 @@ export class SistemaGestionSeguridadComponent implements OnInit {
   private seo = inject(SeoService);
 
   ngOnInit() {
-    this.seo.setTitle("Sistema de Gestión de Seguridad y Salud en el Trabajo | Arfeseg");
+    this.seo.setTitle("SG-SST | Arfeseg - Seguridad y Salud Laboral");
     this.seo.setMeta("description", "Conoce el SG-SST de Arfeseg S.A.S. Política, planeación, implementación, verificación y revisión. Compromiso con la seguridad laboral.");
     this.seo.setOgMeta("og:title", "SG-SST | Arfeseg - Seguridad y Salud en el Trabajo");
     this.seo.setOgMeta("og:description", "Sistema de Gestión de Seguridad y Salud en el Trabajo de Arfeseg S.A.S. alineado con el Decreto 1072 de 2015.");
