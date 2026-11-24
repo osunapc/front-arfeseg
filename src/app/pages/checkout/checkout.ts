@@ -1,10 +1,12 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, signal, PLATFORM_ID } from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { Router, RouterLink } from "@angular/router";
 
 import { FormsModule } from "@angular/forms";
 import { CurrencyFormatPipe } from "../../pipes/currency-format.pipe";
 import { CartService } from "../../services/cart.service";
 import { ApiService } from "../../services/api.service";
+import { CookieConsentService } from "../../services/cookie-consent.service";
 import { environment } from "../../../environments/environment";
 
 @Component({
@@ -17,6 +19,8 @@ export class CheckoutComponent {
 	cartService = inject(CartService);
 	private api = inject(ApiService);
 	private router = inject(Router);
+	private platformId = inject(PLATFORM_ID);
+	private consent = inject(CookieConsentService);
 
 	customerData = {
 		name: "",
@@ -107,12 +111,47 @@ export class CheckoutComponent {
 
 		checkout.open((result: any) => {
 			if (result.transaction?.status === "APPROVED") {
+				// Disparar evento GA4 "purchase" ANTES de vaciar el carrito
+				this.trackPurchase(
+					result.transaction.id || reference,
+					amountInCents / 100
+				);
 				this.orderSuccess.set(true);
 				this.cartService.clearCart();
 			} else if (result.transaction?.status === "DECLINED") {
 				this.error.set("El pago fue rechazado. Por favor intenta nuevamente.");
 			}
 			this.processing.set(false);
+		});
+	}
+
+	private trackPurchase(transactionId: string, value: number) {
+		if (!isPlatformBrowser(this.platformId)) return;
+		const prefs = this.consent.preferences();
+		if (prefs && !prefs.analytics && !prefs.marketing) return;
+
+		const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
+		if (!Array.isArray(dataLayer)) return;
+
+		const items = this.cartService.items().map((item, index) => ({
+			item_id: item.id,
+			item_name: item.name,
+			price: item.price,
+			quantity: item.quantity,
+			...(item.selectedSize ? { item_variant: item.selectedSize } : {}),
+			index,
+		}));
+
+		// Limpia el objeto ecommerce anterior (buena práctica GA4)
+		dataLayer.push({ ecommerce: null });
+		dataLayer.push({
+			event: "purchase",
+			ecommerce: {
+				transaction_id: transactionId,
+				value,
+				currency: "COP",
+				items,
+			},
 		});
 	}
 
