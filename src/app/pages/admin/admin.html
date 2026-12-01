@@ -130,17 +130,25 @@
 					<div
 						class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200 dark:border-gray-700"
 					>
-						<div class="flex items-center gap-3">
-							<h3 class="text-lg font-bold text-gray-900 dark:text-white">
-								Orden #{{ order.id }}
-							</h3>
-							<span
-								[class]="getStatusClass(order.status)"
-								class="text-xs px-2 py-1 rounded font-medium"
-							>
-								{{ getStatusText(order.status) }}
-							</span>
-						</div>
+					<div class="flex items-center gap-3">
+						<h3 class="text-lg font-bold text-gray-900 dark:text-white">
+							Orden #{{ order.id }}
+						</h3>
+						<span
+							[class]="getStatusClass(order.status)"
+							class="text-xs px-2 py-1 rounded font-medium"
+						>
+							{{ getStatusText(order.status) }}
+						</span>
+					</div>
+					<div class="flex flex-col items-end gap-0.5 text-xs text-gray-500 dark:text-gray-400">
+						@if (order.reference) {
+						<span>Ref: {{ order.reference }}</span>
+						}
+						@if (order.created_at) {
+						<span>📅 {{ order.created_at | date: "dd/MM/yyyy HH:mm" }}</span>
+						}
+					</div>
 						<button
 							(click)="deleteOrder(order.id)"
 							class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded text-sm font-medium transition-colors"
@@ -208,13 +216,25 @@
 										>{{ item.quantity }}x</span
 									>
 									<span class="text-gray-900 dark:text-white"
-										>{{ item.product?.name || 'Producto' }} @if
-										(item.product?.size) {
-										<span class="text-gray-500 dark:text-gray-400 ml-1"
-											>({{ item.product?.size }})</span
-										>
-										}
-									</span>
+										>{{ item.product?.name || 'Producto' }}</span
+									>
+									@if (item.size || item.product?.size) {
+									<span class="text-gray-500 dark:text-gray-400 ml-1"
+										>Talla: {{ item.size || item.product?.size }}</span
+									>
+									}
+									@if (item.color) {
+									<span class="text-gray-500 dark:text-gray-400 ml-1"
+										>· Color: {{ item.color }}</span
+									>
+									}
+									@if (item.unit_price != null) {
+									<div class="text-xs text-gray-500 dark:text-gray-400 ml-5">
+										{{ item.unit_price | currencyFormat }} c/u ·
+										Subtotal:
+										{{ item.unit_price * item.quantity | currencyFormat }}
+									</div>
+									}
 								</div>
 								}
 							</div>
