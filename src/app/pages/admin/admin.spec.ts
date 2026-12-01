@@ -506,6 +506,34 @@ describe("AdminComponent", () => {
 		});
 	});
 
+	describe("imprimirOrden", () => {
+		it("carga la orden, imprime y limpia al cerrar el diálogo", () => {
+			vi.useFakeTimers();
+			const printSpy = vi
+				.spyOn(window, "print")
+				.mockImplementation(() => {});
+			const order = { id: 5 } as Parameters<
+				typeof component.imprimirOrden
+			>[0];
+			const orderCalls = api.getAllOrders.mock.calls.length;
+
+			component.imprimirOrden(order);
+
+			expect(component.printOrder()).toBe(order);
+			expect(printSpy).not.toHaveBeenCalled();
+			expect(api.getAllOrders.mock.calls.length).toBe(orderCalls);
+
+			vi.runAllTimers();
+			expect(printSpy).toHaveBeenCalledTimes(1);
+
+			window.dispatchEvent(new Event("afterprint"));
+			expect(component.printOrder()).toBeNull();
+
+			vi.useRealTimers();
+			printSpy.mockRestore();
+		});
+	});
+
 	describe("render", () => {
 		it("renderiza un solo input por nombre clave", () => {
 			component.activeTab.set("products");

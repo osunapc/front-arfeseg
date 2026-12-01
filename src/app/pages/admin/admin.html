@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-6 md:py-12">
+<div class="no-print min-h-screen bg-gray-50 dark:bg-gray-900 py-6 md:py-12">
 	<div class="container mx-auto px-4 max-w-7xl">
 		@if (!isAdmin()) {
 		<div
@@ -149,12 +149,20 @@
 						<span>📅 {{ order.created_at | date: "dd/MM/yyyy HH:mm" }}</span>
 						}
 					</div>
+					<div class="flex items-center gap-2 no-print">
+						<button
+							(click)="imprimirOrden(order)"
+							class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded text-sm font-medium transition-colors"
+						>
+							🖨️ Imprimir
+						</button>
 						<button
 							(click)="deleteOrder(order.id)"
 							class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded text-sm font-medium transition-colors"
 						>
 							🗑️ Eliminar
 						</button>
+					</div>
 					</div>
 
 					<!-- Contenido en una sola fila -->
@@ -854,3 +862,284 @@
 		} }
 	</div>
 </div>
+
+@if (printOrder(); as po) {
+<div id="order-print" class="print-only">
+	<div
+		style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 3px solid #f97316; padding-bottom: 10px; margin-bottom: 14px;"
+	>
+		<div style="display: flex; align-items: center; gap: 12px;">
+			<img src="/logoB.webp" alt="Arfeseg" style="height: 46px" />
+			<div>
+				<div style="font-size: 16px; font-weight: 700">Arfeseg S.A.S.</div>
+				<div style="font-size: 10px; color: #4b5563">
+					www.arfeseg.com · +57 313 407 4884 · info@arfeseg.com
+				</div>
+			</div>
+		</div>
+		<div
+			style="
+				font-size: 18px;
+				font-weight: 700;
+				text-transform: uppercase;
+				text-align: right;
+			"
+		>
+			Orden de compra
+		</div>
+	</div>
+
+	<div
+		style="
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px 32px;
+			margin-bottom: 12px;
+			font-size: 11px;
+		"
+	>
+		<div><strong>Pedido:</strong> #{{ po.id }}</div>
+		@if (po.reference) {
+		<div><strong>Referencia:</strong> {{ po.reference }}</div>
+		}
+		@if (po.created_at) {
+		<div>
+			<strong>Fecha:</strong> {{ po.created_at | date: "dd/MM/yyyy HH:mm" }}
+		</div>
+		}
+		<div><strong>Estado:</strong> {{ getStatusText(po.status) }}</div>
+		@if (po.payment_method) {
+		<div><strong>Método de pago:</strong> {{ po.payment_method }}</div>
+		}
+		@if (po.transaction_id) {
+		<div><strong>ID transacción:</strong> {{ po.transaction_id }}</div>
+		}
+	</div>
+
+	@if (po.status !== "completed") {
+	<div
+		style="
+			border: 2px solid #dc2626;
+			background: #fef2f2;
+			color: #991b1b;
+			padding: 8px 12px;
+			font-weight: 700;
+			margin-bottom: 12px;
+			text-align: center;
+			font-size: 12px;
+		"
+	>
+		PAGO NO CONFIRMADO — NO PREPARAR HASTA CONFIRMAR EL PAGO ({{
+			getStatusText(po.status)
+		}})
+	</div>
+	}
+
+	<div style="margin-bottom: 14px">
+		<div
+			style="
+				font-size: 12px;
+				font-weight: 700;
+				text-transform: uppercase;
+				margin-bottom: 4px;
+				border-bottom: 1px solid #d1d5db;
+				padding-bottom: 2px;
+			"
+		>
+			Cliente y envío
+		</div>
+		<div
+			style="display: flex; flex-wrap: wrap; gap: 4px 32px; font-size: 11px"
+		>
+			<div><strong>Cliente:</strong> {{ po.customer_name }}</div>
+			<div><strong>Teléfono:</strong> {{ po.customer_phone }}</div>
+			<div><strong>Email:</strong> {{ po.customer_email }}</div>
+		</div>
+		<div style="font-size: 11px; margin-top: 2px">
+			<strong>Dirección de envío:</strong> {{ po.customer_address }}
+		</div>
+	</div>
+
+	<table
+		style="
+			width: 100%;
+			border-collapse: collapse;
+			font-size: 11px;
+			margin-bottom: 12px;
+		"
+	>
+		<thead>
+			<tr style="background: #f3f4f6">
+				<th
+					style="
+						width: 34px;
+						padding: 6px 4px;
+						text-align: center;
+						border: 1px solid #9ca3af;
+					"
+				>
+					Prep.
+				</th>
+				<th style="padding: 6px; text-align: left; border: 1px solid #9ca3af">
+					Producto
+				</th>
+				<th style="padding: 6px; text-align: left; border: 1px solid #9ca3af">
+					Talla
+				</th>
+				<th style="padding: 6px; text-align: left; border: 1px solid #9ca3af">
+					Color
+				</th>
+				<th
+					style="
+						padding: 6px;
+						text-align: center;
+						border: 1px solid #9ca3af;
+					"
+				>
+					Cant.
+				</th>
+				<th
+					style="
+						padding: 6px;
+						text-align: right;
+						border: 1px solid #9ca3af;
+					"
+				>
+					Precio unit.
+				</th>
+				<th
+					style="
+						padding: 6px;
+						text-align: right;
+						border: 1px solid #9ca3af;
+					"
+				>
+					Subtotal
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+			@for (item of po.order_items; track item.id) {
+			<tr>
+				<td
+					style="
+						padding: 6px 4px;
+						text-align: center;
+						border: 1px solid #9ca3af;
+					"
+				>
+					<span
+						style="
+							display: inline-block;
+							width: 12px;
+							height: 12px;
+							border: 1px solid #000;
+						"
+					></span>
+				</td>
+				<td style="padding: 6px; border: 1px solid #9ca3af">
+					{{ item.product?.name || "Producto" }}
+				</td>
+				<td style="padding: 6px; border: 1px solid #9ca3af">
+					{{ item.size || item.product?.size || "—" }}
+				</td>
+				<td style="padding: 6px; border: 1px solid #9ca3af">
+					{{ item.color || "—" }}
+				</td>
+				<td
+					style="
+						padding: 6px;
+						text-align: center;
+						border: 1px solid #9ca3af;
+					"
+				>
+					{{ item.quantity }}
+				</td>
+				<td
+					style="
+						padding: 6px;
+						text-align: right;
+						border: 1px solid #9ca3af;
+					"
+				>
+					@if (item.unit_price != null) {
+					{{ item.unit_price | currencyFormat }}
+					} @else {
+					—
+					}
+				</td>
+				<td
+					style="
+						padding: 6px;
+						text-align: right;
+						border: 1px solid #9ca3af;
+					"
+				>
+					@if (item.unit_price != null) {
+					{{ item.unit_price * item.quantity | currencyFormat }}
+					} @else {
+					—
+					}
+				</td>
+			</tr>
+			} @empty {
+			<tr>
+				<td
+					colspan="7"
+					style="
+						padding: 8px;
+						text-align: center;
+						border: 1px solid #9ca3af;
+					"
+				>
+					Sin items
+				</td>
+			</tr>
+			}
+		</tbody>
+	</table>
+
+	<div
+		style="text-align: right; font-size: 13px; font-weight: 700; margin-bottom: 16px"
+	>
+		Total: {{ po.total_amount | currencyFormat }} COP
+	</div>
+
+	<div
+		style="
+			display: flex;
+			gap: 24px;
+			flex-wrap: wrap;
+			font-size: 11px;
+			margin-bottom: 12px;
+		"
+	>
+		<div style="flex: 1; min-width: 180px">
+			<strong>Preparado por:</strong> ________________________
+		</div>
+		<div style="flex: 1; min-width: 160px">
+			<strong>Fecha / Hora:</strong> __________________
+		</div>
+		<div style="flex: 1; min-width: 180px">
+			<strong>Entregado por:</strong> ______________________
+		</div>
+	</div>
+	<div style="font-size: 11px; margin-bottom: 14px">
+		<strong>Observaciones:</strong>
+		______________________________________________________________
+	</div>
+
+	<div
+		style="
+			border-top: 1px solid #d1d5db;
+			padding-top: 6px;
+			font-size: 9px;
+			color: #6b7280;
+			text-align: center;
+		"
+	>
+		Documento interno para depósito. No equivale a factura electrónica
+		DIAN. · www.arfeseg.com
+	</div>
+</div>
+}

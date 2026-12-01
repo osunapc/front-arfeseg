@@ -98,3 +98,52 @@ button {
 		animation: none;
 	}
 }
+
+/* ---------- Impresión de orden de compra (panel admin) ---------- */
+.print-only {
+	display: none;
+}
+
+@media print {
+	@page {
+		size: A4;
+		margin: 12mm;
+	}
+
+	#order-print {
+		display: block !important;
+		width: 100%;
+		font-family: Poppins, Arial, sans-serif;
+		color: #111827;
+		font-size: 12px;
+	}
+
+	#order-print thead {
+		display: table-header-group;
+	}
+
+	#order-print tr {
+		break-inside: avoid;
+	}
+
+	/* Solo recorta la app cuando hay una orden cargada para imprimir */
+	body:has(#order-print) {
+		background: #ffffff !important;
+		color: #000000 !important;
+	}
+
+	body:has(#order-print) app-root > div {
+		background: #ffffff !important;
+		min-height: auto !important;
+	}
+
+	body:has(#order-print) .no-print,
+	body:has(#order-print) app-header,
+	body:has(#order-print) app-footer,
+	body:has(#order-print) app-whatsapp-widget,
+	body:has(#order-print) app-chatbot,
+	body:has(#order-print) app-cookie-banner,
+	body:has(#order-print) app-pwa-install-modal {
+		display: none !important;
+	}
+}

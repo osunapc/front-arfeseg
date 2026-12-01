@@ -1,4 +1,12 @@
-import { Component, OnInit, inject, signal, computed } from "@angular/core";
+import {
+	Component,
+	OnInit,
+	inject,
+	signal,
+	computed,
+	PLATFORM_ID,
+} from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
 import { Router, RouterLink } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { DatePipe } from "@angular/common";
@@ -88,12 +96,14 @@ export class AdminComponent implements OnInit {
 	categories = PRODUCT_CATEGORIES;
 	private api = inject(ApiService);
 	private router = inject(Router);
+	private platformId = inject(PLATFORM_ID);
 
 	activeTab = signal<"orders" | "products">("orders");
 
 	products = signal<Product[]>([]);
 	orders = signal<Order[]>([]);
 	editingProduct = signal<Product | null>(null);
+	printOrder = signal<Order | null>(null);
 
 	loadingProducts = signal(false);
 	loadingOrders = signal(false);
@@ -236,6 +246,17 @@ export class AdminComponent implements OnInit {
 				alert("Error al eliminar la orden");
 			},
 		});
+	}
+
+	imprimirOrden(order: Order) {
+		if (!isPlatformBrowser(this.platformId)) return;
+
+		this.printOrder.set(order);
+		window.onafterprint = () => {
+			this.printOrder.set(null);
+			window.onafterprint = null;
+		};
+		setTimeout(() => window.print(), 0);
 	}
 
 	editProduct(product: Product) {
