@@ -178,6 +178,9 @@
 								{{ order.customer_name }}
 							</p>
 							<p class="text-xs text-gray-600 dark:text-gray-400">
+								🪪 {{ order.customer_document || '—' }}
+							</p>
+							<p class="text-xs text-gray-600 dark:text-gray-400">
 								📧 {{ order.customer_email }}
 							</p>
 							<p class="text-xs text-gray-600 dark:text-gray-400">
@@ -185,6 +188,10 @@
 							</p>
 							<p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
 								📍 {{ order.customer_address }}
+							</p>
+							<p class="text-xs text-gray-600 dark:text-gray-400">
+								🏙️ {{ order.customer_city || '—'
+								}}{{ order.customer_department ? ' · ' + order.customer_department : '' }}
 							</p>
 						</div>
 
@@ -952,8 +959,14 @@
 			style="display: flex; flex-wrap: wrap; gap: 4px 32px; font-size: 11px"
 		>
 			<div><strong>Cliente:</strong> {{ po.customer_name }}</div>
+			<div><strong>Cédula/NIT:</strong> {{ po.customer_document || '—' }}</div>
 			<div><strong>Teléfono:</strong> {{ po.customer_phone }}</div>
 			<div><strong>Email:</strong> {{ po.customer_email }}</div>
+		</div>
+		<div style="font-size: 11px; margin-top: 2px">
+			<strong>Ciudad de entrega:</strong>
+			{{ po.customer_city || '—'
+			}}{{ po.customer_department ? ' — ' + po.customer_department : '' }}
 		</div>
 		<div style="font-size: 11px; margin-top: 2px">
 			<strong>Dirección de envío:</strong> {{ po.customer_address }}

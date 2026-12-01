@@ -27,6 +27,9 @@ export class CheckoutComponent {
 		email: "",
 		phone: "",
 		address: "",
+		document: "",
+		city: "",
+		department: "",
 	};
 
 	processing = signal(false);
@@ -46,6 +49,9 @@ export class CheckoutComponent {
 			customer_email: this.customerData.email,
 			customer_phone: this.customerData.phone,
 			customer_address: this.customerData.address,
+			customer_document: this.customerData.document.trim(),
+			customer_city: this.customerData.city.trim(),
+			customer_department: this.customerData.department.trim() || null,
 			total_amount: this.cartService.totalPrice(),
 			user_id: user ? user.id : null,
 			items: this.cartService.items().map((item) => ({

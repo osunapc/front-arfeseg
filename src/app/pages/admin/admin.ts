@@ -65,6 +65,9 @@ interface Order {
 	customer_email: string;
 	customer_phone: string;
 	customer_address: string;
+	customer_document?: string | null;
+	customer_city?: string | null;
+	customer_department?: string | null;
 	total_amount: number;
 	status: string;
 	transaction_id?: string;
