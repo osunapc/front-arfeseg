@@ -469,6 +469,23 @@
 					</label>
 				</div>
 
+				@if (editingProduct()) {
+				<!-- Checkbox: producto activo en tienda -->
+				<div class="flex items-center gap-3 py-1">
+					<input
+						type="checkbox"
+						id="active"
+						name="active"
+						[ngModel]="formData.active"
+						(ngModelChange)="formData.active = $event"
+						class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+					/>
+					<label for="active" class="text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer">
+						<strong>Activo</strong> — visible en la tienda
+					</label>
+				</div>
+				}
+
 				@if (formData.has_variable_prices) {
 				<!-- Generador de variantes -->
 				<div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-xl p-4 space-y-4">
@@ -755,9 +772,15 @@
 						<tr
 							class="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
 						>
-							<td class="py-3 px-2 text-gray-900 dark:text-white">
-								{{ product.name }}
-							</td>
+						<td class="py-3 px-2 text-gray-900 dark:text-white">
+							{{ product.name }}
+							@if (product.active === false) {
+							<span
+								class="ml-2 align-middle inline-block bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-bold px-2 py-0.5 rounded"
+								>Inactivo</span
+							>
+							}
+						</td>
 							<td class="py-3 px-2 text-gray-900 dark:text-white">
 								@if (isOfferActive(product) && product.offer_price) {
 								<div class="flex flex-col">
@@ -801,11 +824,17 @@
 				>
 					<div class="flex justify-between items-start mb-3">
 						<div class="flex-1 min-w-0">
-							<h4
-								class="text-base font-bold text-gray-900 dark:text-white truncate"
+						<h4
+							class="text-base font-bold text-gray-900 dark:text-white truncate"
+						>
+							{{ product.name }}
+							@if (product.active === false) {
+							<span
+								class="ml-2 align-middle inline-block bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-bold px-2 py-0.5 rounded"
+								>Inactivo</span
 							>
-								{{ product.name }}
-							</h4>
+							}
+						</h4>
 							@if (isOfferActive(product) && product.offer_price) {
 							<div class="flex items-center gap-2 mt-1">
 								<span class="text-lg font-bold text-red-600 dark:text-red-400"

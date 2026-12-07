@@ -13,7 +13,7 @@ function createApiMock() {
 		),
 		isAdmin: vi.fn(() => true),
 		signOut: vi.fn(),
-		getProducts: vi.fn(() => of([])),
+		getAllProducts: vi.fn(() => of([])),
 		getOrderStats: vi.fn(() => of({ total: 0, totalRevenue: 0 })),
 		getAllOrders: vi.fn(() => of([])),
 		deleteOrder: vi.fn(() => of(undefined)),
@@ -446,7 +446,7 @@ describe("AdminComponent", () => {
 			api.getCurrentUser.mockReturnValue(null);
 			component.ngOnInit();
 			expect(router.navigate).toHaveBeenCalledWith(["/login"]);
-			expect(api.getProducts).toHaveBeenCalledTimes(1);
+			expect(api.getAllProducts).toHaveBeenCalledTimes(1);
 		});
 
 		it("redirige al home si no es administrador", () => {
@@ -458,13 +458,13 @@ describe("AdminComponent", () => {
 
 	describe("carga y borrado", () => {
 		it("carga productos y órdenes en el ngOnInit", () => {
-			expect(api.getProducts).toHaveBeenCalled();
+			expect(api.getAllProducts).toHaveBeenCalled();
 			expect(api.getAllOrders).toHaveBeenCalled();
 			expect(api.getOrderStats).toHaveBeenCalled();
 		});
 
 		it("detiene el loading de productos si la petición falla", () => {
-			api.getProducts.mockImplementation(() =>
+			api.getAllProducts.mockImplementation(() =>
 				throwError(() => new Error("boom")),
 			);
 			component.loadProducts();

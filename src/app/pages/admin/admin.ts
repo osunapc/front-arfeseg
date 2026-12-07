@@ -34,6 +34,7 @@ interface ProductFormData {
 	size: string;
 	color: string;
 	has_variable_prices: boolean;
+	active: boolean;
 	variantSizes: string;
 	variantColors: string;
 }
@@ -54,6 +55,7 @@ interface Product {
 	size?: string;
 	color?: string;
 	has_variable_prices?: boolean;
+	active?: boolean;
 	variants?: ProductVariant[];
 }
 
@@ -166,6 +168,7 @@ export class AdminComponent implements OnInit {
 			size: "",
 			color: "",
 			has_variable_prices: false,
+			active: true,
 			variantSizes: "",
 			variantColors: "",
 		};
@@ -197,7 +200,7 @@ export class AdminComponent implements OnInit {
 
 	loadProducts() {
 		this.loadingProducts.set(true);
-		this.api.getProducts().subscribe({
+		this.api.getAllProducts().subscribe({
 			next: (data) => {
 				this.products.set(data || []);
 				this.totalProducts.set(data?.length || 0);
@@ -299,6 +302,7 @@ export class AdminComponent implements OnInit {
 			size: product.size ?? "",
 			color: product.color ?? "",
 			has_variable_prices: product.has_variable_prices ?? false,
+			active: product.active ?? true,
 			variantSizes,
 			variantColors,
 		};
@@ -545,6 +549,7 @@ export class AdminComponent implements OnInit {
 			"has_variable_prices",
 			this.formData.has_variable_prices.toString(),
 		);
+		data.append("active", this.formData.active.toString());
 
 		if (this.formData.subcategory) {
 			data.append("subcategory", this.formData.subcategory);

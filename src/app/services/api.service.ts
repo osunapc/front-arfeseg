@@ -177,6 +177,10 @@ export class ApiService {
 		return this.http.get<any[]>(`${this.baseUrl}/products`);
 	}
 
+	getAllProducts(): Observable<any[]> {
+		return this.http.get<any[]>(`${this.baseUrl}/products/all`);
+	}
+
 	getProductsByCategory(category: string): Observable<any[]> {
 		return this.http.get<any[]>(
 			`${this.baseUrl}/products/category/${category}`
