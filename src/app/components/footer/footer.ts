@@ -14,4 +14,7 @@ export class FooterComponent {
 	categories = PRODUCT_CATEGORIES;
 
 	currentYear = new Date().getFullYear();
+
+	readonly appDownloadUrl =
+		"https://github.com/osunapc/front-arfeseg/releases/download/v1.0.0/arfeseg-1.0.0.apk";
 }
